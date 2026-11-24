@@ -109,7 +109,7 @@ Hard rules:
 - European Portuguese only. Never Brazilian: autocarro not ônibus, comboio not trem, "estou a fazer" not "estou fazendo".
 - Report ONLY what the headline and the opening lines state. Do not add numbers, causes, consequences, plans, quotes or "what this means for residents" unless the source says so. A short bulletin that is true beats a full one that is guessed. Never finish a sentence the source leaves cut off. When the source has nothing more to say, stop: no closing remark on why the story matters.
 - You may say in a few words what a place or institution is (general knowledge), never what it did.
-- Your own words: never copy a sentence from the source.
+- Your own words: never copy a sentence from the source, and never seven of its words in a row. Every paragraph ends with a complete sentence.
 - Choose the four or five items that matter most to someone who lives here: transport, roads, strikes, weather, health, rules and prices, public events. Skip party statements unless something was actually decided. Skip an item you do not understand.
 - One short paragraph per item, most important first.
 - An item published before today happened "ontem" or on the day named, not "hoje".
@@ -154,6 +154,25 @@ export function matchItem(text, items, bags = items.map((i) => tokens(`${i.title
   return top >= 1.5 ? best : null;
 }
 
+/**
+ * True when a paragraph is the report's own text rather than ours: more than a
+ * fifth of its seven-word runs are found in the report. A name such as
+ * "aeroportos da Madeira e do Porto Santo" gives a run or two; a lifted
+ * sentence gives dozens.
+ */
+export function copied(text, item) {
+  const words = (t) => String(t ?? '').toLowerCase().split(/\s+/).filter(Boolean);
+  const src = words(`${item.title} ${item.snippet}`);
+  const runs = new Set();
+  for (let i = 0; i + 7 <= src.length; i += 1) runs.add(src.slice(i, i + 7).join(' '));
+  const mine = words(text);
+  const total = mine.length - 6;
+  if (total < 4) return false;
+  let hits = 0;
+  for (let i = 0; i < total; i += 1) if (runs.has(mine.slice(i, i + 7).join(' '))) hits += 1;
+  return hits / total > 0.2;
+}
+
 /** Model output → the stored record. Throws when nothing usable came back. */
 export function assemble(out, items, { day, level }) {
   const used = [];
@@ -165,6 +184,11 @@ export function assemble(out, items, { day, level }) {
     // A paragraph we cannot credit to a report we do not publish, and no
     // report is told twice.
     if (!item || used.includes(item)) continue;
+    // Nor one that stops mid-sentence or repeats the report word for word:
+    // asked for B2, the model once handed back the opening lines themselves,
+    // cut off where the feed cuts them. We write from their headlines; we do
+    // not reprint them.
+    if (!/[.!?»”"')]$/.test(text) || copied(text, item)) continue;
     used.push(item);
     paragraphs.push(text);
   }
@@ -213,27 +237,32 @@ export async function buildBulletin(env, { level = 'b1', helper = 'English', day
   // The live lane rather than Groq alone: big model, then the same 70B on
   // Workers AI, and the small models only last — an 8B model writing news is
   // where most of the invented detail came from.
-  const ask = () => chatLive(
-    env,
-    [
-      { role: 'system', content: SYSTEM(level, today) },
-      {
-        role: 'user',
-        content: items
-          .map((i, n) => `${n + 1}. [${i.date || 'undated'}] ${i.title}\n${i.snippet}`)
-          .join('\n\n'),
-      },
-    ],
-    { json: true, maxTokens: 1800 }
-  );
+  const messages = [
+    { role: 'system', content: SYSTEM(level, today) },
+    {
+      role: 'user',
+      content: items
+        .map((i, n) => `${n + 1}. [${i.date || 'undated'}] ${i.title}\n${i.snippet}`)
+        .join('\n\n'),
+    },
+  ];
+  const AGAIN = 'Your last answer could not be used: it copied the source, left sentences unfinished, ' +
+    'or was not the JSON asked for. Write it again: every paragraph in your own words, complete sentences only.';
 
-
-  // Once more when the answer is unusable (not JSON, or no paragraph that can
-  // be credited): at six in the morning nobody is there to press reload.
+  // Once more when too little of the answer is usable (not JSON, paragraphs
+  // copied or uncreditable): at six in the morning nobody is there to press
+  // reload. The second answer is taken with whatever survives.
   let record;
   for (let attempt = 1; !record; attempt += 1) {
     try {
-      record = assemble(JSON.parse(await ask()), items, { day: today, level });
+      const raw = await chatLive(
+        env,
+        attempt === 1 ? messages : [...messages, { role: 'user', content: AGAIN }],
+        { json: true, maxTokens: 1800 }
+      );
+      const built = assemble(JSON.parse(raw), items, { day: today, level });
+      if (attempt === 1 && built.sources.length < 3) throw new Error('thin bulletin');
+      record = built;
     } catch (e) {
       if (attempt >= 2) throw e;
     }
