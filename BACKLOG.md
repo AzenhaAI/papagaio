@@ -13,6 +13,10 @@ better version of something we do badly.
 
 ## 1. A daily bulletin, graded to your level
 
+> Shipped 27 August 2026 (`src/news.js`, bot `/news`, site `/news/`, the app's
+> News screen). Still open from the idea below: the bot does not send it
+> unasked, and the site page has no audio and no "keep these words" button.
+
 Three minutes of Madeira and Portugal news, rewritten at A2 / B1 / B2, spoken
 in a pt-PT voice, with the ten words you would not know listed underneath and
 one tap to put them in your deck.

@@ -296,7 +296,8 @@ async function handleUpdate(update, env) {
   }
 
   if (text.startsWith('/news')) {
-    await sendBulletin(env, chat, 'b1');
+    const ui = botUi(await getUser(env, uid), msg.from);
+    await sendBulletin(env, chat, 'b1', ui === 'ru' ? 'Russian' : 'English');
     return;
   }
 
@@ -1065,10 +1066,8 @@ async function handleInline(q, env) {
 
 
 /** Today's island news, written for a learner. */
-async function sendBulletin(env, chatId, level) {
-  const b = await getBulletin(env).catch(() => null) ;
-  const wanted = level;
-  const data = b && b.level === wanted ? b : await getBulletin(env, { level: wanted }).catch(() => null);
+async function sendBulletin(env, chatId, level, helper = 'English') {
+  const data = await getBulletin(env, { level, helper }).catch(() => null);
   if (!data) {
     await tg(env, 'sendMessage', { chat_id: chatId, text: 'The bulletin is not ready — try again in a minute.' });
     return;
@@ -1159,11 +1158,13 @@ async function handleCallback(cb, env) {
   if (data.startsWith('news:') || data.startsWith('newsay:') || data.startsWith('newsadd:')) {
     const [kind, level] = data.split(':');
     await tg(env, 'answerCallbackQuery', { callback_query_id: cb.id });
+    // The word list in the reader's own language, as in the app.
+    const helper = botUi(await getUser(env, uid), cb.from) === 'ru' ? 'Russian' : 'English';
     if (kind === 'news') {
-      await sendBulletin(env, cb.message.chat.id, level);
+      await sendBulletin(env, cb.message.chat.id, level, helper);
       return;
     }
-    const b = await getBulletin(env, { level }).catch(() => null);
+    const b = await getBulletin(env, { level, helper }).catch(() => null);
     if (!b) return;
 
     if (kind === 'newsay') {
