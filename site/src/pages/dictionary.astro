@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AppHandoff from '../components/AppHandoff.astro';
+import ExplainStyles from '../components/ExplainStyles.astro';
 ---
-<BaseLayout title="Dictionary — PapaGaio" desc="European Portuguese dictionary: 110,000+ entries with meanings in English and Russian, audio, examples and twelve-tense conjugations. Search without accents.">
+<BaseLayout title="Dictionary — PapaGaio" desc="European Portuguese dictionary: 110,000+ entries, meanings in English and Russian, audio, examples and twelve-tense verb tables. Search without accents.">
   <h1 data-t>Dictionary</h1>
   <p class="muted" data-t>
     Search the teaching deck first, then the full dictionary behind it. The
@@ -46,6 +47,8 @@ import AppHandoff from '../components/AppHandoff.astro';
   <script>
     import { tensePurpose, tenseMarkers, tenseNotes } from '../lib/tenses.js';
     import { ui, t as T } from '../lib/i18n.js';
+    import { explainPt, explainHtml, wireExplain, firstDef } from '../lib/explain.js';
+    import { toPtPt } from '../lib/ptpt.js';
 
     const AUDIO = 'https://audio.azenha.ai/';
     const API = '/api/deck';
@@ -69,6 +72,36 @@ import AppHandoff from '../components/AppHandoff.astro';
     let RU = ui() === 'ru';
     try { RU = RU || localStorage.getItem('pg_ru') === '1'; } catch (e) {}
     const meaning = (en, ru) => (RU && ru) ? `${ru} <span class="muted" style="font-size:.88em;">· ${en}</span>` : en;
+    // Interface in Portuguese: a Portuguese word is explained in Portuguese
+    // (src/lib/explain.js), with the English and Russian meanings under
+    // "Traduções". A word with no Portuguese entry is shown as before.
+    const PT = ui() === 'pt';
+    let course = 'pt'; // the deck on screen; only Portuguese headwords have Portuguese entries
+    const isPtWord = (c) => !!c && (c.course ?? 'pt') === 'pt' && !String(c.id ?? '').startsWith('lexen:');
+    // A row of the lexpt: layer: its "translation" is the Portuguese definition itself.
+    const isPtDef = (w) => String(w?.id ?? '').startsWith('lexpt:');
+    // A tap on a word of a definition: search it here, as if it were typed.
+    const searchWord = (w) => {
+      const box = document.getElementById('q');
+      box.value = w;
+      tag = null;
+      renderTags();
+      render();
+      // To the answers, not to the search box above the tag cloud.
+      (lexBox.offsetTop < list.offsetTop ? lexBox : list).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    const translationsLine = (c) => {
+      // A row of the lexpt: layer has no English: its "trans" is the definition.
+      // English only: in the Portuguese interface the order is Portuguese,
+      // then English; Russian readers have their own interface.
+      const parts = [c.trans && !isPtDef(c) && `<span lang="en">${esc(c.trans)}</span>`].filter(Boolean);
+      return parts.length ? `<p class="xtr-line"><span>${esc(T('Translations'))}:</span> ${parts.join(' · ')}</p>` : '';
+    };
+    // What is on screen, counted: an answer that arrives after the reader has
+    // typed, filtered or opened something else must not be painted over it.
+    let view = 0;
+    // The API's Portuguese one-liners still carry Brazilian spelling.
+    const ptLine = (x) => { try { return toPtPt(x); } catch (e) { return x; } };
     const fold = (x) => String(x ?? '').toLowerCase()
       .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['\u2019`´]/g, '');
 
@@ -84,6 +117,7 @@ import AppHandoff from '../components/AppHandoff.astro';
       style="font-size:13px; text-decoration:none;">🔗 ${esc(T('page'))}</a>` : ''; };
 
     function render() {
+      view++;
       const q = fold(document.getElementById('q').value.trim());
       // Ranked, not just filtered. A bare substring test kept deck order, so
       // "cao" listed every word ending in -ção (marcação, informação…) ahead of
@@ -122,13 +156,13 @@ import AppHandoff from '../components/AppHandoff.astro';
         <div class="panel" style="margin-bottom:10px; padding:14px 18px; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;">
           <strong style="font-size:18px;">${c.term}</strong>
           ${c.gender ? `<span class="muted">(${c.gender})</span>` : ''}
-          <span>— ${meaning(c.trans, c.trans_ru)}</span>
+          <span class="rowmean" data-i="${i}">— ${meaning(c.trans, c.trans_ru)}</span>
           ${c.audio ? `<button onclick="pgPlayUrl('${AUDIO}${c.audio}')"
             style="background:none; border:0; cursor:pointer; font-size:17px;">🔊</button>` : ''}
           ${pageLink(c)}
           ${c.entry ? `<button class="morebtn" data-i="${i}"
             style="background:none; border:1px solid #2a4433; border-radius:8px; color:var(--accent);
-                   cursor:pointer; font-size:13px; padding:2px 10px;">📖 more</button>` : ''}
+                   cursor:pointer; font-size:13px; padding:2px 10px;">📖 ${esc(T('more'))}</button>` : ''}
           ${c.note ? `<div class="muted" style="width:100%; font-size:14px;">${c.note}</div>` : ''}
           ${c.ex_t ? `<div class="muted" style="width:100%; font-size:14px; font-style:italic;">${c.ex_t}</div>` : ''}
           ${c.entry ? `<div class="entrybox" id="e${i}" style="display:none; width:100%;"></div>` : ''}
@@ -146,6 +180,8 @@ import AppHandoff from '../components/AppHandoff.astro';
         if (best <= 1) list.after(lexBox); else list.before(lexBox);
         suggestTimer = setTimeout(() => suggest(raw, cards.length > 0), 350);
       }
+      // The same cards, the same call: nothing can go stale in between.
+      if (q) explainRows(cards);
 
       list.querySelectorAll('.morebtn').forEach((b) => {
         b.onclick = async () => {
@@ -163,10 +199,30 @@ import AppHandoff from '../components/AppHandoff.astro';
               if (d?.examples) entry.conjEx = d.examples;
             } catch { /* the stub is better than nothing */ }
           }
-          box.innerHTML = renderEntry(entry, cards[i], i);
+          const seen = view;
+          const blocks = PT && isPtWord(cards[i]) ? await explainPt(cards[i].term, cards[i].pos) : null;
+          if (seen !== view) return; // the list was drawn again meanwhile
+          box.innerHTML = renderEntry(entry, cards[i], i, blocks);
           box.style.display = 'block';
           wireTabs(i);
+          wireExplain(box, searchWord);
         };
+      });
+    }
+
+    // Portuguese interface, a search that has settled: the first rows say what
+    // the word means in Portuguese, the English after it. A deck card carries
+    // its own Portuguese definitions (entry.meanings[].trans_pt), so this
+    // costs no request at all.
+    const ROWS_PT = 6;
+    function explainRows(cards) {
+      if (!PT || course !== 'pt') return;
+      cards.slice(0, ROWS_PT).forEach((c, i) => {
+        let d = '';
+        try { d = (JSON.parse(c.entry ?? 'null')?.meanings ?? [])[0]?.trans_pt ?? ''; } catch (e) { d = ''; }
+        const span = list.querySelector(`.rowmean[data-i="${i}"]`);
+        if (!d || !span) return;
+        span.innerHTML = `— <span lang="pt-PT">${esc(d)}</span> <span class="muted" lang="en" style="font-size:.88em;">· ${esc(c.trans)}</span>`;
       });
     }
 
@@ -234,11 +290,26 @@ import AppHandoff from '../components/AppHandoff.astro';
             <span><strong>${esc(w.term)}</strong>
               <span class="muted" style="font-size:13px;"> ${esc(w.pos ?? '')}${w.gender ? ' ' + esc(w.gender) : ''}</span>
             </span>
-            <span class="muted">${(RU && w.trans_ru) ? esc(w.trans_ru).slice(0, 90) : esc(w.trans).slice(0, 90)}</span>
+            <span class="muted lexmean">${(RU && w.trans_ru) ? esc(w.trans_ru).slice(0, 90)
+              : (PT && isPtDef(w)) ? esc(ptLine(w.trans)).slice(0, 90) : esc(w.trans).slice(0, 90)}</span>
           </button>`).join('');
       // The row you tapped is the row you get: by name, "para" opened the deck
       // phrase "para a semana" and "house" opened a casa.
       lexBox.querySelectorAll('.lexrow').forEach((b) => { b.onclick = () => lookup(b.dataset.term, b.dataset.id); });
+      // Portuguese interface: the first rows get their Portuguese definition
+      // (rows of the lexpt: layer already are one). Three rows, three small
+      // files at most; the rest keep the English until they are opened.
+      if (PT) {
+        d.words.filter((w) => isPtWord(w) && !isPtDef(w)).slice(0, 3).forEach((w) => {
+          explainPt(w.term, w.pos).then((blocks) => {
+            if (mine !== suggestSeq) return;
+            const def = firstDef(blocks);
+            const row = [...lexBox.querySelectorAll('.lexrow')].find((r) => r.dataset.id === (w.id ?? ''));
+            const span = row?.querySelector('.lexmean');
+            if (def && span) { span.textContent = def.length > 90 ? def.slice(0, 89).replace(/\s+\S*$/, '') + '…' : def; span.lang = 'pt-PT'; }
+          });
+        });
+      }
       if (deckHasCards && lexBox.nextElementSibling === list) lexBox.insertAdjacentHTML('beforeend',
         '<p class="muted" style="font-size:14px; margin:14px 0 6px;">In the deck:</p>');
     }
@@ -246,6 +317,7 @@ import AppHandoff from '../components/AppHandoff.astro';
     async function lookup(q, id) {
       clearTimeout(suggestTimer);
       suggestSeq++;
+      const seen = ++view;
       lexBox.innerHTML = '';
       list.innerHTML = '<p class="muted">looking it up…</p>';
       let d;
@@ -278,13 +350,15 @@ import AppHandoff from '../components/AppHandoff.astro';
       if (d.conj) e.conj = d.conj;
       if (d.examples) e.conjEx = d.examples;
       remember({ ...c, course: c.course ?? 'pt' });
+      const blocks = PT && isPtWord(c) ? await explainPt(c.term, c.pos) : null;
+      if (seen !== view) return; // the reader typed or opened something else meanwhile
 
       list.innerHTML = `
         <div class="panel" style="padding:16px 18px;">
           <div style="display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;">
             <strong style="font-size:20px;">${esc(c.term)}</strong>
             ${c.gender ? `<span class="muted">(${esc(c.gender)})</span>` : ''}
-            <span>— ${esc(c.trans)}</span>
+            ${blocks ? '' : `<span>— ${esc(c.trans)}</span>`}
             <button id="saybtn" style="background:none; border:0; cursor:pointer; font-size:17px;">🔊</button>
             ${d.source === 'deck' ? pageLink({ ...c, course: c.course ?? 'pt', entry: 1 }) : ''}
             ${d.source === 'lookup' ? '<span class="muted" style="font-size:12.5px;">looked up live</span>' : ''}
@@ -293,7 +367,8 @@ import AppHandoff from '../components/AppHandoff.astro';
           ${c.ex_t ? `<div class="muted" style="font-size:14px; font-style:italic;">${esc(c.ex_t)}</div>` : ''}
           <div id="e-look"></div>
         </div>`;
-      document.getElementById('e-look').innerHTML = renderEntry(e, c, 'look');
+      document.getElementById('e-look').innerHTML = renderEntry(e, c, 'look', blocks);
+      wireExplain(document.getElementById('e-look'), searchWord);
       // The forms learners get wrong: cães, alemã, papéis, óculos.
       if (d.forms) {
         const fm = d.forms;
@@ -314,6 +389,8 @@ import AppHandoff from '../components/AppHandoff.astro';
             <a href="${location.pathname.replace(/dictionary\/?$/, 'madeirense/')}?q=${encodeURIComponent(c.term)}">${esc(T('all Madeiran words'))}</a></div>`);
       }
       wireTabs('look');
+      // The entry replaced a list the reader had scrolled into: show its top.
+      if (list.getBoundingClientRect().top < 0) list.scrollIntoView({ block: 'start' });
       document.getElementById('saybtn').onclick = async () => {
         const r = await fetch(TTS, {
           method: 'POST',
@@ -425,18 +502,25 @@ import AppHandoff from '../components/AppHandoff.astro';
 
     // Tabs rather than one long scroll: meanings, usage and conjugation are
     // three different questions, and you arrive with only one of them.
-    function renderEntry(e, card, i) {
+    // blocks: the word's entry in the Portuguese explanatory dictionary, when
+    // the interface is Portuguese and the word has one. It leads, and what
+    // was the dictionary tab becomes "Traduções".
+    function renderEntry(e, card, i, blocks = null) {
       const panes = [];
+      if (blocks) panes.push(['Meanings', explainHtml(blocks, { term: card?.term, related: !e.synonyms?.length }) + translationsLine(card ?? {})]);
 
       let dict = '';
-      if (e.meanings?.length) dict += '<ol style="margin:10px 0 0; padding-left:20px;">' +
-        e.meanings.map((m) => `<li>${m.trans}${m.note ? ` <span class="muted">— ${m.note}</span>` : ''}</li>`).join('') + '</ol>';
+      // The API appends the one-line Portuguese definition to the English
+      // meanings; next to the full entry it would say the same thing twice.
+      const meanings = (e.meanings ?? []).filter((m) => !(blocks && m.note === 'definição em português'));
+      if (meanings.length) dict += '<ol style="margin:10px 0 0; padding-left:20px;">' +
+        meanings.map((m) => `<li>${m.trans}${m.note ? ` <span class="muted">— ${m.note}</span>` : ''}</li>`).join('') + '</ol>';
       if (e.synonyms?.length) dict += '<div style="margin-top:12px; display:flex; gap:6px; flex-wrap:wrap;">' +
         e.synonyms.map((x) => `<span class="syn">${esc(x)}</span>`).join('') + '</div>';
       if (e.collocations?.length) dict += '<div style="margin-top:12px;">' +
         e.collocations.map((c) => `<div style="font-size:14.5px;"><code style="color:var(--accent)">${esc(c.t)}</code> <span class="muted">— ${esc(c.trans)}</span></div>`).join('') + '</div>';
       if (e.grammar) dict += `<div class="muted" style="margin-top:12px; font-size:14px;">ℹ️ ${esc(e.grammar)}</div>`;
-      if (dict) panes.push(['Dictionary', dict]);
+      if (dict) panes.push([blocks ? 'Translations' : 'Dictionary', dict]);
 
       let ex = '';
       const line = (pt, en) => `<div style="margin-bottom:12px;">
@@ -501,7 +585,7 @@ import AppHandoff from '../components/AppHandoff.astro';
       if (panes.length === 1) return `<div style="margin-top:10px;">${panes[0][1]}</div>`;
 
       return `<div class="tabrow" data-i="${i}" style="display:flex; gap:6px; margin:12px 0 10px; flex-wrap:wrap;">` +
-        panes.map(([name], n) => `<button class="tab ${n === 0 ? 'on' : ''}" data-i="${i}" data-n="${n}">${name}</button>`).join('') +
+        panes.map(([name], n) => `<button class="tab ${n === 0 ? 'on' : ''}" data-i="${i}" data-n="${n}">${esc(T(name))}</button>`).join('') +
         '</div>' +
         panes.map(([, html], n) =>
           `<div class="pane" data-i="${i}" data-n="${n}" style="display:${n === 0 ? 'block' : 'none'};">${html}</div>`).join('');
@@ -539,7 +623,9 @@ import AppHandoff from '../components/AppHandoff.astro';
       });
     }
 
-    async function load(course) {
+    async function load(which) {
+      view++;
+      course = which;
       document.getElementById('btn-pt').style.cssText = course === 'pt' ? '' : 'background:var(--panel2); color:var(--text)';
       document.getElementById('btn-en').style.cssText = course === 'en' ? '' : 'background:var(--panel2); color:var(--text)';
       list.innerHTML = '<p class="muted">loading…</p>';
@@ -631,5 +717,6 @@ import AppHandoff from '../components/AppHandoff.astro';
       font-size: 13.5px; color: var(--accent2);
     }
   </style>
+  <ExplainStyles />
   <AppHandoff place="dictionary" />
 </BaseLayout>

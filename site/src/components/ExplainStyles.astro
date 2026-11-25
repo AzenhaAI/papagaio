@@ -1,0 +1,34 @@
+---
+// The look of an explanatory entry (src/lib/explain.js draws it in the
+// browser, so the styles are global: scoped ones would not reach it).
+---
+<style is:global>
+  .xpl { margin: 10px 0 4px; max-width: 68ch; }
+  .xhint { font-size: 12.5px; color: var(--muted); margin: 0 0 10px; }
+  .xmouse { display: none; }
+  @media (hover: hover) { .xtouch { display: none; } .xmouse { display: inline; } }
+  .xblock + .xblock { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border, var(--panel2)); }
+  .xpos { font-size: 13.5px; font-style: italic; color: var(--accent2); margin-bottom: 4px; }
+  .xpos span { color: var(--muted); }
+  .xsenses { margin: 0; padding-left: 22px; }
+  .xsenses li { margin-bottom: 8px; line-height: 1.45; }
+  .xsenses li::marker { color: var(--muted); font-size: .9em; }
+  .xlab { font-size: 13px; font-style: italic; color: var(--muted); }
+  .xlab.xbr { color: var(--warn, #ff9d5c); }
+  .xdef { font-size: 16.5px; }
+  .xw { cursor: pointer; }
+  .xw:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .xw:active { background: var(--panel2); border-radius: 4px; }
+  .xex { font-size: 14.5px; font-style: italic; color: var(--muted); margin-top: 2px; padding-left: 10px;
+    border-left: 2px solid var(--border, var(--panel2)); }
+  .xmore { background: none; border: 0; padding: 4px 0 4px 22px; font: inherit; font-size: 13.5px;
+    color: var(--accent); cursor: pointer; min-height: 36px; }
+  .xrel { font-size: 14px; margin-top: 6px; padding-left: 22px; }
+  .xrel > span { color: var(--muted); }
+  a.xsyn { color: var(--accent2); text-decoration: none; }
+  a.xsyn:hover { text-decoration: underline; }
+  .xety { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
+  .xsrc { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
+  .xtr-line { font-size: 14.5px; margin: 12px 0 0; }
+  .xtr-line > span:first-child { color: var(--muted); }
+</style>

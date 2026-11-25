@@ -10,6 +10,8 @@ import data from '../../data/words.json';
 import { shelfOf } from '../../lib/letters.js';
 import { phrasesWith, isPhrase } from '../../lib/phrases.js';
 import { ogImage } from '../../lib/og.js';
+import ExplainStyles from '../../components/ExplainStyles.astro';
+import { explainKeyFor } from '../../lib/explain_keys.js';
 
 export function getStaticPaths() {
   return data.pages.map((p) => ({ params: { slug: p.slug }, props: { p } }));
@@ -99,7 +101,11 @@ const ld = {
     <span>{head}</span>
   </nav>
 
-  <article class="panel word" lang="pt-PT">
+  {/* data-x: this word has an entry in the Portuguese explanatory dictionary.
+      A reader with the interface in Portuguese gets that entry in place of
+      the translations (the script below); everyone else gets the page as is. */}
+  <article class="panel word" lang="pt-PT" data-x={explainKeyFor(p.term, p.pos) ?? undefined} data-xpos={p.pos}
+    data-own={p.synonyms.length > 0 || p.antonyms.length > 0 ? '' : undefined}>
     <header class="wh">
       <h1>{p.term}</h1>
       {p.gender && <span class="muted">({p.gender})</span>}
@@ -110,8 +116,9 @@ const ld = {
       <button class="say" data-src={p.audio ? AUDIO + p.audio : undefined} data-say={p.term} aria-label={`Play ${head}`} title="Listen">🔊</button>
       <button class="share" data-title={`${head} — ${en1}`} aria-label="Share" title="Share">🔗</button>
     </header>
-    <p class="lead" lang="en">{p.trans}</p>
-    {p.trans_ru && <p class="ru muted" lang="ru">🇷🇺 {p.trans_ru}</p>}
+    <div class="xslot"></div>
+    <p class="lead bi" lang="en">{p.trans}</p>
+    {p.trans_ru && <p class="ru muted bi" lang="ru">🇷🇺 {p.trans_ru}</p>}
     {p.note && <p class="muted note" lang="en">{p.note}</p>}
     {p.forms && (p.forms.pl || p.forms.f) && (
       <p class="muted small" lang="en">
@@ -129,7 +136,7 @@ const ld = {
     )}
 
     {p.meanings.length > 0 && (
-      <section>
+      <section class="msec">
         <h2 class="moodlabel" data-t>Meanings</h2>
         <ol class="means">
           {p.meanings.map((m) => (
@@ -137,7 +144,7 @@ const ld = {
               {p.lex && p.meanings.length > 1 && m.pos && <span class="muted pos"><span data-t>{POS[m.pos] ?? m.pos}</span>{m.g ? ` (${m.g})` : ''} </span>}
               {m.s ? <a href={href(m.s)}><strong lang="en">{m.trans}</strong></a> : <strong lang="en">{m.trans}</strong>}
               {m.ru && <span class="muted" lang="ru"> · {m.ru}</span>}
-              {m.pt && <div class="muted small">{m.pt}</div>}
+              {m.pt && <div class="muted small mpt">{m.pt}</div>}
               {m.ex && <div class="small"><em>{m.ex}</em></div>}
             </li>
           ))}
@@ -277,7 +284,56 @@ const ld = {
     <p class="small"><a href={`${base}/dictionary/?q=${encodeURIComponent(head)}`} data-t>Open in the dictionary</a> · <a href={`${base}/practice/`} data-t>Practise now</a></p>
   </div>
 
+  <ExplainStyles />
   <script>
+    import { ui, t as T } from '../../lib/i18n.js';
+    import { explainPt, explainHtml, wireExplain } from '../../lib/explain.js';
+
+    // Interface in Portuguese: the word explained in Portuguese leads, and
+    // the English and Russian meanings follow as one line of translations,
+    // with the meaning-by-meaning list folded under it. The styles below hide
+    // those lines until this has run, so nothing jumps; if the entry does not
+    // arrive (explainPt gives up after 2.5 s), data-x goes and the page is
+    // what it always was. If this script never runs at all, the styles show
+    // the hidden lines again by themselves after four seconds.
+    const art = document.querySelector<HTMLElement>('article.word[data-x]');
+    if (art && ui() === 'pt') {
+      const back = () => art.removeAttribute('data-x');
+      explainPt(art.dataset.x, art.dataset.xpos).then((blocks) => {
+        const slot = art.querySelector<HTMLElement>('.xslot');
+        if (!blocks || !slot) { back(); return; }
+        // A deck page lists its own hand-checked synonyms further down.
+        slot.innerHTML = explainHtml(blocks, { term: art.dataset.x, related: !art.hasAttribute('data-own') });
+        wireExplain(slot);
+        // English only: in the Portuguese interface the order is Portuguese,
+        // then English; Russian readers have their own interface.
+        const en = art.querySelector('.lead')?.textContent?.trim();
+        const ru = '';
+        const line = document.createElement('p');
+        line.className = 'xtr-line';
+        const label = document.createElement('span');
+        label.textContent = `${T('Translations')}: `;
+        line.append(label);
+        if (en) { const x = document.createElement('span'); x.lang = 'en'; x.textContent = en; line.append(x); }
+        if (en && ru) line.append(' · ');
+        if (ru) { const x = document.createElement('span'); x.lang = 'ru'; x.textContent = `🇷🇺 ${ru}`; line.append(x); }
+        slot.after(line);
+        // The meaning-by-meaning list: one tap away, not on the face.
+        const means = art.querySelector('.msec');
+        const list = means?.querySelector('.means');
+        if (list && list.children.length > 1) {
+          const more = document.createElement('details');
+          more.className = 'xtr';
+          const sum = document.createElement('summary');
+          sum.textContent = T('Translations by meaning');
+          more.append(sum, list);
+          line.after(more);
+        }
+        means?.remove();
+        art.classList.add('x-on');
+      }).catch(back);
+    }
+
     document.querySelectorAll<HTMLButtonElement>('.say').forEach((b) => {
       b.onclick = () => {
         const w = window as any;
@@ -332,5 +388,21 @@ const ld = {
     .relw:hover { outline: 1px solid var(--accent); }
     .relw .muted { font-size: 12.5px; }
     .cta { margin-top: 22px; }
+    /* Interface in Portuguese, and the word has a Portuguese entry: the
+       translations wait for it instead of flashing first (see the script).
+       Not display:none: if the script never loads, the animation brings them
+       back after four seconds without any script. */
+    :global(html[lang="pt-PT"]) .word[data-x]:not(.x-on) .bi,
+    :global(html[lang="pt-PT"]) .word[data-x]:not(.x-on) .msec {
+      opacity: 0; max-height: 0; overflow: hidden; animation: xreveal 0s linear 4s forwards;
+    }
+    @keyframes xreveal { to { opacity: 1; max-height: 300vh; } }
+    :global(html[lang="pt-PT"]) .word[data-x]:not(.x-on) .xslot { min-height: 120px; }
+    /* With the entry on: its first line already says "nome feminino". */
+    .word.x-on .bi, .word.x-on .wh > .muted { display: none; }
+    .word.x-on .mpt, .word.x-on .means li .small, .word.x-on .means [lang="ru"] { display: none; }
+    .word.x-on :global(details.xtr) { margin-top: 8px; font-size: 14.5px; }
+    .word.x-on :global(details.xtr) > :global(summary) { color: var(--muted); cursor: pointer; min-height: 32px; }
+    .word.x-on :global(details.xtr) .means { margin-top: 8px; }
   </style>
 </BaseLayout>
