@@ -19,7 +19,7 @@ export const LOCALIZED = [
 export const pageUrl = (lang, section) =>
   `https://azenha.ai/papagaio/${lang === 'en' ? '' : lang + '/'}${section ? section + '/' : ''}`;
 
-/** Title (≤ 60 characters) and description (≤ 160) per section and language.
+/** Title (≤ 60 characters) and description (≤ 155) per section and language.
  *  English keeps the page's own; {n} in Madeirense is the entry count. */
 export const SEO = {
   '': {
@@ -45,7 +45,7 @@ export const SEO = {
   practice: {
     pt: {
       title: 'Cartões de português europeu — PapaGaio',
-      desc: 'Reveja os seus cartões de português europeu no browser: o mesmo baralho e o mesmo calendário de repetição espaçada que no bot do Telegram e na app. Grátis.',
+      desc: 'Reveja os cartões de português europeu no browser: o mesmo baralho e o mesmo calendário de repetição espaçada que no bot do Telegram e na app. Grátis.',
     },
     ru: {
       title: 'Карточки: европейский португальский — PapaGaio',
@@ -65,7 +65,7 @@ export const SEO = {
   read: {
     pt: {
       title: 'Ler português europeu palavra a palavra — PapaGaio',
-      desc: 'Cole qualquer texto em português europeu, uma notícia, uma carta ou uma ementa, e leia-o com cada palavra explicada e comparada com o seu baralho de cartões.',
+      desc: 'Cole qualquer texto em português europeu, uma notícia, uma carta ou uma ementa, e leia-o com cada palavra explicada e comparada com o seu baralho.',
     },
     ru: {
       title: 'Чтение на португальском с переводом слов — PapaGaio',

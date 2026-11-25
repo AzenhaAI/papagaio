@@ -5,6 +5,7 @@
 // dictionary card shows, but in the HTML itself, at its own address, with its
 // own title — the dictionary's ?q= card is invisible to a search engine.
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { fitTitle, fitDesc } from '../../lib/seo.js';
 import AppHandoff from '../../components/AppHandoff.astro';
 import data from '../../data/words.json';
 import { shelfOf } from '../../lib/letters.js';
@@ -32,20 +33,16 @@ const gender = p.gender === 'm' ? 'masculine' : p.gender === 'f' ? 'feminine' : 
 const ru1 = first(p.meanings[0]?.ru ?? p.trans_ru);
 const en1 = first(p.trans);
 
-const title = `${head} — ${en1}${ru1 ? ` · ${ru1}` : ''} | European Portuguese · PapaGaio`;
-// Search results show about 160 characters: keep whole parts that fit, in
-// order. A part that does not fit is skipped, unless the text so far is still
-// short (under 120, which Bing flags): then it is cut at a word boundary.
-const fit = (parts, max = 160) => {
-  let out = '';
-  for (const part of parts) {
-    const next = out ? `${out} ${part}` : part;
-    if (next.length <= max) { out = next; continue; }
-    if (out.length < 120) { out = next.slice(0, max - 1).replace(/\s+\S*$/, '').replace(/[\s,;:—–-]+$/, '') + '…'; break; }
-  }
-  return out;
-};
-const desc = fit([
+// Up to 60 characters: the Russian and the language name go first when the
+// word and its English do not leave room for them.
+const tr = `${head} — ${en1}`;
+const title = fitTitle([
+  ru1 && `${tr} · ${ru1} · European Portuguese`,
+  `${tr} · European Portuguese`,
+  ru1 && `${tr} · ${ru1}`,
+  tr,
+]);
+const desc = fitDesc([
   `${p.term} (${posName}${gender ? ', ' + gender : ''}): ${p.trans}.`,
   ru1 ? `Russian: ${ru1}.` : '',
   p.ex_t ? `«${p.ex_t}»${p.ex_trans ? ' — ' + p.ex_trans : ''}` : '',
