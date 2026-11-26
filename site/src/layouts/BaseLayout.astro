@@ -592,20 +592,20 @@ const active = (p) => here.endsWith(`/${p}`) ? 'active' : '';
     })();
   </script>
 
-  <div id="consent" style="display:none; position:fixed; bottom:14px; left:14px; right:14px; max-width:560px;
-    margin:0 auto; background:var(--panel); border:1px solid var(--panel2); border-radius:14px;
-    padding:16px 18px; z-index:60; box-shadow:0 10px 40px rgba(0,0,0,.4);">
-    <div style="font-size:14.5px; line-height:1.55;" data-t>
-      We'd like to use Google Analytics to see which pages people actually use.
-      It sets cookies. Decline and everything still works — we keep only anonymous,
-      cookieless counts either way.
-    </div>
-    <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
-      <button class="btn" id="consent-yes" data-t>Allow</button>
+  <!-- One slim strip, not a card over the page: the first thing a visitor
+       sees should be PapaGaio, so it waits for the first scroll, tap or key
+       (or ten seconds). Google's script still loads only after "Allow". -->
+  <div id="consent" style="display:none; position:fixed; bottom:10px; left:10px; right:10px; max-width:640px;
+    margin:0 auto; background:var(--panel); border:1px solid var(--panel2); border-radius:12px;
+    padding:8px 10px 8px 14px; z-index:60; box-shadow:0 6px 24px rgba(0,0,0,.25);
+    font-size:13.5px; line-height:1.4; align-items:center; gap:6px 10px; flex-wrap:wrap;">
+    <span style="flex:1 1 220px;"><span data-t>May we use Google Analytics cookies? The site works the same if you decline.</span>
+      <a href={`${base}/privacy/`} class="muted" data-t>Details</a></span>
+    <span style="display:flex; gap:6px; margin-left:auto;">
       <button id="consent-no" style="background:var(--panel2); color:var(--text); border:0;
-        border-radius:10px; padding:10px 20px; font:inherit; font-weight:600; cursor:pointer;" data-t>Decline</button>
-      <a href={`${base}/privacy/`} class="muted" style="align-self:center; font-size:13.5px;" data-t>What we collect</a>
-    </div>
+        border-radius:9px; padding:7px 14px; font:inherit; font-weight:600; cursor:pointer;" data-t>Decline</button>
+      <button class="btn" id="consent-yes" style="padding:7px 14px; font-size:inherit;" data-t>Allow</button>
+    </span>
   </div>
 
   <style is:global>
@@ -629,7 +629,15 @@ const active = (p) => here.endsWith(`/${p}`) ? 'active' : '';
 
     // Consent gate for GA4. Cookieless counting happens regardless.
     const consent = document.getElementById('consent');
-    if (!localStorage.getItem('pg_consent')) consent.style.display = 'block';
+    if (!localStorage.getItem('pg_consent')) {
+      const ask = () => {
+        clearTimeout(timer);
+        for (const ev of ['scroll', 'pointerdown', 'keydown']) removeEventListener(ev, ask, true);
+        if (!localStorage.getItem('pg_consent')) consent.style.display = 'flex';
+      };
+      const timer = setTimeout(ask, 10000);
+      for (const ev of ['scroll', 'pointerdown', 'keydown']) addEventListener(ev, ask, { capture: true, passive: true });
+    }
     document.getElementById('consent-yes').onclick = () => {
       localStorage.setItem('pg_consent', 'yes');
       consent.style.display = 'none';
@@ -706,6 +714,8 @@ const active = (p) => here.endsWith(`/${p}`) ? 'active' : '';
 
     · <span data-t>Part of</span> <a href="https://azenha.ai">azenha.ai</a>
     · <a href="https://azenha.ai/apps/" data-t>All apps</a>
+    · <a href="https://www.instagram.com/azenha.ai/" rel="me noopener" target="_blank">Instagram</a>
+    · <a href="https://www.facebook.com/Azenha.AI" rel="me noopener" target="_blank">Facebook</a>
   </footer>
 <script is:inline>
   // One audio element for the whole site, claimed inside a tap.
