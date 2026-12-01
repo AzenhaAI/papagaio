@@ -49,9 +49,13 @@ import ExplainStyles from '../components/ExplainStyles.astro';
     import { ui, t as T } from '../lib/i18n.js';
     import { explainPt, explainHtml, wireExplain, firstDef } from '../lib/explain.js';
     import { toPtPt } from '../lib/ptpt.js';
+    import { verbTable } from '../lib/verbdata.js';
 
     const AUDIO = 'https://audio.azenha.ai/';
     const API = '/api/deck';
+    const staticFirst = (file, api) => fetch(file)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .catch(() => fetch(api).then((r) => r.json()));
     const LOOKUP = '/api/lookup';
     const SEARCH = '/api/search';
     const TTS = '/api/tts';
@@ -194,7 +198,7 @@ import ExplainStyles from '../components/ExplainStyles.astro';
           // has all twelve, so for verbs it always wins.
           if ((cards[i].pos ?? '').startsWith('verb')) {
             try {
-              const d = await (await fetch(`${CONJ}?v=${encodeURIComponent(cards[i].term)}`)).json();
+              const d = await verbTable(cards[i].term);
               if (d?.conj) entry.conj = d.conj;
               if (d?.examples) entry.conjEx = d.examples;
             } catch { /* the stub is better than nothing */ }
@@ -629,14 +633,16 @@ import ExplainStyles from '../components/ExplainStyles.astro';
       document.getElementById('btn-pt').style.cssText = course === 'pt' ? '' : 'background:var(--panel2); color:var(--text)';
       document.getElementById('btn-en').style.cssText = course === 'en' ? '' : 'background:var(--panel2); color:var(--text)';
       list.innerHTML = '<p class="muted">loading…</p>';
-      const r = await fetch(`${API}?course=${course}&limit=2000`);
-      all = (await r.json()).cards;
+      // The snapshot from the build first (no Worker request), the API when
+      // it is missing.
+      all = await staticFirst(`/papagaio/_def/deck-${course}.json`, `${API}?course=${course}&limit=2000`)
+        .then((d) => d.cards);
       tag = null;
       renderTags();
       render();
     }
     renderHist();
-    fetch('/api/counts').then((r) => r.json())
+    staticFirst('/papagaio/_def/counts.json', '/api/counts')
       .then((c) => {
         if (Number.isFinite(c.lexicon)) {
           document.getElementById('lexcount').textContent = c.lexicon.toLocaleString('en-GB');

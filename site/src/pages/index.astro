@@ -249,7 +249,12 @@ import { APP_LD as ld } from '../lib/app_ld.js';
 
 <script>
   // The headline numbers come from the data, not from prose that goes stale.
-  fetch('/api/counts').then((r) => r.json()).then((c) => {
+  // The build's snapshot first: no Worker request per view (the free plan
+  // counts every one). The API only when the file is missing.
+  fetch('/papagaio/_def/counts.json')
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .catch(() => fetch('/api/counts').then((r) => r.json()))
+    .then((c) => {
     const fmt = (n) => n.toLocaleString('en-GB');
     // A number we could not read is left as the page shipped it. Printing
     // "NaN" where a count belongs looks far more broken than a slightly old

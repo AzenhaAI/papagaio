@@ -26,6 +26,7 @@ import AppHandoff from '../components/AppHandoff.astro';
   <script>
     import { tensePurpose, tenseMarkers, tenseNotes } from '../lib/tenses.js';
     import { ui, t } from '../lib/i18n.js';
+    import { verbList, verbTable } from '../lib/verbdata.js';
 
     const API = '/api/conjugate';
     const TTS = '/api/tts';
@@ -115,8 +116,8 @@ import AppHandoff from '../components/AppHandoff.astro';
     // `note` is the line that says how a typed form led here ("era" → ser).
     async function show(v, note = '') {
       out.innerHTML = `<p class="muted">${esc(t('conjugating…'))}</p>`;
-      const d = await (await fetch(`${API}?v=${encodeURIComponent(v)}`)).json().catch(() => null);
-      if (!d || d.error) {
+      const d = await verbTable(v);
+      if (!d) {
         out.innerHTML = `<p class="muted">«${esc(v)}» ${esc(t('is not a verb we can conjugate.'))}
           ${esc(t('Infinitives end in -ar, -er, -ir (and pôr).'))}</p>`;
         return;
@@ -295,7 +296,7 @@ import AppHandoff from '../components/AppHandoff.astro';
     }
 
     (async () => {
-      const d = await (await fetch(`${API}?list`)).json();
+      const d = await verbList();
       verbs = d.verbs;
       renderIndex('');
     })();
