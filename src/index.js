@@ -21,6 +21,12 @@ import { LEVELS as WORD_LEVELS } from './levels.js';
 import { FORMS } from './forms.js';
 import { courseMap, lessonById, lessonScene, checkGoal, completeLesson } from './course.js';
 
+// The studio's social accounts, as one row of buttons (/follow, /help, /apps).
+const SOCIAL_ROW = [
+  { text: '📸 Instagram', url: 'https://www.instagram.com/azenha.ai/' },
+  { text: '👍 Facebook', url: 'https://www.facebook.com/Azenha.AI' },
+];
+
 const COURSES = {
   pt: { flag: '🇵🇹', name: 'Português' },
   en: { flag: '🇬🇧', name: 'English' },
@@ -279,8 +285,26 @@ async function handleUpdate(update, env) {
           [
             { text: '✨ What it does', url: 'https://azenha.ai/papagaio/features/' },
           ],
+          SOCIAL_ROW,
         ],
       },
+    });
+    return;
+  }
+
+  // The studio's own accounts (Azenha AI publishes PapaGaio): news of new
+  // features and the other apps lands there first.
+  if (text.startsWith('/follow')) {
+    const ui = botUi(await getUser(env, uid), msg.from);
+    await tg(env, 'sendMessage', {
+      chat_id: chat,
+      disable_web_page_preview: true,
+      text: {
+        en: '📣 PapaGaio is made by Azenha AI. New features, Madeira and our other apps — follow us:',
+        pt: '📣 O PapaGaio é feito pela Azenha AI. Novidades, a Madeira e as nossas outras apps — siga-nos:',
+        ru: '📣 PapaGaio делает Azenha AI. Новые функции, Мадейра и другие наши приложения — подписывайтесь:',
+      }[ui] ?? '📣 PapaGaio is made by Azenha AI. New features, Madeira and our other apps — follow us:',
+      reply_markup: { inline_keyboard: [SOCIAL_ROW] },
     });
     return;
   }
@@ -336,7 +360,9 @@ async function handleUpdate(update, env) {
         'Everything is free and there is nothing to buy.\n\n' +
         '📱 On the App Store: apps.apple.com/app/id6802084974\n' +
         '▶️ On Google Play: play.google.com/store/apps/details?id=ai.azenha.papagaio\n' +
-        'Mac, Windows and the web: azenha.ai/papagaio',
+        'Mac, Windows and the web: azenha.ai/papagaio\n' +
+        '📣 /follow — our Instagram and Facebook.',
+      reply_markup: { inline_keyboard: [SOCIAL_ROW] },
     });
     return;
   }

@@ -15,6 +15,7 @@ const MENU = [
   ['madeira',  '🌴 A word of Madeira (1950 dictionary)', '🌴 Uma palavra da Madeira (1950)',      '🌴 Слово Мадейры (словарь 1950 г.)'],
   ['news',     '📰 Today on the island, at your level', '📰 Hoje na ilha, ao seu nível',          '📰 Новости острова под ваш уровень'],
   ['apps',     '🌍 The site and the apps — every link', '🌍 O site e as apps — todos os links',   '🌍 Сайт и приложения — все ссылки'],
+  ['follow',   '📣 Follow us: Instagram, Facebook',  '📣 Siga-nos: Instagram, Facebook',      '📣 Мы в Instagram и Facebook'],
   ['course',   '🎓 The course — lessons with a goal',  '🎓 O curso — lições com objetivo',       '🎓 Курс — уроки с целью'],
   ['talk',     '🎭 Free practice with the AI coach',   '🎭 Prática livre com o treinador IA',    '🎭 Практика с ИИ-коучем'],
   ['stop',     '🏁 End the dialog + error recap',      '🏁 Terminar o diálogo + erros',          '🏁 Закончить диалог + разбор ошибок'],
