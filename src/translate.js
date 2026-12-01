@@ -127,6 +127,48 @@ Answer strictly as JSON:
 }`;
 };
 
+// A Russian reader asked for Portuguese → Russian and got the glosses in
+// English ("passa": "to pass"), the note in Portuguese and Portuguese
+// synonyms under a Russian answer (29.11.2026, a user with no English). The
+// prompt says which language each field is in; the model does not always
+// listen, most of all on the auto->pt path, where the answer flips to Russian.
+// Script is a reliable check for Russian: these fields must be Cyrillic.
+const CYR = /[\u0400-\u04FF]/;
+export const offScript = (o, target) => {
+  const bad = [];
+  for (const [i, x] of (Array.isArray(o?.senses) ? o.senses : []).entries()) {
+    if (x?.gloss && !CYR.test(x.gloss)) bad.push(`senses[${i}].gloss`);
+    if (target === 'ru') {
+      for (const w of [...(x?.synonyms ?? []), ...(x?.antonyms ?? [])]) {
+        if (w && !CYR.test(w)) { bad.push(`senses[${i}].syn`); break; }
+      }
+    }
+  }
+  if (o?.note && !CYR.test(o.note)) bad.push('note');
+  for (const c of Array.isArray(o?.corrections) ? o.corrections : []) {
+    if (c?.why && !CYR.test(c.why)) { bad.push('corrections.why'); break; }
+  }
+  return bad;
+};
+
+// What is still in the wrong language after a second try is dropped: no
+// gloss is better than an English one for someone who reads only Russian.
+export const keepRussian = (o, target) => ({
+  ...o,
+  note: o?.note && CYR.test(o.note) ? o.note : '',
+  corrections: (Array.isArray(o?.corrections) ? o.corrections : [])
+    .map((c) => (c?.why && !CYR.test(c.why) ? { ...c, why: '' } : c)),
+  senses: (Array.isArray(o?.senses) ? o.senses : [])
+    .filter((x) => x?.gloss && CYR.test(x.gloss))
+    .map((x) => (target === 'ru'
+      ? {
+          ...x,
+          synonyms: (x.synonyms ?? []).filter((w) => w && CYR.test(w)),
+          antonyms: (x.antonyms ?? []).filter((w) => w && CYR.test(w)),
+        }
+      : x)),
+});
+
 export async function translate(env, text, direction, ui, { same = 'flip' } = {}) {
   const input = String(text ?? '').trim().slice(0, MAX_LEN);
   if (!input) throw new Error('empty input');
@@ -174,6 +216,25 @@ export async function translate(env, text, direction, ui, { same = 'flip' } = {}
   } catch {
     // The model ignored the schema — still better than failing the request.
     out = { direction: 'en->pt', translation: raw, literal: '', register: 'neutral', br_diff: [], note: '' };
+  }
+
+  // An empty translation is no answer: on single words ("giro") the model
+  // now and then took the word for English and handed back nothing. Asked
+  // once more with the same prompt, it nearly always answers.
+  if (!String(out?.translation ?? '').trim()) {
+    try {
+      const again = JSON.parse(await chat(
+        env,
+        [
+          { role: 'system', content: system },
+          { role: 'user', content: input },
+        ],
+        { json: true }
+      ));
+      if (String(again?.translation ?? '').trim()) out = again;
+    } catch {
+      // Keep the first answer rather than fail the request.
+    }
   }
 
   // The default answer (auto->pt, flip): Portuguese input must land in the
@@ -236,6 +297,43 @@ export async function translate(env, text, direction, ui, { same = 'flip' } = {}
     if (outUrls.length === inUrls.length && outUrls.some((u, i) => u !== inUrls[i])) {
       let n = 0;
       out.translation = out.translation.replace(/https?:\/\/[^\s)\]]*[^\s)\].,;:!?]/g, () => inUrls[n++]);
+    }
+  }
+
+  // The reader thinks in Russian: every explanation must be Russian. An
+  // answer whose glosses came back in another language is asked once more as
+  // an explicit pair (the pair prompt keeps the languages apart far better),
+  // then whatever is still off is dropped. Only a requested explanation of a
+  // word in its own language ('explain', pt->pt) is meant to be in that
+  // language. The model can also contradict itself ("detected": "pt" with
+  // "direction": "en->pt"): a same-language answer nobody asked for is
+  // redone as the input language into the reader's.
+  if (helper === 'Russian') {
+    let target = /^(?:pt|en|ru)->(pt|en|ru)$/.exec(forcedDirection ?? out.direction ?? '')?.[1];
+    const from = out.detected ?? /^(pt|en|ru)->/.exec(out.direction ?? '')?.[1];
+    const meant = same === 'explain' && target === from;
+    if (target && from && !meant) {
+      const before = offScript(out, target);
+      if (before.length) {
+        if (target === from) target = from === 'ru' ? 'pt' : 'ru';
+        try {
+          const again = JSON.parse(await chat(
+            env,
+            [
+              { role: 'system', content: PAIR_SYSTEM(from, target, helper) },
+              { role: 'user', content: input },
+            ],
+            { json: true }
+          ));
+          if (again?.translation && offScript(again, target).length < before.length) {
+            out = { ...again, detected: from };
+            forcedDirection = `${from}->${target}`;
+          }
+        } catch {
+          // Keep the first answer; the filter below still cleans it.
+        }
+        out = keepRussian(out, target);
+      }
     }
   }
 
