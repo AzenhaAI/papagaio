@@ -671,6 +671,18 @@ export async function handleApi(request, env, path) {
       ).bind(raw).first().catch(() => null);
       if (hit?.lemma) ruQ = hit.lemma.toLowerCase();
     }
+    // A form the table does not know («сдачу») gets a few cheap guesses at
+    // its dictionary form, searched alongside it: the index answers only
+    // whole words, so «сдачу» alone found nothing at all.
+    const ruGuesses = [];
+    if (/[а-яё]/.test(raw) && ruQ === raw && !raw.includes(' ') && raw.length >= 4) {
+      const swap = [['ами', 'а'], ['ями', 'я'], ['ой', 'а'], ['ей', 'я'], ['ом', ''], ['ем', 'е'],
+        ['ах', 'а'], ['ях', 'я'], ['ов', ''], ['у', 'а'], ['ю', 'я'], ['ы', 'а'], ['и', 'а'],
+        ['и', 'я'], ['и', 'ь'], ['е', 'а'], ['е', 'о'], ['а', '']];
+      for (const [end, to] of swap) {
+        if (raw.endsWith(end) && raw.length - end.length >= 3) ruGuesses.push(raw.slice(0, -end.length) + to);
+      }
+    }
     // The index has to do the work, and it takes some coaxing. The wide query
     // below ORs a prefix pattern against two substring patterns and a function
     // over trans_ru; one unindexable branch is enough for SQLite to give up and
@@ -792,7 +804,7 @@ export async function handleApi(request, env, path) {
     // check drops. A failed index read is logged and its answer not cached:
     // an empty result kept for a month would hide the word long after.
     const phrase = (cyr ? ruQ : s).includes(' ');
-    const ids = await indexSearch(env, course, cyr ? [s, ruNorm(raw), ruNorm(ruQ)] : [s], phrase ? 75 : 25)
+    const ids = await indexSearch(env, course, cyr ? [s, ruNorm(raw), ruNorm(ruQ), ...ruGuesses.slice(0, 3).map(ruNorm)] : [s], phrase ? 75 : 25)
       .catch((e) => { console.error('search index', e?.message ?? e); indexFailed = true; return []; });
     if (ids) {
       results = await cardsById(ids);
@@ -804,6 +816,20 @@ export async function handleApi(request, env, path) {
       }
       // fold is for the check above, not for the app.
       results = results.map(({ fold: _f, ...r }) => r);
+      // A Russian word as the FIRST sense of a row outranks it as a later
+      // one, whatever the frequency: «сдача» is troco («сдача; мелочь…»)
+      // before entrega («передача, доставка; …; сдача, капитуляция»).
+      if (cyr && !phrase) {
+        const keys = [ruNorm(ruQ), ruNorm(raw), ...ruGuesses.map(ruNorm)].filter(Boolean);
+        const first = (r) => {
+          const lead = ruNorm(String(r.trans_ru ?? '').split(';')[0]);
+          return lead.split(',').some((a) => keys.some((k) => {
+            const t = a.trim();
+            return t === k || t.startsWith(`${k} `) || t.startsWith(`${k}(`);
+          })) ? 0 : 1;
+        };
+        results = results.map((r, i) => [first(r), i, r]).sort((x, y) => x[0] - y[0] || x[1] - y[1]).map((x) => x[2]);
+      }
     } else {
       ({ results } = await env.DB.prepare(
         `SELECT id, term, trans, trans_ru, trans_pt, pos, gender, freq FROM cards

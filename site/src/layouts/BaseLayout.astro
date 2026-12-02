@@ -735,6 +735,62 @@ const active = (p) => here.endsWith(`/${p}`) ? 'active' : '';
       });
     }
 
+    // A first visit from a browser in Russian or Portuguese: one line in
+    // that language offers to switch the interface and the answers at once.
+    // The site stays English until the tap (Kirill, 02.12.2026); either
+    // answer is remembered (pg_invited).
+    (() => {
+      let lang = null;
+      try {
+        if (localStorage.getItem('pg_ui') || localStorage.getItem('pg_invited')) return;
+        // A /ru/ or /pt/ address (from search) asks in its own language,
+        // whatever the browser: its interface is already that language, its
+        // answers are not yet.
+        const page = document.documentElement.getAttribute('data-ui');
+        const n = String(navigator.language || '').toLowerCase();
+        lang = page === 'ru' || page === 'pt' ? page : n.startsWith('ru') ? 'ru' : n.startsWith('pt') ? 'pt' : null;
+      } catch (e) { return; }
+      if (!lang) return;
+      const main = document.querySelector('main');
+      if (!main) return;
+      const ru = lang === 'ru';
+      const bar = document.createElement('div');
+      bar.id = 'firstinvite';
+      bar.className = 'panel';
+      bar.lang = ru ? 'ru' : 'pt-PT';
+      bar.style.cssText = 'border:1.5px solid var(--accent); margin:0 0 14px; display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center;';
+      const p = document.createElement('div');
+      p.style.cssText = 'flex:1 1 240px;';
+      p.innerHTML = '<strong style="font-size:16px;"></strong><div class="muted" style="font-size:14px; margin-top:2px;"></div>';
+      p.querySelector('strong').textContent = ru ? 'Говорите по-русски?' : 'Fala português?';
+      p.querySelector('div').textContent = ru
+        ? 'Сайт и ответы будут на русском. Изменить можно в любой момент.'
+        : 'O site e os significados passam a português. Pode mudar a qualquer momento.';
+      const no = document.createElement('button');
+      no.className = 'btn';
+      no.style.cssText = 'background:var(--panel2); color:var(--text);';
+      no.textContent = ru ? 'Нет, спасибо' : 'Não, obrigado';
+      const yes = document.createElement('button');
+      yes.className = 'btn';
+      yes.textContent = ru ? 'Включить русский' : 'Usar português';
+      no.onclick = () => { try { localStorage.setItem('pg_invited', '1'); } catch (e) {} bar.remove(); };
+      yes.onclick = () => {
+        try {
+          localStorage.setItem('pg_invited', '1');
+          localStorage.setItem('pg_ui', lang);
+          localStorage.setItem('pg_dict_to', lang);
+          if (ru) localStorage.setItem('pg_tr_to', 'ru');
+          sessionStorage.removeItem('pg_lang_offer');
+        } catch (e) {}
+        const hl = ru ? 'ru' : 'pt-PT';
+        const alt = document.querySelector(`link[rel="alternate"][hreflang="${hl}"]`);
+        if (alt) location.href = new URL(alt.href).pathname + location.search + location.hash;
+        else location.reload();
+      };
+      bar.append(p, no, yes);
+      main.prepend(bar);
+    })();
+
     (() => {
       let v = null;
       try { v = sessionStorage.getItem('pg_lang_offer'); } catch (e) {}
