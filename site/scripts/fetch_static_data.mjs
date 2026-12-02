@@ -7,7 +7,7 @@
 // once a day and the deck between deploys at most, so a snapshot per build
 // serves the same answer for nothing. Pages fall back to the API when a file
 // is missing, so a build that could not reach the API still works.
-import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, existsSync, readFileSync } from 'node:fs';
 import { conjugate } from '../../src/conjugate.js';
 import { VERBS } from '../../src/verbs.js';
 import { GLOSS_RU } from '../../src/verbs_ru.js';
@@ -17,6 +17,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', '_def');
+const ROOT_DATA = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'data');
 const API = 'https://azenha.ai';
 const files = [
   // Kept even when the server has no saved counts ({stale: true}): the pages
@@ -34,6 +35,16 @@ for (const [name, path, ok] of files) {
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const d = await r.json();
     if (!ok(d)) throw new Error('unexpected shape');
+    // Russian examples and notes for the Portuguese deck (data/deck_ru.json):
+    // merged here, so the pages need no database column for them.
+    if (name === 'deck-pt.json') {
+      const ru = JSON.parse(readFileSync(join(ROOT_DATA, 'deck_ru.json'), 'utf8')).cards;
+      for (const c of d.cards) {
+        const x = ru[c.id];
+        if (x?.e) c.ex_trans_ru = x.e;
+        if (x?.n) c.note_ru = x.n;
+      }
+    }
     writeFileSync(out, JSON.stringify(d));
     console.log(`static data: ${name} (${path})`);
   } catch (e) {

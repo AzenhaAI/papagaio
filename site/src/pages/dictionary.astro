@@ -191,7 +191,7 @@ import ExplainStyles from '../components/ExplainStyles.astro';
           ${c.entry ? `<button class="morebtn" data-i="${i}"
             style="background:none; border:1px solid #2a4433; border-radius:8px; color:var(--accent);
                    cursor:pointer; font-size:14px; padding:9px 14px; min-height:40px;">📖 ${esc(T('more'))}</button>` : ''}
-          ${c.note && MEAN === 'en' ? `<div class="muted" style="width:100%; font-size:14px;">${c.note}</div>` : ''}
+          ${(RU && c.note_ru) ? `<div class="muted" style="width:100%; font-size:14px;">${esc(c.note_ru)}</div>` : (c.note && MEAN === 'en' ? `<div class="muted" style="width:100%; font-size:14px;">${c.note}</div>` : '')}
           ${c.ex_t ? `<div class="muted" style="width:100%; font-size:14px; font-style:italic;">${c.ex_t}</div>` : ''}
           ${c.entry ? `<div class="entrybox" id="e${i}" style="display:none; width:100%;"></div>` : ''}
         </div>`).join('') || missHtml(q);
@@ -394,7 +394,7 @@ import ExplainStyles from '../components/ExplainStyles.astro';
             ${d.source === 'deck' ? pageLink({ ...c, course: c.course ?? 'pt', entry: 1 }) : ''}
             ${d.source === 'lookup' ? '<span class="muted" style="font-size:12.5px;">looked up live</span>' : ''}
           </div>
-          ${c.note && MEAN === 'en' ? `<div class="muted" style="font-size:14px;">${esc(c.note)}</div>` : ''}
+          ${(RU && c.note_ru) ? `<div class="muted" style="font-size:14px;">${esc(c.note_ru)}</div>` : (c.note && MEAN === 'en' ? `<div class="muted" style="font-size:14px;">${esc(c.note)}</div>` : '')}
           ${c.ex_t ? `<div class="muted" style="font-size:14px; font-style:italic;">${esc(c.ex_t)}</div>` : ''}
           <div id="e-look"></div>
         </div>`;
@@ -560,7 +560,7 @@ import ExplainStyles from '../components/ExplainStyles.astro';
       const line = (pt, en) => `<div style="margin-bottom:12px;">
         <div style="font-size:15.5px;">${esc(pt)}</div>
         ${en ? `<div class="muted" style="font-size:14px;">${esc(en)}</div>` : ''}</div>`;
-      if (card?.ex_t) ex += line(card.ex_t, card.ex_trans);
+      if (card?.ex_t) ex += line(card.ex_t, (RU && card.ex_trans_ru) || card.ex_trans);
       if (e.collocations?.length) ex += e.collocations.map((c) => line(c.t, (RU && c.trans_ru) || c.trans)).join('');
       if (e.lit?.length) ex += e.lit.map((l) =>
         `<div style="margin-top:10px; font-size:14.5px; font-style:italic;">💬 ${esc(l.text)}<br />
