@@ -6,7 +6,7 @@
 // each line goes through t(), and a Russian interface reads the example's
 // Russian translation instead of the English one.
 
-import { ui, t } from './i18n.js';
+import { ui, t, meaningsIn } from './i18n.js';
 
 // What each tense is *for*, the way teachers in Portugal head a worksheet
 // ("Imperfeito do Indicativo – hábitos e descrição no passado"). Same tables as
@@ -97,7 +97,7 @@ export const tenseNotes = (k, e, { sound = true, conj } = {}) => {
     <span style="color:var(--text);">${esc(en)}</span></div>`;
   const trap = trapLine(k, e, conj);
   if (trap) h += `<div style="font-size:12.5px; color:var(--warn); margin-top:2px;">${esc(trap)}</div>`;
-  const tr = (ui() === 'ru' && e?.ru) || e?.en;
+  const tr = (meaningsIn() === 'ru' && e?.ru) || e?.en;
   if (e?.pt) h += `<div style="margin-top:6px; display:flex; gap:6px; align-items:flex-start;">
     <div><div style="font-size:14.5px; font-style:italic;">${esc(e.pt)}</div>
     ${tr ? `<div class="muted" style="font-size:12.5px;">${esc(tr)}</div>` : ''}</div>

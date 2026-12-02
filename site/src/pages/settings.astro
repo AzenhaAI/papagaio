@@ -30,7 +30,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <div class="row">
       <div>
         <strong data-t>Russian meanings</strong>
-        <p data-t>Shows Russian meanings in the dictionary even when the interface is in English or Portuguese.</p>
+        <p data-t>Shows the dictionary's meanings in Russian. The interface language does not change this.</p>
       </div>
       <label class="switch" aria-label="Russian meanings in the dictionary" data-ta>
         <input type="checkbox" id="ru" /><span></span>
@@ -104,8 +104,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       var T = function (x) { return window.pgT ? window.pgT(x) : x; };
       // Russian: one switch the translator and the dictionary both read.
       var ru = $('ru');
-      ru.checked = localStorage.getItem('pg_ru') === '1';
-      ru.onchange = function () { localStorage.setItem('pg_ru', ru.checked ? '1' : '0'); };
+      // The same pick as the dictionary's "Meanings" control (i18n.js).
+      ru.checked = localStorage.getItem('pg_dict_to') === 'ru';
+      ru.onchange = function () {
+        localStorage.setItem('pg_dict_to', ru.checked ? 'ru' : 'en');
+      };
 
       // Theme: "system" removes the override and follows the device.
       var segs = document.querySelectorAll('.seg button');

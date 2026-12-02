@@ -22,10 +22,39 @@ export function ui() {
     const v = localStorage.getItem('pg_ui');
     if (UI.includes(v)) return v;
   } catch (e) { /* storage blocked: fall through to the browser language */ }
-  const n = String((typeof navigator !== 'undefined' && navigator.language) || '').toLowerCase();
-  if (n.startsWith('ru')) return 'ru';
-  if (n.startsWith('pt')) return 'pt';
+  // English until someone picks otherwise: the browser's language is not a
+  // choice (Kirill, 02.12.2026).
   return 'en';
+}
+
+// The interface language is only the interface. What the dictionary's
+// meanings are shown in (pg_dict_to) and what the translator translates
+// Portuguese into (pg_tr_to) are two settings of their own, English until
+// picked, and nothing but their own controls changes them. BaseLayout's
+// inline script moves the older keys over once and repeats these reads in
+// ES5 (pgMean, pgTo); keep them in step.
+export function meaningsIn() {
+  try {
+    const v = localStorage.getItem('pg_dict_to');
+    if (UI.includes(v)) return v;
+  } catch (e) { /* storage blocked */ }
+  return 'en';
+}
+
+export function setMeaningsIn(v) {
+  if (!UI.includes(v)) return;
+  try { localStorage.setItem('pg_dict_to', v); } catch (e) { /* forgetful store */ }
+  try { document.documentElement.setAttribute('data-mean', v); } catch (e) {}
+}
+
+export function translateTo() {
+  try { if (localStorage.getItem('pg_tr_to') === 'ru') return 'ru'; } catch (e) {}
+  return 'en';
+}
+
+export function setTranslateTo(v) {
+  if (v !== 'en' && v !== 'ru') return;
+  try { localStorage.setItem('pg_tr_to', v); } catch (e) { /* forgetful store */ }
 }
 
 export function setUi(v) {
@@ -69,6 +98,11 @@ const RU = {
   "The next 10,000 most frequent words of the dictionary, one page each, by first letter.": "Следующие 10 000 самых частых слов словаря, у каждого своя страница, по первой букве.",
   "Word page": "Страница слова",
   "Browse every deck word, one page each": "Все слова колоды — у каждого своя страница",
+  "more": "подробнее",
+  "Not found in the dictionary.": "В словаре не нашлось.",
+  "Ask the translator:": "Спросить переводчик:",
+  "In the deck:": "В колоде:",
+  "abbrev": "сокр.",
   "page": "страница",
   "Words": "Слова",
   "Meanings": "Значения",
@@ -275,14 +309,22 @@ const RU = {
   "— {n} entries.": "— статей: {n}.",
   "The definitions are the author's; the modern spelling, the English and Russian meanings and the links to standard Portuguese are ours.": "Определения — авторские; современная орфография, английские и русские значения и ссылки на стандартный португальский — наши.",
   "Preview: these meanings are not checked yet.": "Предварительная версия: эти значения ещё не проверены.",
-  "Search a word or a meaning — semilha, potato, картофель…": "Ищи слово или значение — semilha, potato, картофель…",
+  "Search a word or a meaning — semilha, potato…": "Ищи слово или значение — semilha, картофель…",
   "Meaning not established": "Значение не установлено",
   "In standard Portuguese:": "В стандартном португальском:",
   "Found:": "Найдено:",
   // Settings, the cookie banner, the dictionary's form line
   "Languages": "Языки",
   "Russian meanings": "Русские значения",
-  "Shows Russian meanings in the dictionary even when the interface is in English or Portuguese.": "Показывает русские значения в словаре, даже если интерфейс на английском или португальском.",
+  "Shows the dictionary's meanings in Russian. The interface language does not change this.": "Показывает значения в словаре по-русски. Язык интерфейса на это не влияет.",
+  "This is a sentence — translate it in the Translator": "Это предложение — переведи его в Переводчике",
+  "the meaning, with synonyms and antonyms.": "значение, синонимы и антонимы.",
+  "Show the answers in Russian?": "Показывать ответы по-русски? Сейчас словарь и переводчик отвечают на другом языке.",
+  "Show the meanings in Portuguese?": "Показывать значения в словаре по-португальски?",
+  "Keep English": "Оставить английский",
+  "Yes, in Russian": "Да, по-русски",
+  "Yes, in Portuguese": "Да, по-португальски",
+  "All meanings and forms of “{w}” in the Dictionary": "Все значения и формы «{w}» в Словаре",
   "Russian meanings in the dictionary": "Русские значения в словаре",
   "Interface": "Интерфейс",
   "Switch EN · PT · RU at the top of any page. The apps speak the same three languages.": "Переключатель EN · PT · RU — вверху каждой страницы. Приложения говорят на тех же трёх языках.",
@@ -368,6 +410,10 @@ const PT = {
   "The next 10,000 most frequent words of the dictionary, one page each, by first letter.": "As 10 000 palavras seguintes mais frequentes do dicionário, cada uma com a sua página, pela primeira letra.",
   "Word page": "Página da palavra",
   "Browse every deck word, one page each": "Todas as palavras do baralho, cada uma com a sua página",
+  "Not found in the dictionary.": "Não está no dicionário.",
+  "Ask the translator:": "Perguntar ao tradutor:",
+  "In the deck:": "No baralho:",
+  "abbrev": "abrev.",
   "page": "página",
   "Words": "Palavras",
   "Meanings": "Significados",
@@ -575,14 +621,22 @@ const PT = {
   "— {n} entries.": "— {n} entradas.",
   "The definitions are the author's; the modern spelling, the English and Russian meanings and the links to standard Portuguese are ours.": "As definições são do autor; a ortografia moderna, os significados em inglês e em russo e as ligações ao português padrão são nossos.",
   "Preview: these meanings are not checked yet.": "Pré-visualização: estes significados ainda não foram verificados.",
-  "Search a word or a meaning — semilha, potato, картофель…": "Pesquise uma palavra ou um significado — semilha, potato, картофель…",
+  "Search a word or a meaning — semilha, potato…": "Pesquise uma palavra ou um significado — semilha, batata…",
   "Meaning not established": "Significado incerto",
   "In standard Portuguese:": "No português padrão:",
   "Found:": "Encontradas:",
   // Settings, the cookie banner, the dictionary's form line
   "Languages": "Idiomas",
   "Russian meanings": "Significados em russo",
-  "Shows Russian meanings in the dictionary even when the interface is in English or Portuguese.": "Mostra os significados em russo no dicionário mesmo com a interface em inglês ou em português.",
+  "Shows the dictionary's meanings in Russian. The interface language does not change this.": "Mostra os significados do dicionário em russo. A língua da interface não altera isto.",
+  "This is a sentence — translate it in the Translator": "Isto é uma frase — traduz no Tradutor",
+  "the meaning, with synonyms and antonyms.": "o significado, com sinónimos e antónimos.",
+  "Show the answers in Russian?": "Mostrar as respostas em russo?",
+  "Show the meanings in Portuguese?": "Mostrar os significados do dicionário em português? Agora estão noutra língua.",
+  "Keep English": "Manter inglês",
+  "Yes, in Russian": "Sim, em russo",
+  "Yes, in Portuguese": "Sim, em português",
+  "All meanings and forms of “{w}” in the Dictionary": "Todos os significados e formas de «{w}» no Dicionário",
   "Russian meanings in the dictionary": "Significados em russo no dicionário",
   "Interface": "Interface",
   "Switch EN · PT · RU at the top of any page. The apps speak the same three languages.": "Mude entre EN · PT · RU no topo de qualquer página. As aplicações falam as mesmas três línguas.",

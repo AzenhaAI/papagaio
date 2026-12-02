@@ -140,7 +140,7 @@ const ld = {
             <li>
               {p.lex && p.meanings.length > 1 && m.pos && <span class="muted pos"><span data-t>{POS[m.pos] ?? m.pos}</span>{m.g ? ` (${m.g})` : ''} </span>}
               {m.s ? <a href={href(m.s)}><strong lang="en">{m.trans}</strong></a> : <strong lang="en">{m.trans}</strong>}
-              {m.ru && <span class="muted" lang="ru"> · {m.ru}</span>}
+              {m.ru && <span class="muted" lang="ru"><span class="sep"> · </span>{m.ru}</span>}
               {m.pt && <div class="muted small mpt">{m.pt}</div>}
               {m.ex && <div class="small"><em>{m.ex}</em></div>}
             </li>
@@ -169,7 +169,7 @@ const ld = {
           <div class="coll">
             {c.s ? <a href={href(c.s)}><code>{c.t}</code></a> : <code>{c.t}</code>}
             <span class="muted" lang="en"> — {c.trans}</span>
-            {c.ru && <span class="muted" lang="ru"> · {c.ru}</span>}
+            {c.ru && <span class="muted" lang="ru"><span class="sep"> · </span>{c.ru}</span>}
           </div>
         ))}
       </section>
@@ -283,7 +283,7 @@ const ld = {
 
   <ExplainStyles />
   <script>
-    import { ui, t as T } from '../../lib/i18n.js';
+    import { ui, t as T, meaningsIn } from '../../lib/i18n.js';
     import { explainPt, explainHtml, wireExplain } from '../../lib/explain.js';
 
     // Interface in Portuguese: the word explained in Portuguese leads, and
@@ -294,7 +294,10 @@ const ld = {
     // what it always was. If this script never runs at all, the styles show
     // the hidden lines again by themselves after four seconds.
     const art = document.querySelector<HTMLElement>('article.word[data-x]');
-    if (art && ui() === 'pt') {
+    // Portuguese interface, meanings in another language: the page as it
+    // always was, at once (the styles hide those lines while data-x is set).
+    if (art && meaningsIn() !== 'pt') art.removeAttribute('data-x');
+    else if (art) {
       const back = () => art.removeAttribute('data-x');
       explainPt(art.dataset.x, art.dataset.xpos).then((blocks) => {
         const slot = art.querySelector<HTMLElement>('.xslot');
@@ -304,8 +307,10 @@ const ld = {
         wireExplain(slot);
         // English only: in the Portuguese interface the order is Portuguese,
         // then English; Russian readers have their own interface.
-        const en = art.querySelector('.lead')?.textContent?.trim();
-        const ru = '';
+        // Under the Russian interface the translation is the Russian one.
+        const ruLine = '';
+        const en = ruLine ? '' : art.querySelector('.lead')?.textContent?.trim();
+        const ru = ruLine || '';
         const line = document.createElement('p');
         line.className = 'xtr-line';
         const label = document.createElement('span');
@@ -389,14 +394,27 @@ const ld = {
        translations wait for it instead of flashing first (see the script).
        Not display:none: if the script never loads, the animation brings them
        back after four seconds without any script. */
-    :global(html[lang="pt-PT"]) .word[data-x]:not(.x-on) .bi,
-    :global(html[lang="pt-PT"]) .word[data-x]:not(.x-on) .msec {
+    :global(html[data-mean="pt"]) .word[data-x]:not(.x-on) .bi,
+    :global(html[data-mean="pt"]) .word[data-x]:not(.x-on) .msec {
       opacity: 0; max-height: 0; overflow: hidden; animation: xreveal 0s linear 4s forwards;
     }
     @keyframes xreveal { to { opacity: 1; max-height: 300vh; } }
-    :global(html[lang="pt-PT"]) .word[data-x]:not(.x-on) .xslot { min-height: 120px; }
+    :global(html[data-mean="pt"]) .word[data-x]:not(.x-on) .xslot { min-height: 120px; }
     /* With the entry on: its first line already says "nome feminino". */
     .word.x-on .bi, .word.x-on .wh > .muted { display: none; }
+    /* The meanings in the language picked in the dictionary (<html
+       data-mean>, set before paint). English: no Russian, no Portuguese
+       definition lines. Russian: the Russian line leads and the English one
+       goes wherever a Russian one exists. */
+    :global(html:not([data-mean="ru"])) .word [lang="ru"], :global(html[data-mean="en"]) .word .mpt { display: none; }
+    :global(html[data-mean="ru"]) .word .mpt { display: none; }
+    :global(html[data-mean="ru"]) .word:has(> p.ru) > .lead { display: none; }
+    :global(html[data-mean="ru"]) .word > p.ru { font-size: 1.35rem; color: var(--text); font-weight: 600; }
+    :global(html[data-mean="ru"]) .means li:has([lang="ru"]) strong[lang="en"],
+    :global(html[data-mean="ru"]) .word :has(> [lang="ru"]) > [lang="en"],
+    :global(html[data-mean="ru"]) .word [lang="ru"] .sep { display: none; }
+    :global(html[data-mean="ru"]) .means [lang="ru"] { color: var(--text); font-weight: 600; }
+    :global(html[data-reader="en"]) .word.x-on [lang="ru"] { display: none; }
     .word.x-on .mpt, .word.x-on .means li .small, .word.x-on .means [lang="ru"] { display: none; }
     .word.x-on :global(details.xtr) { margin-top: 8px; font-size: 14.5px; }
     .word.x-on :global(details.xtr) > :global(summary) { color: var(--muted); cursor: pointer; min-height: 32px; }

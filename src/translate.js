@@ -374,7 +374,10 @@ export async function translate(env, text, direction, ui, { same = 'flip' } = {}
     // renders only its opening line, and in Portuguese it slips into Brazil
     // (ônibus, pegar o trem) — both worse than no line at all.
     // A single word has no word order to show: "literally: обригадо".
-    literal: /\n/.test(input) || input.length > 200 || !/\S\s+\S/.test(input.trim()) || /\b(ônibus|trem|celular|você|pegar o)\b/i.test(out.literal ?? '')
+    // And never into Portuguese: a word-for-word Portuguese line ("Onde a
+    // mais próxima farmácia?") is wrong Portuguese under the right one, and
+    // a beginner copies it. A literal helps only in the reader's language.
+    literal: /->pt$/.test(dir) || /\n/.test(input) || input.length > 200 || !/\S\s+\S/.test(input.trim()) || /\b(ônibus|trem|celular|você|pegar o)\b/i.test(out.literal ?? '')
       ? '' : plainHyphen(out.literal),
     register: out.register || 'neutral',
     br_diff: brDiff,

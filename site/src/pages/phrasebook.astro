@@ -81,10 +81,10 @@ const ru1 = (p) => String(p.meanings?.[0]?.ru ?? p.trans_ru ?? '').split(/[;/]| 
     .phr-say { background: none; border: 0; cursor: pointer; font-size: 16px; }
     .phr-note, .phr-ex { font-size: 13.5px; margin-top: 2px; }
     .phr-ex { font-style: italic; }
-    /* The meaning in the reader's language: Russian on the Russian pages. */
+    /* The meaning in the reader's language: Russian when the dictionary is set to Russian. */
     .tr-ru { display: none; }
-    :global(html[data-ui="ru"]) .tr-ru { display: inline; }
-    :global(html[data-ui="ru"]) .tr-en { display: none; }
+    :global(html[data-mean="ru"]) .tr-ru { display: inline; }
+    :global(html[data-mean="ru"]) .tr-en { display: none; }
   </style>
 
   <p class="muted" style="margin-top:22px; font-size:13.5px;" data-th="phrasebook.footer">

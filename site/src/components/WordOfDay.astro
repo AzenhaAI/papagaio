@@ -58,7 +58,7 @@
       term.textContent = w.t;
       term.href = href;
       document.getElementById('wotd-open').href = href;
-      document.getElementById('wotd-trans').textContent = lang === 'ru' && w.r ? w.r : w.e;
+      document.getElementById('wotd-trans').textContent = document.documentElement.getAttribute('data-mean') === 'ru' && w.r ? w.r : w.e;
       document.getElementById('wotd-ex').textContent = w.x;
       document.getElementById('wotd-exe').textContent = w.xe ?? '';
       document.getElementById('wotd-date').textContent = new Date().toLocaleDateString(

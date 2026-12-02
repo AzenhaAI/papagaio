@@ -63,6 +63,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <div id="diff" style="margin-top:12px;"></div>
       <div id="note" class="muted" style="margin-top:10px;"></div>
       <div id="senses" style="margin-top:12px;"></div>
+      <a id="todict" style="display:none; margin-top:12px; align-items:center; gap:8px; min-height:44px; color:var(--accent); text-decoration:none;">📖 <span></span> →</a>
     </div>
 
     <!-- A paragraph is the reader's job, as in the app: the link whispers
@@ -112,6 +113,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       color: var(--text); font: inherit; font-size: 14.5px; padding: 8px 10px;
       border-radius: 8px; cursor: pointer; white-space: nowrap;
     }
+    /* The target menu opens leftwards: at 320 px it ran 31 px off screen. */
+    #tomenu { left: auto; right: 0; max-width: calc(100vw - 32px); }
     .pickmenu button:hover { background: var(--panel2); }
     .pickmenu button.on { color: var(--accent); font-weight: 600; }
     #swap { color: var(--muted); }
@@ -134,18 +137,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   </style>
 
   <script>
-    import { ui, t as T, langName } from '../lib/i18n.js';
+    import { ui, t as T, langName, translateTo, setTranslateTo } from '../lib/i18n.js';
 
     const $ = (id) => document.getElementById(id);
     const API = '';   // same origin: /api/* is routed to the worker
     const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
-    const UI_LANG = ui();
     const LANGS = ['pt', 'en', 'ru'];
     const FLAG = { pt: '🇵🇹', en: '🇬🇧', ru: '🇷🇺' };
     const NAME = { pt: 'Portuguese', en: 'English', ru: 'Russian' };
     const code = (l) => `${FLAG[l] ?? ''} ${String(l).toUpperCase()}`;
-    // Real sentences come with the reader's own language beside them.
-    const PAIR = UI_LANG === 'ru' ? 'pt-ru' : 'pt-en';
 
     // The app's rule (Kirill, 21.10.2026): the input is taken as Portuguese and
     // auto-detect checks it. Portuguese goes into the interface language
@@ -154,7 +154,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     // rule. Portuguese into Portuguese happens only when someone picks PT on the
     // right themselves: then the answer is the word's meaning in Portuguese,
     // with synonyms and antonyms. A pick is remembered for the session.
-    const home = UI_LANG === 'pt' ? 'en' : UI_LANG;
+    // Where Portuguese goes: the translator's own setting (pg_tr_to), not
+    // the interface language. English until RU is picked on the right.
+    let home = translateTo();
     const SKEY = 'pg_tr_pair';
     let from = 'auto';
     let toPicked = null;   // an explicit target, or null for the default rule
@@ -172,14 +174,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     // The target chip's value: the pick, else where the last answer went, else
     // the language Portuguese input will go to.
     const toLang = () => {
-      if (toPicked && (toPicked !== from || toPicked === 'pt')) return toPicked;
+      if (toPicked) return toPicked;
       if (from === 'pt') return home;
       if (from !== 'auto') return 'pt';
       return landed ?? home;
     };
-    const explain = () => toPicked === 'pt' && (from === 'auto' || from === 'pt');
+    // A language into itself is a question about meaning: PT → PT, EN → EN
+    // and RU → RU give a monolingual definition. Under Auto only PT asks.
+    const explain = () => !!toPicked && (toPicked === from || (from === 'auto' && toPicked === 'pt'));
     const direction = () => {
-      if (explain()) return 'auto->pt';
+      if (explain()) return `auto->${toPicked}`;
       if (!toPicked || toPicked === from) {
         if (from === 'auto') return 'auto->pt';
         return from === 'pt' ? `pt->${home}` : `${from}->pt`;
@@ -199,7 +203,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       $('tochip').textContent = code(toLang());
       $('swap').disabled = from === 'auto';
       $('dirhint').textContent = explain()
-        ? T('Portuguese in — its meaning in Portuguese, with synonyms and antonyms.')
+        ? (toPicked === 'pt' ? T('Portuguese in — its meaning in Portuguese, with synonyms and antonyms.')
+          : `${T(NAME[toPicked])} → ${T(NAME[toPicked])}: ${T('the meaning, with synonyms and antonyms.')}`)
         : from === 'auto' && !toPicked
           ? T('Auto: Portuguese goes into {lang}, anything else into Portuguese. Portuguese output is always pt-PT.').replace('{lang}', langName(home))
           : from === 'auto'
@@ -235,9 +240,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     };
     $('tochip').onclick = (ev) => {
       ev.stopPropagation();
-      // PT stays offered under PT: picking it asks for the meaning.
-      openMenu($('tochip'), $('tomenu'), LANGS.filter((l) => l !== from || l === 'pt'), toLang(),
-        (v) => { toPicked = v; });
+      // The input's own language stays offered: it asks for the meaning.
+      openMenu($('tochip'), $('tomenu'), LANGS, toLang(),
+        (v) => {
+          // English or Russian is remembered as where Portuguese goes; with
+          // Auto on the left that is the whole choice. PT (the meaning) and
+          // explicit pairs last for the session.
+          // Remembered only as "where Portuguese goes": an explicit RU → EN
+          // must not turn a Russian reader's translator English for good.
+          if (v !== 'pt' && (from === 'auto' || from === 'pt')) { setTranslateTo(v); home = v; }
+          if (from === 'auto' && v !== 'pt') { toPicked = null; landed = null; }
+          else toPicked = v;
+        });
     };
     document.addEventListener('click', closeMenus);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenus(); });
@@ -288,7 +302,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         const [pt, en, ex] = await Promise.all([
           fetch(`${API}/api/search?q=${encodeURIComponent(text)}&course=pt`).then((r) => r.json()),
           fetch(`${API}/api/search?q=${encodeURIComponent(text)}&course=en`).then((r) => r.json()),
-          fetch(`${API}/api/examples?q=${encodeURIComponent(text)}&pair=${PAIR}&limit=5`).then((r) => r.json()),
+          fetch(`${API}/api/examples?q=${encodeURIComponent(text)}&pair=${home === 'ru' ? 'pt-ru' : 'pt-en'}&limit=5`).then((r) => r.json()),
         ]);
         const hits = [...(pt.words ?? []), ...(en.words ?? [])].slice(0, 6);
         $('dictbox').style.display = hits.length ? 'block' : 'none';
@@ -296,7 +310,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           `<div class="dicthit"><a href="${BASE}/dictionary/?q=${encodeURIComponent(w.term)}" style="font-weight:600;">${esc(w.term)}</a>` +
           (w.gender ? `<span class="muted" style="font-size:13px;">${w.gender}.</span>` : '') +
           (w.pos ? `<span class="muted" style="font-size:13px;">${esc(w.pos)}</span>` : '') +
-          `<span>${esc((UI_LANG === 'ru' && w.trans_ru) || (w.trans ?? w.trans_pt ?? ''))}</span></div>`).join('');
+          `<span>${esc((home === 'ru' && w.trans_ru) || (w.trans ?? w.trans_pt ?? ''))}</span></div>`).join('');
         const exs = ex.examples ?? [];
         $('exbox').style.display = exs.length ? 'block' : 'none';
         $('exlist').innerHTML = exs.map((e, i) =>
@@ -335,7 +349,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     // Each sense with the other ways to say it: what an explicit PT pick
     // asks for, and what short words bring along anyway.
     function sensesHtml(list) {
-      const ss = (list ?? []).filter((x) => x && x.gloss);
+      // Blank synonym or antonym strings are dropped, so an empty list does
+      // not leave a bare "Antonyms:" label behind.
+      const clean = (l) => (l ?? []).map((w) => String(w ?? '').trim()).filter(Boolean);
+      const ss = (list ?? []).filter((x) => x && x.gloss)
+        .map((x) => ({ ...x, synonyms: clean(x.synonyms), antonyms: clean(x.antonyms) }));
       if (!ss.some((x) => (x.synonyms ?? []).length || (x.antonyms ?? []).length)) return '';
       return `<div class="muted" style="font-size:13.5px; margin-bottom:4px;">${esc(T('Meanings'))}</div>` +
         ss.map((x, i) => `<div class="sense"><span class="muted">${i + 1}.</span> ` +
@@ -358,7 +376,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       inflight = new AbortController();
       setBusy(true);
       try {
-        const body = { text, direction: dir, ui: UI_LANG };
+        const body = { text, direction: dir, ui: ex ? toPicked : home };
         if (ex) body.same = 'explain';
         const r = await fetch(`${API}/api/translate`, {
           method: 'POST',
@@ -396,6 +414,22 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           : '';
         $('note').textContent = t.note || '';
         $('senses').innerHTML = sensesHtml(t.senses);
+        // One word is the dictionary's job: every meaning and form is there.
+        const ptWord = (String(t.direction ?? '').startsWith('pt') ? (t.corrected_source || t.source || text)
+          : String(t.direction ?? '').endsWith('->pt') ? t.translation : '').trim().replace(/[.!?,;:]+$/, '');
+        const td = $('todict');
+        const one = ptWord.length >= 2 && ptWord.length <= 30 && !/\s/.test(ptWord);
+        td.style.display = one ? 'inline-flex' : 'none';
+        if (one) {
+          td.href = `${BASE}/dictionary/?q=${encodeURIComponent(ptWord)}`;
+          td.querySelector('span').textContent = T('All meanings and forms of “{w}” in the Dictionary').replace('{w}', ptWord);
+        }
+        // On a phone the answer landed under the bottom bar and the button
+        // looked dead: bring it into view (not while the reader is typing).
+        if (document.activeElement?.tagName !== 'TEXTAREA') {
+          const box = $('out').getBoundingClientRect();
+          if (box.top > innerHeight - 160) $('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
         pushHist(text, t);
       } catch (e) {
         if (e.name !== 'AbortError') {

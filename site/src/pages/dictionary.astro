@@ -27,9 +27,24 @@ import ExplainStyles from '../components/ExplainStyles.astro';
     <button class="btn" data-course="pt" id="btn-pt">🇵🇹 <span data-t>Portuguese</span></button>
     <button class="btn" data-course="en" id="btn-en" style="background:var(--panel2); color:var(--text);">🇬🇧 <span data-t>English</span></button>
     <input id="q" aria-label="Search the dictionary" type="search" placeholder="Search…" data-tp
-      style="flex:1; min-width:180px; background:var(--panel2); color:var(--text); border:1px solid #2a4433;
+      style="flex:1 1 100%; order:-1; min-height:44px; min-width:180px; background:var(--panel2); color:var(--text); border:1px solid #2a4433;
              border-radius:10px; padding:8px 14px; font:inherit;" />
   </div>
+  <!-- Auto → language, hung under the left end of the search box like the
+       translator's pair: what is typed is detected, the right side is the
+       language of the meanings. The dictionary's own setting: the interface
+       language does not move it. -->
+  <label style="display:flex; justify-content:flex-start; align-items:center; gap:8px; margin:-10px 0 12px; font-size:14px;" class="muted">
+    <span style="background:var(--panel2); border:1px solid #2a4433; border-radius:10px; padding:6px 10px; font-weight:600; color:var(--text); min-height:44px; display:inline-flex; align-items:center;" data-t>Auto</span>
+    <span aria-hidden="true">→</span>
+    <select id="meanin" aria-label="Meanings" data-ta style="background:var(--panel2); color:var(--text); border:1px solid #2a4433; border-radius:10px; padding:6px 10px; font:inherit; font-weight:600; min-height:44px;">
+      <option value="en">English</option>
+      <option value="pt">Português</option>
+      <option value="ru">Русский</option>
+    </select>
+  </label>
+  <!-- Four words or more is a sentence: the way to the translator, text carried over. -->
+  <a id="tosent" class="btn" hidden style="display:none; margin:0 0 12px; background:var(--panel2); color:var(--text); text-decoration:none; min-height:44px; align-items:center; gap:8px;">🌐 <span data-t>This is a sentence — translate it in the Translator</span> →</a>
   <div id="tags" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;"></div>
 
   <div id="histbox" style="display:none; margin-bottom:16px;">
@@ -46,7 +61,7 @@ import ExplainStyles from '../components/ExplainStyles.astro';
 
   <script>
     import { tensePurpose, tenseMarkers, tenseNotes } from '../lib/tenses.js';
-    import { ui, t as T } from '../lib/i18n.js';
+    import { ui, t as T, meaningsIn, setMeaningsIn } from '../lib/i18n.js';
     import { explainPt, explainHtml, wireExplain, firstDef } from '../lib/explain.js';
     import { toPtPt } from '../lib/ptpt.js';
     import { verbTable } from '../lib/verbdata.js';
@@ -73,13 +88,15 @@ import ExplainStyles from '../components/ExplainStyles.astro';
     // Portuguese puts one on a great many words.
     // Russian meanings when the interface is Russian (or the old Settings
     // switch is on), English beside them.
-    let RU = ui() === 'ru';
-    try { RU = RU || localStorage.getItem('pg_ru') === '1'; } catch (e) {}
-    const meaning = (en, ru) => (RU && ru) ? `${ru} <span class="muted" style="font-size:.88em;">· ${en}</span>` : en;
+    const MEAN = meaningsIn();
+    // Russian also where the Portuguese layer has nothing, for a reader whose
+    // interface is Russian: never English in its place.
+    const RU = MEAN === 'ru';
+    const meaning = (en, ru) => (RU && ru) ? ru : en;
     // Interface in Portuguese: a Portuguese word is explained in Portuguese
     // (src/lib/explain.js), with the English and Russian meanings under
     // "Traduções". A word with no Portuguese entry is shown as before.
-    const PT = ui() === 'pt';
+    const PT = MEAN === 'pt';
     let course = 'pt'; // the deck on screen; only Portuguese headwords have Portuguese entries
     const isPtWord = (c) => !!c && (c.course ?? 'pt') === 'pt' && !String(c.id ?? '').startsWith('lexen:');
     // A row of the lexpt: layer: its "translation" is the Portuguese definition itself.
@@ -98,7 +115,10 @@ import ExplainStyles from '../components/ExplainStyles.astro';
       // A row of the lexpt: layer has no English: its "trans" is the definition.
       // English only: in the Portuguese interface the order is Portuguese,
       // then English; Russian readers have their own interface.
-      const parts = [c.trans && !isPtDef(c) && `<span lang="en">${esc(c.trans)}</span>`].filter(Boolean);
+      // Russian instead under the Russian interface.
+      const parts = [(RU && c.trans_ru)
+        ? `<span lang="ru">${esc(c.trans_ru)}</span>`
+        : (c.trans && !isPtDef(c) && `<span lang="en">${esc(c.trans)}</span>`)].filter(Boolean);
       return parts.length ? `<p class="xtr-line"><span>${esc(T('Translations'))}:</span> ${parts.join(' · ')}</p>` : '';
     };
     // What is on screen, counted: an answer that arrives after the reader has
@@ -149,8 +169,12 @@ import ExplainStyles from '../components/ExplainStyles.astro';
         if (t.includes(q) || tr.includes(q) || fold(c.note).includes(q)) return 5;
         return 9;
       };
+      // A search reaches the whole dictionary: the topic shelf is hidden and
+      // its filter ignored while one is typed. It pushed the answer a screen
+      // and a half down, and a forgotten topic left the page blank.
+      document.getElementById('tags').style.display = q ? 'none' : 'flex';
       const ranked = all
-        .filter((c) => !tag || (c.tags ?? '').includes(`"${tag}"`))
+        .filter((c) => q || !tag || (c.tags ?? '').includes(`"${tag}"`))
         .map((c, i) => [q ? tier(c) : 0, i, c])
         .filter(([t]) => t < 9)
         .sort((x, y) => x[0] - y[0] || x[1] - y[1]);
@@ -160,14 +184,14 @@ import ExplainStyles from '../components/ExplainStyles.astro';
         <div class="panel" style="margin-bottom:10px; padding:14px 18px; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;">
           <strong style="font-size:18px;">${c.term}</strong>
           ${c.gender ? `<span class="muted">(${c.gender})</span>` : ''}
-          <span class="rowmean" data-i="${i}">— ${meaning(c.trans, c.trans_ru)}</span>
+          <span class="rowmean" data-i="${i}">— ${(PT && c.course === 'en' && c.trans_pt) ? esc(c.trans_pt) : meaning(c.trans, c.trans_ru)}</span>
           ${c.audio ? `<button onclick="pgPlayUrl('${AUDIO}${c.audio}')"
             style="background:none; border:0; cursor:pointer; font-size:17px;">🔊</button>` : ''}
           ${pageLink(c)}
           ${c.entry ? `<button class="morebtn" data-i="${i}"
             style="background:none; border:1px solid #2a4433; border-radius:8px; color:var(--accent);
-                   cursor:pointer; font-size:13px; padding:2px 10px;">📖 ${esc(T('more'))}</button>` : ''}
-          ${c.note ? `<div class="muted" style="width:100%; font-size:14px;">${c.note}</div>` : ''}
+                   cursor:pointer; font-size:14px; padding:9px 14px; min-height:40px;">📖 ${esc(T('more'))}</button>` : ''}
+          ${c.note && MEAN === 'en' ? `<div class="muted" style="width:100%; font-size:14px;">${c.note}</div>` : ''}
           ${c.ex_t ? `<div class="muted" style="width:100%; font-size:14px; font-style:italic;">${c.ex_t}</div>` : ''}
           ${c.entry ? `<div class="entrybox" id="e${i}" style="display:none; width:100%;"></div>` : ''}
         </div>`).join('') || missHtml(q);
@@ -264,12 +288,14 @@ import ExplainStyles from '../components/ExplainStyles.astro';
         lexBox.innerHTML = `<p class="muted" style="font-size:14px;">${esc(d.message || 'The dictionary server is not answering right now — try again in a minute.')}</p>`;
         return;
       }
+      // Rows that will not be shown do not count as an answer.
+      if (d?.words) d.words = d.words.filter((w) => PT || !isPtDef(w) || (RU && w.trans_ru));
       if (!d?.words?.length) {
         lexBox.innerHTML = '';
         if (deckHasCards) return;
         lexBox.innerHTML = `<div class="panel" style="text-align:center; padding:26px 18px;">
-          <p class="muted" style="margin:0 0 14px;">Not in the deck or the dictionary.</p>
-          <button class="btn" id="lookbtn">🔎 Look «${esc(q)}» up anyway</button>
+          <p class="muted" style="margin:0 0 14px;">${esc(T('Not found in the dictionary.'))}</p>
+          <button class="btn" id="lookbtn">🔎 ${esc(T('Ask the translator:'))} «${esc(q)}»</button>
         </div>`;
         document.getElementById('lookbtn').onclick = () => lookup(q);
         return;
@@ -289,12 +315,13 @@ import ExplainStyles from '../components/ExplainStyles.astro';
           <strong>${esc(ff.word)}</strong>${FORM_NAMES[ff.tense ?? ff.kind] ? ` <span class="muted">— ${esc(T(FORM_NAMES[ff.tense ?? ff.kind]))}</span>` : ''}</p>` : '') +
         `<p class="muted" style="font-size:14px; margin-top:6px;">
           📖 ${esc(T('In the dictionary:'))}</p>` +
-        d.words.map((w) => `
+        d.words.filter((w) => PT || !isPtDef(w) || (RU && w.trans_ru)).map((w) => `
           <button class="lexrow" data-term="${esc(w.term)}" data-id="${esc(w.id ?? '')}">
             <span><strong>${esc(w.term)}</strong>
-              <span class="muted" style="font-size:13px;"> ${esc(w.pos ?? '')}${w.gender ? ' ' + esc(w.gender) : ''}</span>
+              <span class="muted" style="font-size:13px;"> ${esc(T(w.pos ?? ''))}${w.gender ? ' ' + esc(w.gender) : ''}</span>
             </span>
             <span class="muted lexmean">${(RU && w.trans_ru) ? esc(w.trans_ru).slice(0, 90)
+              : (PT && course === 'en' && w.trans_pt) ? esc(w.trans_pt).slice(0, 90)
               : (PT && isPtDef(w)) ? esc(ptLine(w.trans)).slice(0, 90) : esc(w.trans).slice(0, 90)}</span>
           </button>`).join('');
       // The row you tapped is the row you get: by name, "para" opened the deck
@@ -315,7 +342,7 @@ import ExplainStyles from '../components/ExplainStyles.astro';
         });
       }
       if (deckHasCards && lexBox.nextElementSibling === list) lexBox.insertAdjacentHTML('beforeend',
-        '<p class="muted" style="font-size:14px; margin:14px 0 6px;">In the deck:</p>');
+        `<p class="muted" style="font-size:14px; margin:14px 0 6px;">${esc(T('In the deck:'))}</p>`);
     }
 
     async function lookup(q, id) {
@@ -367,7 +394,7 @@ import ExplainStyles from '../components/ExplainStyles.astro';
             ${d.source === 'deck' ? pageLink({ ...c, course: c.course ?? 'pt', entry: 1 }) : ''}
             ${d.source === 'lookup' ? '<span class="muted" style="font-size:12.5px;">looked up live</span>' : ''}
           </div>
-          ${c.note ? `<div class="muted" style="font-size:14px;">${esc(c.note)}</div>` : ''}
+          ${c.note && MEAN === 'en' ? `<div class="muted" style="font-size:14px;">${esc(c.note)}</div>` : ''}
           ${c.ex_t ? `<div class="muted" style="font-size:14px; font-style:italic;">${esc(c.ex_t)}</div>` : ''}
           <div id="e-look"></div>
         </div>`;
@@ -378,7 +405,7 @@ import ExplainStyles from '../components/ExplainStyles.astro';
         const fm = d.forms;
         const parts = [fm.pl && `${T('Plural:')} ${fm.pl}`, fm.f && `${T('Feminine:')} ${fm.f}${fm.fpl ? ' · ' + fm.fpl : ''}`].filter(Boolean);
         if (parts.length) document.getElementById('e-look').insertAdjacentHTML('afterbegin',
-          `<div class="muted" style="font-size:13.5px; margin:6px 0 2px;">${esc(parts.join(' · '))}${fm.note && ui() === 'en' ? ' — ' + esc(fm.note) : ''}</div>`);
+          `<div class="muted" style="font-size:13.5px; margin:6px 0 2px;">${esc(parts.join(' · '))}${fm.note && MEAN === 'en' ? ' — ' + esc(fm.note) : ''}</div>`);
       }
       // The island's own senses of the word, from the 1950 dictionary.
       if (Array.isArray(d.madeira) && d.madeira.length) {
@@ -386,7 +413,7 @@ import ExplainStyles from '../components/ExplainStyles.astro';
           `<div class="moodlabel" style="margin-top:14px;">🌴 ${esc(T('On Madeira'))}</div>` +
           d.madeira.slice(0, 3).map((m) => `<div style="margin:4px 0 10px;">
             <strong>${esc(m.t)}</strong>${m.lo ? ` <span class="muted" style="font-size:12px;">(${esc(T('Meaning not established'))})</span>` : ''}
-            <div>${esc(ui() === 'ru' && m.ru ? m.ru : m.e)}</div>
+            <div>${esc(RU && m.ru ? m.ru : m.e)}</div>
             ${m.d ? `<div class="muted" style="font-size:13.5px; font-style:italic;">${esc(m.d)}</div>` : ''}
           </div>`).join('') +
           `<div class="muted" style="font-size:12px;">Vocabulário Popular da Madeira, 1950 —
@@ -462,7 +489,7 @@ import ExplainStyles from '../components/ExplainStyles.astro';
 
     function remember(c) {
       if (!c) return;
-      const entry = { id: c.id, term: c.term, trans: c.trans, course: c.course };
+      const entry = { id: c.id, term: c.term, trans: (RU && c.trans_ru) || c.trans, course: c.course };
       const next = [entry, ...hist().filter((x) => x.id !== c.id)].slice(0, 12);
       localStorage.setItem(HKEY, JSON.stringify(next));
       renderHist();
@@ -516,14 +543,17 @@ import ExplainStyles from '../components/ExplainStyles.astro';
       let dict = '';
       // The API appends the one-line Portuguese definition to the English
       // meanings; next to the full entry it would say the same thing twice.
-      const meanings = (e.meanings ?? []).filter((m) => !(blocks && m.note === 'definição em português'));
+      const meanings = (e.meanings ?? []).filter((m) => !((blocks || !PT) && m.note === 'definição em português'));
       if (meanings.length) dict += '<ol style="margin:10px 0 0; padding-left:20px;">' +
-        meanings.map((m) => `<li>${m.trans}${m.note ? ` <span class="muted">— ${m.note}</span>` : ''}</li>`).join('') + '</ol>';
+        meanings.map((m) => `<li>${(RU && m.trans_ru) || m.trans}${m.note ? ` <span class="muted">— ${m.note}</span>` : ''}</li>`).join('') + '</ol>';
       if (e.synonyms?.length) dict += '<div style="margin-top:12px; display:flex; gap:6px; flex-wrap:wrap;">' +
         e.synonyms.map((x) => `<span class="syn">${esc(x)}</span>`).join('') + '</div>';
       if (e.collocations?.length) dict += '<div style="margin-top:12px;">' +
-        e.collocations.map((c) => `<div style="font-size:14.5px;"><code style="color:var(--accent)">${esc(c.t)}</code> <span class="muted">— ${esc(c.trans)}</span></div>`).join('') + '</div>';
-      if (e.grammar) dict += `<div class="muted" style="margin-top:12px; font-size:14px;">ℹ️ ${esc(e.grammar)}</div>`;
+        e.collocations.map((c) => `<div style="font-size:14.5px;"><code style="color:var(--accent)">${esc(c.t)}</code> <span class="muted">— ${esc((RU && c.trans_ru) || c.trans)}</span></div>`).join('') + '</div>';
+      // The article in the reader's language: the Russian and Portuguese
+      // lines are in the data, the panel used to print the English ones.
+      const gram = (RU && e.grammar_ru) || (PT && e.grammar_pt) || e.grammar;
+      if (gram) dict += `<div class="muted" style="margin-top:12px; font-size:14px;">ℹ️ ${esc(gram)}</div>`;
       if (dict) panes.push([blocks ? 'Translations' : 'Dictionary', dict]);
 
       let ex = '';
@@ -531,7 +561,7 @@ import ExplainStyles from '../components/ExplainStyles.astro';
         <div style="font-size:15.5px;">${esc(pt)}</div>
         ${en ? `<div class="muted" style="font-size:14px;">${esc(en)}</div>` : ''}</div>`;
       if (card?.ex_t) ex += line(card.ex_t, card.ex_trans);
-      if (e.collocations?.length) ex += e.collocations.map((c) => line(c.t, c.trans)).join('');
+      if (e.collocations?.length) ex += e.collocations.map((c) => line(c.t, (RU && c.trans_ru) || c.trans)).join('');
       if (e.lit?.length) ex += e.lit.map((l) =>
         `<div style="margin-top:10px; font-size:14.5px; font-style:italic;">💬 ${esc(l.text)}<br />
          <span class="muted" style="font-style:normal;">— ${esc(l.src)}</span></div>`).join('');
@@ -642,6 +672,20 @@ import ExplainStyles from '../components/ExplainStyles.astro';
       render();
     }
     renderHist();
+    // Everything on the page reads the meanings language once, at load: a
+    // new pick reloads it, keeping the search in the address.
+    const meanin = document.getElementById('meanin');
+    meanin.value = MEAN;
+    meanin.onchange = () => {
+      setMeaningsIn(meanin.value);
+      const u = new URL(location.href);
+      const q = document.getElementById('q').value.trim();
+      if (q) u.searchParams.set('q', q); else u.searchParams.delete('q');
+      if (course === 'en') u.searchParams.set('course', 'en'); else u.searchParams.delete('course');
+      u.hash = '';
+      history.replaceState(null, '', u);
+      location.reload();
+    };
     staticFirst('/papagaio/_def/counts.json', '/api/counts')
       .then((c) => {
         if (Number.isFinite(c.lexicon)) {
@@ -664,12 +708,22 @@ import ExplainStyles from '../components/ExplainStyles.astro';
       })
       .catch(() => {});
     document.getElementById('q').addEventListener('input', render);
+    const sentenceHint = () => {
+      const v = document.getElementById('q').value.trim();
+      const a = document.getElementById('tosent');
+      const on = v.split(/\s+/).filter(Boolean).length >= 4;
+      a.hidden = !on;
+      a.style.display = on ? 'inline-flex' : 'none';
+      if (on) a.href = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/translate/?q=${encodeURIComponent(v)}`;
+    };
+    document.getElementById('q').addEventListener('input', sentenceHint);
+    setTimeout(sentenceHint, 0);
     document.getElementById('btn-pt').onclick = () => load('pt');
     document.getElementById('btn-en').onclick = () => load('en');
     // ?q= deep link — the translator and external pages hand words to this page.
     const q0 = new URLSearchParams(location.search).get('q');
     if (q0) document.getElementById('q').value = q0;
-    load('pt');
+    load(new URLSearchParams(location.search).get('course') === 'en' ? 'en' : 'pt');
   </script>
   <style is:global>
     .histchip {

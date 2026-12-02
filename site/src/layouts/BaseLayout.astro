@@ -53,10 +53,51 @@ const active = (p) => here.endsWith(`/${p}`) ? 'active' : '';
           var v = localStorage.getItem('pg_ui');
           if (v === 'en' || v === 'pt' || v === 'ru') return v;
         } catch (e) {}
-        var n = String(navigator.language || '').toLowerCase();
-        return n.indexOf('ru') === 0 ? 'ru' : n.indexOf('pt') === 0 ? 'pt' : 'en';
+        return 'en';
       }
       window.pgUi = pgUi;
+      // Once: readers from before the languages were separated keep what they
+      // were reading. Their meanings followed the saved interface language
+      // (or a pick made under it); from here on only the dictionary's and the
+      // translator's own controls change them.
+      try {
+        if (!localStorage.getItem('pg_lang_v2')) {
+          var su = localStorage.getItem('pg_ui');
+          var om = localStorage.getItem('pg_mean');
+          var old = (om === 'en' || om === 'pt' || om === 'ru') && localStorage.getItem('pg_mean_ui') === su ? om
+            : localStorage.getItem('pg_ru') === '1' ? 'ru'
+            : su === 'ru' || su === 'pt' ? su : null;
+          if (old) {
+            localStorage.setItem('pg_dict_to', old);
+            // The translator followed the interface alone.
+            localStorage.setItem('pg_tr_to', su === 'ru' ? 'ru' : 'en');
+          }
+          localStorage.removeItem('pg_mean');
+          localStorage.removeItem('pg_mean_ui');
+          localStorage.removeItem('pg_ru');
+          localStorage.setItem('pg_lang_v2', '1');
+        }
+      } catch (e) {}
+      // The dictionary's language (i18n.js meaningsIn). It is put on
+      // <html data-mean> before the page paints, for the static word pages.
+      function pgMean() {
+        try {
+          var m = localStorage.getItem('pg_dict_to');
+          if (m === 'en' || m === 'pt' || m === 'ru') return m;
+        } catch (e) {}
+        return 'en';
+      }
+      // What a line with no Portuguese of its own is read in.
+      function pgReader() { var m = pgMean(); return m === 'ru' ? 'ru' : 'en'; }
+      // Where the translator, the coach and photo reading write (translateTo).
+      function pgTo() {
+        try { if (localStorage.getItem('pg_tr_to') === 'ru') return 'ru'; } catch (e) {}
+        return 'en';
+      }
+      try {
+        document.documentElement.setAttribute('data-mean', pgMean());
+        document.documentElement.setAttribute('data-reader', pgReader());
+      } catch (e) {}
       // Someone who picked a language and opens the English address of a
       // section that has a version in it goes there. The hreflang links come
       // right after <meta charset> (scripts/localize_pages.mjs), so they are
@@ -83,11 +124,14 @@ const active = (p) => here.endsWith(`/${p}`) ? 'active' : '';
             if (BODY.test(u.pathname) && init && typeof init.body === 'string') {
               var d = JSON.parse(init.body);
               if (d && typeof d === 'object' && !Array.isArray(d) && !('ui' in d)) {
-                d.ui = pgUi();
+                // The coach glosses in the dictionary's language; a
+                // translation is written in the translator's own target.
+                d.ui = /^\/api\/coach/.test(u.pathname) ? pgMean() : pgTo();
                 init = Object.assign({}, init, { body: JSON.stringify(d) });
               }
             } else if (QUERY.test(u.pathname) && method === 'GET' && !u.searchParams.has('ui')) {
-              u.searchParams.set('ui', pgUi());
+              // The article comes in the language its meanings are read in.
+              u.searchParams.set('ui', pgReader());
               input = isReq ? new Request(u.href, input) : u.href;
             }
           }
@@ -691,6 +735,40 @@ const active = (p) => here.endsWith(`/${p}`) ? 'active' : '';
       });
     }
 
+    (() => {
+      let v = null;
+      try { v = sessionStorage.getItem('pg_lang_offer'); } catch (e) {}
+      if (v !== 'ru' && v !== 'pt') return;
+      const main = document.querySelector('main');
+      if (!main) return;
+      const bar = document.createElement('div');
+      bar.id = 'langoffer';
+      bar.className = 'panel';
+      bar.style.cssText = 'border:1px solid var(--accent); margin:0 0 14px; display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center;';
+      const p = document.createElement('span');
+      p.style.cssText = 'flex:1 1 220px; font-size:15px;';
+      p.textContent = t(v === 'ru' ? 'Show the answers in Russian?' : 'Show the meanings in Portuguese?');
+      const keep = document.createElement('button');
+      keep.className = 'btn';
+      keep.style.cssText = 'background:var(--panel2); color:var(--text);';
+      keep.textContent = t('Keep English');
+      const yes = document.createElement('button');
+      yes.className = 'btn';
+      yes.textContent = t(v === 'ru' ? 'Yes, in Russian' : 'Yes, in Portuguese');
+      const done = () => { try { sessionStorage.removeItem('pg_lang_offer'); } catch (e) {} };
+      keep.onclick = () => { done(); bar.remove(); };
+      yes.onclick = () => {
+        try {
+          localStorage.setItem('pg_dict_to', v);
+          if (v === 'ru') localStorage.setItem('pg_tr_to', 'ru');
+        } catch (e) {}
+        done();
+        location.reload();
+      };
+      bar.append(p, keep, yes);
+      main.prepend(bar);
+    })();
+
     document.querySelectorAll('.langpill button').forEach((b) => {
       const on = b.dataset.ui === lang;
       b.classList.toggle('on', on);
@@ -698,6 +776,19 @@ const active = (p) => here.endsWith(`/${p}`) ? 'active' : '';
       b.onclick = () => {
         if (on || !UI.includes(b.dataset.ui)) return;
         setUi(b.dataset.ui);
+        // Interface and answers are separate settings; a reader who switches
+        // to Russian or Portuguese while the answers are still English is
+        // asked once, on the next page, instead of being left to find the
+        // dictionary's and the translator's own controls (the app's
+        // LangOfferBar does the same).
+        try {
+          const v = b.dataset.ui;
+          const differs = v === 'ru'
+            ? localStorage.getItem('pg_dict_to') !== 'ru' || localStorage.getItem('pg_tr_to') !== 'ru'
+            : v === 'pt' && localStorage.getItem('pg_dict_to') !== 'pt';
+          if (differs) sessionStorage.setItem('pg_lang_offer', v);
+          else sessionStorage.removeItem('pg_lang_offer');
+        } catch (e) {}
         // A section with language versions goes to that language's address
         // (hreflang links in the head); any other page translates in place.
         const hl = { en: 'en', pt: 'pt-PT', ru: 'ru' }[b.dataset.ui];
