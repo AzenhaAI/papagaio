@@ -768,10 +768,11 @@ const active = (p) => here.endsWith(`/${p}`) ? 'active' : '';
         : 'O site e os significados passam a português. Pode mudar a qualquer momento.';
       const no = document.createElement('button');
       no.className = 'btn';
-      no.style.cssText = 'background:var(--panel2); color:var(--text);';
+      no.style.cssText = 'background:var(--panel2); color:var(--text); min-height:44px;';
       no.textContent = ru ? 'Нет, спасибо' : 'Não, obrigado';
       const yes = document.createElement('button');
       yes.className = 'btn';
+      yes.style.minHeight = '44px';
       yes.textContent = ru ? 'Включить русский' : 'Usar português';
       no.onclick = () => { try { localStorage.setItem('pg_invited', '1'); } catch (e) {} bar.remove(); };
       yes.onclick = () => {
