@@ -778,7 +778,9 @@ export async function handleApi(request, env, path) {
 
     // The wide query reads ~140k rows; the same query answered once is kept in
     // the edge cache for a month (the lexicon changes by release, not by hour).
-    const wideKey = new Request(`https://cache.papagaio/search/${course}/${encodeURIComponent(raw)}`);
+    // Versioned: a change to the ranking must not wait a month behind answers
+    // cached before it (v2, 03.12.2026: Russian first sense, case-form guesses).
+    const wideKey = new Request(`https://cache.papagaio/search2/${course}/${encodeURIComponent(raw)}`);
     const edge = typeof caches !== 'undefined' ? caches.default : null;
     const keptWide = edge ? await edge.match(wideKey).catch(() => null) : null;
     if (keptWide) return json(await keptWide.json());
