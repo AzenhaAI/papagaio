@@ -42,6 +42,7 @@ import { fileURLToPath } from 'node:url';
 import { isBrazilian } from '../src/brazilian.js';
 import { BR_TO_PT } from '../src/br_pt.js';
 import { toPtPt, spellPtPt } from '../site/src/lib/ptpt.js';
+import { applyLearner } from './learner_pt.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, '.cache', 'pt_ptwiki.jsonl');
@@ -525,6 +526,12 @@ for (const [k, w] of wanted) {
   if (groups.has(k)) count.dump++;
   entries.set(k, blocks);
 }
+
+// The learner layer (data/learner_pt.json, scripts/learner_pt.mjs): plain
+// senses written for the frequent words the deck does not teach lead their
+// entries; what the dump gave becomes their folded senses.
+const learnerCount = applyLearner(entries);
+console.log(`learner layer: ${learnerCount} headwords`);
 
 // ---- Files ----
 // The app: fewer, gzipped files inside the bundle (lib/data/explain.dart).

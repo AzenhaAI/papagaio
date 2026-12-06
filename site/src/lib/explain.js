@@ -64,6 +64,16 @@ export function explainPt(term, pos) {
       if (!blocks || !blocks.length) continue;
       if (!want) return blocks;
       const mine = blocks.filter((b) => b.p === want);
+      // The learner layer (scripts/learner_pt.mjs, senses marked lr). Where
+      // the dictionary has no row for the word's main use (ld: "há" only as
+      // an Arabic letter, "está" only as the telephone's "Está?"), its entry
+      // leads whatever row asked. Otherwise the row's own part of speech
+      // still comes first ("são" the saint), and a row whose part of speech
+      // the entry lacks gets the learner entry rather than nothing.
+      const learner = blocks.filter((b) => b.s?.[0]?.lr);
+      if (learner.length && (blocks[0].ld || !mine.length)) {
+        return [...learner, ...blocks.filter((b) => !learner.includes(b))];
+      }
       if (mine.length) return [...mine, ...blocks.filter((b) => b.p !== want)];
     }
     return null;
