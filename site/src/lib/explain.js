@@ -65,13 +65,12 @@ export function explainPt(term, pos) {
       if (!want) return blocks;
       const mine = blocks.filter((b) => b.p === want);
       // A learner-layer entry (scripts/learner_pt.mjs, senses marked lr) was
-      // written for this exact word, so it leads even when the dictionary row
-      // carries the dump's part of speech: "há" asked as a noun is still the
-      // verb form, not the Arabic letter that row came from.
+      // written for this exact word, most useful meaning first, so its order
+      // stands even when the dictionary row carries the dump's part of speech:
+      // "há" asked as a noun is still the verb form, not an Arabic letter, and
+      // "está" is the verb before it is the telephone's "Está?".
       const learner = blocks.filter((b) => b.s?.[0]?.lr);
-      if (learner.length && !mine.some((b) => b.s?.[0]?.lr)) {
-        return [...learner, ...blocks.filter((b) => !learner.includes(b))];
-      }
+      if (learner.length) return [...learner, ...blocks.filter((b) => !learner.includes(b))];
       if (mine.length) return [...mine, ...blocks.filter((b) => b.p !== want)];
     }
     return null;
