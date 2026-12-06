@@ -40,6 +40,10 @@ export function loadLearner(path = LEARNER) {
 /** One entry (a list of part-of-speech blocks) with the learner layer on top. */
 export function learnerEntry(blocks, item) {
   const old = (blocks ?? []).map((b) => ({ ...b, s: (b.s ?? []).filter((s) => !s.lr) }));
+  // Forms (of): the blocks the learner layer does not cover belong to other
+  // words spelt the same, so their etymology must not be printed as this
+  // word's ("vão" the verb form is not Latin vanus).
+  if (item.of) old.forEach((b) => { delete b.ety; });
   const lead = [];
   for (const lb of item.blocks) {
     const mine = lb.s.map((s) => ({ d: s.d, ...(s.x ? { x: [s.x] } : {}), lr: 1 }));
@@ -52,6 +56,11 @@ export function learnerEntry(blocks, item) {
     const { syn, ant, ...keep } = was;
     lead.push({ ...keep, p: lb.p, s: [...mine, ...rest] });
   }
+  // lead: the dictionary has no row for this word's main use (its rows are
+  // other words spelt the same, or the dump's guess: "há" as an Arabic
+  // letter), so the readers put this entry first whatever row asked for it.
+  if (item.lead) lead[0].ld = 1;
+  else delete lead[0].ld;
   return [...lead, ...old.filter((b) => b.s.length)];
 }
 

@@ -88,7 +88,8 @@
    }
   ],
   "tr": "[э́]",
-  "of": "ser"
+  "of": "ser",
+  "lead": true
  },
  "e": {
   "blocks": [
@@ -208,7 +209,8 @@
    }
   ],
   "tr": "[ишта́]",
-  "of": "estar"
+  "of": "estar",
+  "lead": true
  },
  "com": {
   "blocks": [
@@ -421,7 +423,8 @@
    }
   ],
   "tr": "[аш]",
-  "of": "a"
+  "of": "a",
+  "lead": true
  },
  "mais": {
   "blocks": [
@@ -531,7 +534,8 @@
    }
   ],
   "tr": "[фо́й]",
-  "of": "ser"
+  "of": "ser",
+  "lead": true
  },
  "ela": {
   "blocks": [
@@ -591,7 +595,8 @@
    }
   ],
   "tr": "[ишто́]",
-  "of": "estar"
+  "of": "estar",
+  "lead": true
  },
  "vamos": {
   "blocks": [
@@ -638,7 +643,8 @@
    }
   ],
   "tr": "[ва́й]",
-  "of": "ir"
+  "of": "ir",
+  "lead": true
  },
  "à": {
   "blocks": [
@@ -676,7 +682,8 @@
    }
   ],
   "tr": "[ми́ньа]",
-  "of": "meu"
+  "of": "meu",
+  "lead": true
  },
  "tudo": {
   "blocks": [
@@ -731,7 +738,8 @@
    }
   ],
   "tr": "[а́]",
-  "of": "haver"
+  "of": "haver",
+  "lead": true
  },
  "tu": {
   "blocks": [
@@ -769,7 +777,8 @@
    }
   ],
   "tr": "[сэ́й]",
-  "of": "saber"
+  "of": "saber",
+  "lead": true
  },
  "você": {
   "blocks": [
@@ -853,7 +862,8 @@
    }
   ],
   "tr": "[э́ра]",
-  "of": "ser"
+  "of": "ser",
+  "lead": true
  },
  "ou": {
   "blocks": [
@@ -917,7 +927,8 @@
    }
   ],
   "tr": "[са́у̃]",
-  "of": "ser"
+  "of": "ser",
+  "lead": true
  },
  "aos": {
   "blocks": [
@@ -1033,7 +1044,8 @@
    }
   ],
   "tr": "[су́а]",
-  "of": "seu"
+  "of": "seu",
+  "lead": true
  },
  "todos": {
   "blocks": [
@@ -1057,7 +1069,8 @@
    }
   ],
   "tr": "[то́душ]",
-  "of": "todo"
+  "of": "todo",
+  "lead": true
  },
  "nos": {
   "blocks": [
@@ -1162,7 +1175,8 @@
    }
   ],
   "tr": "[ту́а]",
-  "of": "teu"
+  "of": "teu",
+  "lead": true
  },
  "até": {
   "blocks": [
@@ -1312,7 +1326,8 @@
    }
   ],
   "tr": "[кэ́р]",
-  "of": "querer"
+  "of": "querer",
+  "lead": true
  },
  "favor": {
   "blocks": [
@@ -1492,7 +1507,8 @@
    }
   ],
   "tr": "[ти́ньа]",
-  "of": "ter"
+  "of": "ter",
+  "lead": true
  },
  "homem": {
   "blocks": [
@@ -1562,7 +1578,8 @@
    }
   ],
   "tr": "[бо́а]",
-  "of": "bom"
+  "of": "bom",
+  "lead": true
  },
  "sabe": {
   "blocks": [
@@ -1581,7 +1598,8 @@
    }
   ],
   "tr": "[са́бы]",
-  "of": "saber"
+  "of": "saber",
+  "lead": true
  },
  "verdade": {
   "blocks": [
@@ -1669,7 +1687,8 @@
    }
   ],
   "tr": "[прыси́зу]",
-  "of": "precisar"
+  "of": "precisar",
+  "lead": true
  },
  "senhor": {
   "blocks": [
@@ -1719,7 +1738,8 @@
     ]
    }
   ],
-  "tr": "[сыньо́р]"
+  "tr": "[сыньо́р]",
+  "lead": true
  },
  "vocês": {
   "blocks": [
@@ -1761,7 +1781,8 @@
    }
   ],
   "tr": "[ишпэ́ра]",
-  "of": "esperar"
+  "of": "esperar",
+  "lead": true
  },
  "comigo": {
   "blocks": [
@@ -1790,7 +1811,8 @@
    }
   ],
   "tr": "[ва́у̃]",
-  "of": "ir"
+  "of": "ir",
+  "lead": true
  },
  "aí": {
   "blocks": [
@@ -1969,7 +1991,8 @@
    }
   ],
   "tr": "[то́да]",
-  "of": "todo"
+  "of": "todo",
+  "lead": true
  },
  "deve": {
   "blocks": [
@@ -1988,7 +2011,8 @@
    }
   ],
   "tr": "[дэ́вы]",
-  "of": "dever"
+  "of": "dever",
+  "lead": true
  },
  "fora": {
   "blocks": [
@@ -2052,7 +2076,8 @@
    }
   ],
   "tr": "[сэ́жа]",
-  "of": "ser"
+  "of": "ser",
+  "lead": true
  },
  "meus": {
   "blocks": [
@@ -2076,7 +2101,8 @@
    }
   ],
   "tr": "[мэ́уш]",
-  "of": "meu"
+  "of": "meu",
+  "lead": true
  },
  "nosso": {
   "blocks": [
@@ -2118,7 +2144,8 @@
    }
   ],
   "tr": "[о́льа]",
-  "of": "olhar"
+  "of": "olhar",
+  "lead": true
  },
  "vá": {
   "blocks": [
@@ -2142,7 +2169,8 @@
    }
   ],
   "tr": "[ва́]",
-  "of": "ir"
+  "of": "ir",
+  "lead": true
  },
  "daqui": {
   "blocks": [
@@ -2161,7 +2189,8 @@
    }
   ],
   "tr": "[даки́]",
-  "of": "de + aqui"
+  "of": "de + aqui",
+  "lead": true
  },
  "sério": {
   "blocks": [
@@ -2217,7 +2246,8 @@
    }
   ],
   "tr": "[но́са]",
-  "of": "nosso"
+  "of": "nosso",
+  "lead": true
  },
  "certeza": {
   "blocks": [
@@ -2417,7 +2447,8 @@
    }
   ],
   "tr": "[конси́гу]",
-  "of": "conseguir"
+  "of": "conseguir",
+  "lead": true
  },
  "menos": {
   "blocks": [
@@ -2519,7 +2550,8 @@
    }
   ],
   "tr": "[па́са]",
-  "of": "passar"
+  "of": "passar",
+  "lead": true
  },
  "problema": {
   "blocks": [
@@ -2565,7 +2597,8 @@
    }
   ],
   "tr": "[вэ́зыш]",
-  "of": "vez"
+  "of": "vez",
+  "lead": true
  },
  "fez": {
   "blocks": [
@@ -2584,7 +2617,8 @@
    }
   ],
   "tr": "[фэ́ш]",
-  "of": "fazer"
+  "of": "fazer",
+  "lead": true
  },
  "seus": {
   "blocks": [
@@ -2599,7 +2633,8 @@
    }
   ],
   "tr": "[сэ́уш]",
-  "of": "seu"
+  "of": "seu",
+  "lead": true
  },
  "parte": {
   "blocks": [
@@ -2651,7 +2686,8 @@
    }
   ],
   "tr": "[сыра́]",
-  "of": "ser"
+  "of": "ser",
+  "lead": true
  },
  "lugar": {
   "blocks": [
@@ -2691,7 +2727,8 @@
     ]
    }
   ],
-  "tr": "[алгу́̃]"
+  "tr": "[алгу́̃]",
+  "lead": true
  },
  "dentro": {
   "blocks": [
@@ -2819,7 +2856,8 @@
    }
   ],
   "tr": "[фу́й]",
-  "of": "ir"
+  "of": "ir",
+  "lead": true
  },
  "anda": {
   "blocks": [
@@ -2847,7 +2885,8 @@
    }
   ],
   "tr": "[а́нда]",
-  "of": "andar"
+  "of": "andar",
+  "lead": true
  },
  "ideia": {
   "blocks": [
@@ -3002,7 +3041,8 @@
    }
   ],
   "tr": "[го́шту]",
-  "of": "gostar"
+  "of": "gostar",
+  "lead": true
  },
  "atrás": {
   "blocks": [
@@ -3188,7 +3228,8 @@
    }
   ],
   "tr": "[и́а]",
-  "of": "ir"
+  "of": "ir",
+  "lead": true
  },
  "frente": {
   "blocks": [
@@ -3341,7 +3382,8 @@
    }
   ],
   "tr": "[но́ва]",
-  "of": "novo"
+  "of": "novo",
+  "lead": true
  },
  "tanto": {
   "blocks": [
@@ -3511,7 +3553,8 @@
    }
   ],
   "tr": "[примэ́йра]",
-  "of": "primeiro"
+  "of": "primeiro",
+  "lead": true
  },
  "medo": {
   "blocks": [
@@ -3554,7 +3597,8 @@
    }
   ],
   "tr": "[акэ́ла]",
-  "of": "aquele"
+  "of": "aquele",
+  "lead": true
  },
  "óptimo": {
   "blocks": [
@@ -3673,7 +3717,8 @@
    }
   ],
   "tr": "[фо́р]",
-  "of": "ir"
+  "of": "ir",
+  "lead": true
  },
  "causa": {
   "blocks": [
@@ -3749,7 +3794,8 @@
    }
   ],
   "tr": "[ламэ́нту]",
-  "of": "lamentar"
+  "of": "lamentar",
+  "lead": true
  },
  "filha": {
   "blocks": [
@@ -3787,7 +3833,8 @@
    }
   ],
   "tr": "[а́ша]",
-  "of": "achar"
+  "of": "achar",
+  "lead": true
  },
  "teus": {
   "blocks": [
@@ -3811,7 +3858,8 @@
    }
   ],
   "tr": "[тэ́уш]",
-  "of": "teu"
+  "of": "teu",
+  "lead": true
  },
  "arma": {
   "blocks": [
@@ -3936,7 +3984,8 @@
    }
   ],
   "tr": "[у́лтима]",
-  "of": "último"
+  "of": "último",
+  "lead": true
  },
  "ei": {
   "blocks": [
@@ -3989,7 +4038,8 @@
    }
   ],
   "tr": "[но́суш]",
-  "of": "nosso"
+  "of": "nosso",
+  "lead": true
  },
  "mesma": {
   "blocks": [
@@ -4013,7 +4063,8 @@
    }
   ],
   "tr": "[мэ́жма]",
-  "of": "mesmo"
+  "of": "mesmo",
+  "lead": true
  },
  "corpo": {
   "blocks": [
@@ -4065,7 +4116,8 @@
    }
   ],
   "tr": "[фа́ла]",
-  "of": "falar"
+  "of": "falar",
+  "lead": true
  },
  "procura": {
   "blocks": [
@@ -4089,7 +4141,8 @@
    }
   ],
   "tr": "[пруку́ра]",
-  "of": "procurar"
+  "of": "procurar",
+  "lead": true
  },
  "nela": {
   "blocks": [
@@ -4373,7 +4426,8 @@
    }
   ],
   "tr": "[вэ́]",
-  "of": "ver"
+  "of": "ver",
+  "lead": true
  },
  "nisto": {
   "blocks": [
@@ -4596,7 +4650,8 @@
    }
   ],
   "tr": "[ви́у]",
-  "of": "ver"
+  "of": "ver",
+  "lead": true
  },
  "irmã": {
   "blocks": [
@@ -4634,7 +4689,8 @@
    }
   ],
   "tr": "[шэ́га]",
-  "of": "chegar"
+  "of": "chegar",
+  "lead": true
  },
  "sai": {
   "blocks": [
@@ -4653,7 +4709,8 @@
    }
   ],
   "tr": "[са́й]",
-  "of": "sair"
+  "of": "sair",
+  "lead": true
  },
  "elas": {
   "blocks": [
@@ -4756,7 +4813,8 @@
    }
   ],
   "tr": "[му́йнта]",
-  "of": "muito"
+  "of": "muito",
+  "lead": true
  },
  "veio": {
   "blocks": [
@@ -4771,7 +4829,8 @@
    }
   ],
   "tr": "[вэ́йу]",
-  "of": "vir"
+  "of": "vir",
+  "lead": true
  },
  "brincar": {
   "blocks": [
@@ -5059,7 +5118,8 @@
    }
   ],
   "tr": "[дэ́йша]",
-  "of": "deixar"
+  "of": "deixar",
+  "lead": true
  },
  "errado": {
   "blocks": [
@@ -5151,7 +5211,8 @@
    }
   ],
   "tr": "[пэ́нса]",
-  "of": "pensar"
+  "of": "pensar",
+  "lead": true
  },
  "correr": {
   "blocks": [
@@ -5326,7 +5387,8 @@
    }
   ],
   "tr": "[ди́гу]",
-  "of": "dizer"
+  "of": "dizer",
+  "lead": true
  },
  "licença": {
   "blocks": [
@@ -5454,7 +5516,8 @@
    }
   ],
   "tr": "[кунти́нуа]",
-  "of": "continuar"
+  "of": "continuar",
+  "lead": true
  },
  "vosso": {
   "blocks": [
@@ -5706,7 +5769,8 @@
    }
   ],
   "tr": "[ира́]",
-  "of": "ir"
+  "of": "ir",
+  "lead": true
  },
  "sentido": {
   "blocks": [
@@ -5819,7 +5883,8 @@
    }
   ],
   "tr": "[ви́шту]",
-  "of": "ver"
+  "of": "ver",
+  "lead": true
  },
  "música": {
   "blocks": [
@@ -5953,7 +6018,8 @@
    }
   ],
   "tr": "[то́ма]",
-  "of": "tomar"
+  "of": "tomar",
+  "lead": true
  },
  "tratar": {
   "blocks": [
@@ -5999,7 +6065,8 @@
    }
   ],
   "tr": "[пыкэ́на]",
-  "of": "pequeno"
+  "of": "pequeno",
+  "lead": true
  },
  "ponto": {
   "blocks": [
@@ -6183,7 +6250,8 @@
    }
   ],
   "tr": "[бо́аш]",
-  "of": "bom"
+  "of": "bom",
+  "lead": true
  },
  "acontece": {
   "blocks": [
@@ -6207,7 +6275,8 @@
    }
   ],
   "tr": "[акунтэ́сы]",
-  "of": "acontecer"
+  "of": "acontecer",
+  "lead": true
  },
  "jovem": {
   "blocks": [
@@ -6317,7 +6386,8 @@
     ]
    }
   ],
-  "tr": "[ната́л]"
+  "tr": "[ната́л]",
+  "lead": true
  },
  "capaz": {
   "blocks": [
@@ -6462,7 +6532,8 @@
    }
   ],
   "tr": "[ли́нда]",
-  "of": "lindo"
+  "of": "lindo",
+  "lead": true
  },
  "facto": {
   "blocks": [
@@ -6513,7 +6584,8 @@
    }
   ],
   "tr": "[адо́ру]",
-  "of": "adorar"
+  "of": "adorar",
+  "lead": true
  },
  "crime": {
   "blocks": [
@@ -6551,7 +6623,8 @@
    }
   ],
   "tr": "[гра́ндыш]",
-  "of": "grande"
+  "of": "grande",
+  "lead": true
  },
  "finalmente": {
   "blocks": [
@@ -6927,7 +7000,8 @@
    }
   ],
   "tr": "[ди́ту]",
-  "of": "dizer"
+  "of": "dizer",
+  "lead": true
  },
  "respeito": {
   "blocks": [
@@ -7174,7 +7248,8 @@
    }
   ],
   "tr": "[ша́ма]",
-  "of": "chamar"
+  "of": "chamar",
+  "lead": true
  },
  "linha": {
   "blocks": [
@@ -7331,7 +7406,8 @@
     ]
    }
   ],
-  "tr": "[гра́саш]"
+  "tr": "[гра́саш]",
+  "lead": true
  },
  "ordem": {
   "blocks": [
@@ -7477,7 +7553,8 @@
    }
   ],
   "tr": "[ви́нду]",
-  "of": "vir"
+  "of": "vir",
+  "lead": true
  },
  "após": {
   "blocks": [
@@ -7587,7 +7664,8 @@
    }
   ],
   "tr": "[лэ́ва]",
-  "of": "levar"
+  "of": "levar",
+  "lead": true
  },
  "advogado": {
   "blocks": [
@@ -7786,7 +7864,8 @@
    }
   ],
   "tr": "[вэ́жа]",
-  "of": "ver"
+  "of": "ver",
+  "lead": true
  },
  "simplesmente": {
   "blocks": [
@@ -7860,7 +7939,8 @@
    }
   ],
   "tr": "[а́му]",
-  "of": "amar"
+  "of": "amar",
+  "lead": true
  },
  "presente": {
   "blocks": [
@@ -8142,7 +8222,8 @@
    }
   ],
   "tr": "[шɐма́ду]",
-  "of": "chamar"
+  "of": "chamar",
+  "lead": true
  },
  "exército": {
   "blocks": [
@@ -8504,7 +8585,8 @@
    }
   ],
   "tr": "[ɐпо́шту]",
-  "of": "apostar"
+  "of": "apostar",
+  "lead": true
  },
  "base": {
   "blocks": [
@@ -8678,7 +8760,8 @@
    }
   ],
   "tr": "[жу́ру]",
-  "of": "jurar"
+  "of": "jurar",
+  "lead": true
  },
  "passada": {
   "blocks": [
@@ -8702,7 +8785,8 @@
    }
   ],
   "tr": "[пɐса́дɐ]",
-  "of": "passado"
+  "of": "passado",
+  "lead": true
  },
  "guarda": {
   "blocks": [
@@ -8757,7 +8841,8 @@
    }
   ],
   "tr": "[дɐи́]",
-  "of": "de + aí"
+  "of": "de + aí",
+  "lead": true
  },
  "segredo": {
   "blocks": [
@@ -9094,7 +9179,8 @@
    }
   ],
   "tr": "[о́сɐ]",
-  "of": "ouvir"
+  "of": "ouvir",
+  "lead": true
  },
  "destas": {
   "blocks": [
@@ -9147,7 +9233,8 @@
    }
   ],
   "tr": "[ышку́тɐ]",
-  "of": "escutar"
+  "of": "escutar",
+  "lead": true
  },
  "norte": {
   "blocks": [
@@ -9208,7 +9295,8 @@
    }
   ],
   "tr": "[ышкэ́сы]",
-  "of": "esquecer"
+  "of": "esquecer",
+  "lead": true
  },
  "padre": {
   "blocks": [
@@ -9265,7 +9353,8 @@
    }
   ],
   "tr": "[фɐло́]",
-  "of": "falar"
+  "of": "falar",
+  "lead": true
  },
  "coronel": {
   "blocks": [
@@ -9390,7 +9479,8 @@
    }
   ],
   "tr": "[вэ́льɐ]",
-  "of": "velho"
+  "of": "velho",
+  "lead": true
  },
  "esquerda": {
   "blocks": [
@@ -9575,7 +9665,8 @@
    }
   ],
   "tr": "[во́суш]",
-  "of": "vosso"
+  "of": "vosso",
+  "lead": true
  },
  "tenta": {
   "blocks": [
@@ -9590,7 +9681,8 @@
    }
   ],
   "tr": "[тэ́нтɐ]",
-  "of": "tentar"
+  "of": "tentar",
+  "lead": true
  },
  "abaixo": {
   "blocks": [
@@ -9927,7 +10019,8 @@
    }
   ],
   "tr": "[фа́лу]",
-  "of": "falar"
+  "of": "falar",
+  "lead": true
  },
  "acaso": {
   "blocks": [
@@ -10361,7 +10454,8 @@
    }
   ],
   "tr": "[пырдэ́у]",
-  "of": "perder"
+  "of": "perder",
+  "lead": true
  },
  "serão": {
   "blocks": [
@@ -10774,7 +10868,8 @@
    }
   ],
   "tr": "[дэ]",
-  "of": "dar"
+  "of": "dar",
+  "lead": true
  },
  "calhar": {
   "blocks": [
@@ -10890,7 +10985,8 @@
    }
   ],
   "tr": "[ти́ра]",
-  "of": "tirar"
+  "of": "tirar",
+  "lead": true
  },
  "verificar": {
   "blocks": [
@@ -11045,7 +11141,8 @@
    }
   ],
   "tr": "[ли́га]",
-  "of": "ligar"
+  "of": "ligar",
+  "lead": true
  },
  "oficial": {
   "blocks": [
@@ -11164,7 +11261,8 @@
     ]
    }
   ],
-  "tr": "[рыпэ́нты]"
+  "tr": "[рыпэ́нты]",
+  "lead": true
  },
  "acima": {
   "blocks": [
@@ -11382,7 +11480,8 @@
    }
   ],
   "tr": "[а́лта]",
-  "of": "alto"
+  "of": "alto",
+  "lead": true
  },
  "par": {
   "blocks": [
@@ -11810,7 +11909,8 @@
    }
   ],
   "tr": "[и́ду]",
-  "of": "ir"
+  "of": "ir",
+  "lead": true
  },
  "rádio": {
   "blocks": [
@@ -11933,7 +12033,8 @@
    }
   ],
   "tr": "[ша́йа]",
-  "of": "cheio"
+  "of": "cheio",
+  "lead": true
  },
  "limpar": {
   "blocks": [
@@ -11975,7 +12076,8 @@
    }
   ],
   "tr": "[а́ма]",
-  "of": "amar"
+  "of": "amar",
+  "lead": true
  },
  "caramba": {
   "blocks": [
@@ -12035,7 +12137,8 @@
    }
   ],
   "tr": "[тра́ту]",
-  "of": "tratar"
+  "of": "tratar",
+  "lead": true
  },
  "evitar": {
   "blocks": [
@@ -12446,7 +12549,8 @@
    }
   ],
   "tr": "[ко́ры]",
-  "of": "correr"
+  "of": "correr",
+  "lead": true
  },
  "h": {
   "blocks": [
@@ -12506,7 +12610,8 @@
    }
   ],
   "tr": "[бра́нка]",
-  "of": "branco"
+  "of": "branco",
+  "lead": true
  },
  "gelo": {
   "blocks": [
@@ -12562,7 +12667,8 @@
    }
   ],
   "tr": "[шыга́й]",
-  "of": "chegar"
+  "of": "chegar",
+  "lead": true
  },
  "cuidar": {
   "blocks": [
@@ -12714,7 +12820,8 @@
    }
   ],
   "tr": "[во́лты]",
-  "of": "voltar"
+  "of": "voltar",
+  "lead": true
  },
  "apoio": {
   "blocks": [
@@ -12846,7 +12953,8 @@
    }
   ],
   "tr": "[а́ндаш]",
-  "of": "andar"
+  "of": "andar",
+  "lead": true
  },
  "viram": {
   "blocks": [
