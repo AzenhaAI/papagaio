@@ -66,6 +66,22 @@ import ExplainStyles from '../components/ExplainStyles.astro';
     import { toPtPt } from '../lib/ptpt.js';
     import { verbTable } from '../lib/verbdata.js';
 
+    // Pronunciation in Cyrillic for a Russian reader (public/_def/tr_ru.json,
+    // built from the learner layer). Fetched once; a missing file shows nothing.
+    let TR = null;
+    let trLoading = null;
+    const loadTr = () => (trLoading ??= fetch(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/_def/tr_ru.json`)
+      .then((r) => (r.ok ? r.json() : {}))
+      .catch(() => ({}))
+      .then((d) => { TR = d && typeof d === 'object' ? d : {}; }));
+    const trOf = (c) => {
+      if (ui() !== 'ru' || !TR) return '';
+      const term = String(c?.term ?? '').trim().toLowerCase();
+      return TR[term] ?? TR[term.replace(/^([oa]s? |um |uma )/, '')] ?? '';
+    };
+    // Asked for up front; a list drawn before it arrived is drawn again.
+    if (ui() === 'ru') loadTr().then(() => { if (Object.keys(TR).length && document.getElementById('q')?.value) render(); });
+
     const AUDIO = 'https://audio.azenha.ai/';
     const API = '/api/deck';
     const staticFirst = (file, api) => fetch(file)
@@ -183,6 +199,7 @@ import ExplainStyles from '../components/ExplainStyles.astro';
       list.innerHTML = (cards.length ? cards : []).map((c, i) => `
         <div class="panel" style="margin-bottom:10px; padding:14px 18px; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;">
           <strong style="font-size:18px;">${c.term}</strong>
+          ${isPtWord(c) && trOf(c) ? `<span class="muted" lang="ru" title="Произношение" style="font-size:14px;">${esc(trOf(c))}</span>` : ''}
           ${c.gender ? `<span class="muted">(${c.gender})</span>` : ''}
           <span class="rowmean" data-i="${i}">— ${(PT && c.course === 'en' && c.trans_pt) ? esc(c.trans_pt) : meaning(c.trans, c.trans_ru)}</span>
           ${c.audio ? `<button onclick="pgPlayUrl('${AUDIO}${c.audio}')"
@@ -382,12 +399,14 @@ import ExplainStyles from '../components/ExplainStyles.astro';
       if (d.examples) e.conjEx = d.examples;
       remember({ ...c, course: c.course ?? 'pt' });
       const blocks = PT && isPtWord(c) ? await explainPt(c.term, c.pos) : null;
+      if (ui() === 'ru' && isPtWord(c)) await loadTr();
       if (seen !== view) return; // the reader typed or opened something else meanwhile
 
       list.innerHTML = `
         <div class="panel" style="padding:16px 18px;">
           <div style="display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;">
             <strong style="font-size:20px;">${esc(c.term)}</strong>
+            ${trOf(c) ? `<span class="muted" lang="ru" title="Произношение" style="font-size:15px;">${esc(trOf(c))}</span>` : ''}
             ${c.gender ? `<span class="muted">(${esc(c.gender)})</span>` : ''}
             ${blocks ? '' : `<span>— ${esc(c.trans)}</span>`}
             <button id="saybtn" style="background:none; border:0; cursor:pointer; font-size:17px;">🔊</button>
