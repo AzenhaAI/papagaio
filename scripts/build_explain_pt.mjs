@@ -43,6 +43,7 @@ import { isBrazilian } from '../src/brazilian.js';
 import { BR_TO_PT } from '../src/br_pt.js';
 import { toPtPt, spellPtPt } from '../site/src/lib/ptpt.js';
 import { applyLearner } from './learner_pt.mjs';
+import { applyVerbForms } from './verb_forms_pt.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, '.cache', 'pt_ptwiki.jsonl');
@@ -532,6 +533,10 @@ for (const [k, w] of wanted) {
 // entries; what the dump gave becomes their folded senses.
 const learnerCount = applyLearner(entries);
 console.log(`learner layer: ${learnerCount} headwords`);
+// Then every simple-tense form of the product's verbs (scripts/verb_forms_pt.mjs):
+// added after an entry's own blocks, never in front of them.
+const vf = applyVerbForms(entries);
+console.log(`verb forms: ${vf.added} (${vf.created} new entries)`);
 
 // ---- Files ----
 // The app: fewer, gzipped files inside the bundle (lib/data/explain.dart).
