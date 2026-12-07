@@ -39,7 +39,8 @@ function file(n) {
   return got;
 }
 
-const POS_KEY = { interj: 'intj' };
+// Word pages call a leading verb reading "verb form" (export_word_pages.mjs).
+const POS_KEY = { interj: 'intj', 'verb form': 'verb' };
 // A reader does not wait for a definition: past this the old view is shown.
 const PATIENCE = 2500;
 

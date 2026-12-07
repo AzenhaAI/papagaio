@@ -39,7 +39,12 @@ export function loadLearner(path = LEARNER) {
 
 /** One entry (a list of part-of-speech blocks) with the learner layer on top. */
 export function learnerEntry(blocks, item) {
-  const old = (blocks ?? []).map((b) => ({ ...b, s: (b.s ?? []).filter((s) => !s.lr) }));
+  // Senses this layer wrote before (lr) and the generated verb-form senses
+  // (af, scripts/verb_forms_pt.mjs) are not kept: the learner entry says
+  // what the form is itself, and the form layer is re-added after it.
+  const old = (blocks ?? [])
+    .map(({ af, ...b }) => ({ ...b, s: (b.s ?? []).filter((s) => !s.lr && !s.af) }))
+    .filter((b) => b.s.length);
   // Forms (of): the blocks the learner layer does not cover belong to other
   // words spelt the same, so their etymology must not be printed as this
   // word's ("vão" the verb form is not Latin vanus).
