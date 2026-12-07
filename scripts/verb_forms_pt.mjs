@@ -108,8 +108,16 @@ export function applyVerbForms(entries, forms = verbForms()) {
   const set = (k, v) => (entries instanceof Map ? entries.set(k, v) : (entries[k] = v));
   let added = 0, created = 0, skipped = 0;
   for (const [k, byVerb] of forms) {
-    const old = (get(k) ?? []).filter((b) => !b.af);
-    if (ledByOwn(old)) { skipped++; continue; }
+    // What this script wrote before goes, sense by sense: a block another
+    // layer has since merged into keeps its own senses (the learner layer
+    // may have led a form's verb block).
+    const old = (get(k) ?? [])
+      .map(({ af, ...b }) => ({ ...b, s: (b.s ?? []).filter((x) => !x.af) }))
+      .filter((b) => b.s.length);
+    if (ledByOwn(old)) { set(k, old); skipped++; continue; }
+    // The dump already describes the form ("cantaram": terceira pessoa do
+    // plural…): a second "verbo" section would say the same thing again.
+    if (old.some((b) => b.p === 'verb')) { set(k, old); skipped++; continue; }
     const s = formSenses(byVerb, k);
     if (!old.length) created++;
     set(k, [...old, { p: 'verb', s, af: 1 }]);

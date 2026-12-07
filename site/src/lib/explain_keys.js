@@ -7,7 +7,7 @@ import keys from '../data/explain_pt_keys.json';
 
 const ARTICLE = /^([oa]s? |um |uma )/i;
 const norm = (t) => String(t ?? '').trim().normalize('NFC').toLowerCase();
-const POS = { interj: 'intj' };
+const POS = { interj: 'intj', 'verb form': 'verb' };
 
 /** The key of the entry for this term and part of speech, or null. The term
  *  as written first ("a pé" is a headword), without its article second ("a
