@@ -73,3 +73,15 @@ for (const [name, path, ok] of files) {
   shards.forEach((x, n) => writeFileSync(join(dir, `${n}.json`), JSON.stringify(x)));
   console.log(`static data: verbs (${VERBS.length} in ${VERB_SHARDS} files)`);
 }
+
+// Pronunciation in Cyrillic for the Russian interface: headword -> "[тынью́]",
+// from the learner layer (data/learner_pt.json). Small (tens of KB), fetched
+// once by the dictionary when the interface is Russian.
+{
+  const learner = JSON.parse(readFileSync(join(ROOT_DATA, 'learner_pt.json'), 'utf8'));
+  const tr = Object.fromEntries(Object.entries(learner)
+    .filter(([, v]) => typeof v?.tr === 'string' && /[а-яё]/i.test(v.tr))
+    .map(([k, v]) => [k, v.tr.trim()]));
+  writeFileSync(join(OUT, 'tr_ru.json'), JSON.stringify(tr));
+  console.log(`static data: tr_ru (${Object.keys(tr).length} words)`);
+}
