@@ -69,6 +69,14 @@ export async function runHealthCheck(env) {
       try {
         const r = await fetch('https://t.me/papagaio_ebot');
         const html = await r.text();
+        // Telegram does not always serve the bot's page to Cloudflare's
+        // addresses (a rate limit or an interstitial with no og:image), while
+        // the same page from anywhere else shows the avatar. Without the
+        // page's own title block there is nothing to judge: not checked, as
+        // with the App Store. With it, a missing image is a real failure.
+        if (!r.ok || !html.includes('tgme_page_title')) {
+          return { name: 'bot avatar', ok: true, unchecked: `Telegram did not serve the bot page (HTTP ${r.status})` };
+        }
         const m = /<meta property="og:image" content="([^"]+)"/.exec(html);
         const src = m?.[1] ?? '';
         if (!src) return { name: 'bot avatar', ok: false, why: 'page has no image at all' };
