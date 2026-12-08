@@ -13,6 +13,7 @@ import { buildStats } from './stats.js';
 import { SCENARIOS, LEVELS, coachTurn, coachRecap } from './coach.js';
 import { START_LEVELS, applyLevel } from './level.js';
 import { buildBulletin, getBulletin } from './news.js';
+import { postWordOfDay } from './wotd_channel.js';
 import { runHealthCheck, formatHealth, runFastCheck, alertOnChange } from './health.js';
 import { publishCommands } from './commands.js';
 import { botUi, botDirection, L, S, settingsKeyboard, UI_LANGS } from './bot_lang.js';
@@ -1612,6 +1613,12 @@ async function tick(env) {
       const result = await runHealthCheck(env);
       if (!result.ok || nowDate.getUTCDay() === 1) await alertOwner(env, formatHealth(result));
     } catch { /* the check must never take the scheduler down with it */ }
+  }
+
+  // The word of the day in the public channel, at nine in Lisbon (only when
+  // WOTD_CHANNEL is set; src/wotd_channel.js posts a day once).
+  if (localHour('Europe/Lisbon', nowDate) === 9 && nowDate.getUTCMinutes() < 15) {
+    await postWordOfDay(env, tg, nowDate);
   }
 
   // The island's news, written for a learner, once a morning for everyone —
