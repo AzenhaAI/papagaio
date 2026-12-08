@@ -4,7 +4,7 @@
 // "cat → o gato" from a bridge into a real EN entry with an RU/PT floor.
 //
 // Streams the 3.2 GB kaikki dump; keeps nothing in memory but the survivors.
-// Run: node scripts/build_lexicon_en.mjs [maxRank=40000]
+// Run: node scripts/build_lexicon_en.mjs [maxRank=40000] [dump.jsonl]
 
 import { createInterface } from 'node:readline';
 import { createReadStream, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -29,24 +29,29 @@ const SKIP_GLOSS = /\b(spelling of|form of|abbreviation of|initialism of|misspel
 const words = new Map();
 let read = 0;
 
-const rl = createInterface({ input: createReadStream(join(root, '.cache', 'en_wiktionary.jsonl')), crlfDelay: Infinity });
+const DUMP = process.argv[3] ?? join(root, '.cache', 'en_wiktionary.jsonl');
+const rl = createInterface({ input: createReadStream(DUMP), crlfDelay: Infinity });
 for await (const line of rl) {
   read++;
   if (read % 500000 === 0) process.stderr.write(`\r${read} lines, ${words.size} kept  `);
-  // Cheap pre-filter before the expensive parse. The word field is NOT always
-  // early in the line — slicing to 200 bytes silently dropped 90% of the dump.
-  const wi = line.indexOf('"word": "');
-  if (wi < 0) continue;
-  const we = line.indexOf('"', wi + 9);
-  const term = line.slice(wi + 9, we);
-  if (term.length > 30 || /[^a-zA-Z' -]/.test(term)) continue;
-  const r = rank.get(term.toLowerCase());
-  if (r === undefined || r >= MAX) continue;
-  if (/^[A-Z]/.test(term)) continue;
+  // Cheap pre-filter before the expensive parse: English entries only. The
+  // headword is NOT taken from the raw line. A kaikki entry carries "word" in
+  // its nested lists too (synonyms, antonyms, derived terms, translations),
+  // often before its own; reading the first one filed entries under the wrong
+  // word — "night" got day's definitions, the noun "book" went to another
+  // headword, and "work", "idea", "hour" were dropped by a rank check on a
+  // word that was not theirs (found 8 Dec 2026). The term is e.word, after
+  // the parse.
+  if (!line.includes('"lang_code": "en"')) continue;
 
   let e;
   try { e = JSON.parse(line); } catch { continue; }
   if (e.lang_code !== 'en' || !POS.has(e.pos)) continue;
+  const term = String(e.word ?? '');
+  if (!term || term.length > 30 || /[^a-zA-Z' -]/.test(term)) continue;
+  const r = rank.get(term.toLowerCase());
+  if (r === undefined || r >= MAX) continue;
+  if (/^[A-Z]/.test(term)) continue;
 
   const defs = [];
   for (const s of e.senses ?? []) {
