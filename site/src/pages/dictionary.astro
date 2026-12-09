@@ -75,12 +75,11 @@ import ExplainStyles from '../components/ExplainStyles.astro';
       .catch(() => ({}))
       .then((d) => { TR = d && typeof d === 'object' ? d : {}; }));
     const trOf = (c) => {
-      if (ui() !== 'ru' || !TR) return '';
+      if (!RU || !TR) return '';
       const term = String(c?.term ?? '').trim().toLowerCase();
       return TR[term] ?? TR[term.replace(/^([oa]s? |um |uma )/, '')] ?? '';
     };
     // Asked for up front; a list drawn before it arrived is drawn again.
-    if (ui() === 'ru') loadTr().then(() => { if (Object.keys(TR).length && document.getElementById('q')?.value) render(); });
 
     const AUDIO = 'https://audio.azenha.ai/';
     const API = '/api/deck';
@@ -108,6 +107,9 @@ import ExplainStyles from '../components/ExplainStyles.astro';
     // Russian also where the Portuguese layer has nothing, for a reader whose
     // interface is Russian: never English in its place.
     const RU = MEAN === 'ru';
+    // A Russian reader is one with Russian meanings, not a Russian interface
+    // (02.12.2026 rule: the interface is only the labels).
+    if (RU) loadTr().then(() => { if (Object.keys(TR).length && document.getElementById('q')?.value) render(); });
     const meaning = (en, ru) => (RU && ru) ? ru : en;
     // Interface in Portuguese: a Portuguese word is explained in Portuguese
     // (src/lib/explain.js), with the English and Russian meanings under
@@ -399,7 +401,7 @@ import ExplainStyles from '../components/ExplainStyles.astro';
       if (d.examples) e.conjEx = d.examples;
       remember({ ...c, course: c.course ?? 'pt' });
       const blocks = PT && isPtWord(c) ? await explainPt(c.term, c.pos) : null;
-      if (ui() === 'ru' && isPtWord(c)) await loadTr();
+      if (RU && isPtWord(c)) await loadTr();
       if (seen !== view) return; // the reader typed or opened something else meanwhile
 
       list.innerHTML = `
