@@ -92,6 +92,15 @@ for (const [name, path, ok] of files) {
       const key = String(c.term ?? '').trim().toLowerCase();
       if (key && typeof t === 'string' && /[а-яё]/i.test(t) && !tr[key]) tr[key] = t.trim();
     }
+    // A word reached without its article ("casa" tapped in a definition, a
+    // lexicon hit) finds the card's transcription too: the bare key is added
+    // where it is missing, with the article's sound dropped from the front.
+    for (const [k, v] of Object.entries({ ...tr })) {
+      const m = /^(?:o|a|os|as|um|uma) (.+)$/.exec(k);
+      if (!m || tr[m[1]]) continue;
+      const bare = v.replace(/^\[?[^\s\]]+\s+/, (x) => (x.startsWith('[') ? '[' : ''));
+      tr[m[1]] = bare;
+    }
   }
   writeFileSync(join(OUT, 'tr_ru.json'), JSON.stringify(tr));
   console.log(`static data: tr_ru (${Object.keys(tr).length} words)`);

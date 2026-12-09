@@ -109,7 +109,7 @@ import ExplainStyles from '../components/ExplainStyles.astro';
     const RU = MEAN === 'ru';
     // A Russian reader is one with Russian meanings, not a Russian interface
     // (02.12.2026 rule: the interface is only the labels).
-    if (RU) loadTr().then(() => { if (Object.keys(TR).length && document.getElementById('q')?.value) render(); });
+    if (RU) loadTr().then(() => { if (Object.keys(TR).length) render(); }); // also with an empty query: browse rows get it too
     const meaning = (en, ru) => (RU && ru) ? ru : en;
     // Interface in Portuguese: a Portuguese word is explained in Portuguese
     // (src/lib/explain.js), with the English and Russian meanings under
@@ -336,7 +336,7 @@ import ExplainStyles from '../components/ExplainStyles.astro';
           📖 ${esc(T('In the dictionary:'))}</p>` +
         d.words.filter((w) => PT || !isPtDef(w) || (RU && w.trans_ru)).map((w) => `
           <button class="lexrow" data-term="${esc(w.term)}" data-id="${esc(w.id ?? '')}">
-            <span><strong>${esc(w.term)}</strong>
+            <span><strong>${esc(w.term)}</strong>${course === 'pt' && trOf(w) ? ` <span class="muted" lang="ru" title="Произношение" style="font-size:13px;">${esc(trOf(w))}</span>` : ''}
               <span class="muted" style="font-size:13px;"> ${esc(T(w.pos ?? ''))}${w.gender ? ' ' + esc(w.gender) : ''}</span>
             </span>
             <span class="muted lexmean">${(RU && w.trans_ru) ? esc(w.trans_ru).slice(0, 90)
@@ -408,7 +408,7 @@ import ExplainStyles from '../components/ExplainStyles.astro';
         <div class="panel" style="padding:16px 18px;">
           <div style="display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;">
             <strong style="font-size:20px;">${esc(c.term)}</strong>
-            ${trOf(c) ? `<span class="muted" lang="ru" title="Произношение" style="font-size:15px;">${esc(trOf(c))}</span>` : ''}
+            ${isPtWord(c) && trOf(c) ? `<span class="muted" lang="ru" title="Произношение" style="font-size:15px;">${esc(trOf(c))}</span>` : ''}
             ${c.gender ? `<span class="muted">(${esc(c.gender)})</span>` : ''}
             ${blocks ? '' : `<span>— ${esc(c.trans)}</span>`}
             <button id="saybtn" style="background:none; border:0; cursor:pointer; font-size:17px;">🔊</button>
