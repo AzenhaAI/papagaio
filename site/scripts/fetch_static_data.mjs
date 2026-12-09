@@ -102,6 +102,9 @@ for (const [name, path, ok] of files) {
       tr[m[1]] = bare;
     }
   }
+  // «ɐ» (a reduced a) slipped into some transcriptions; a Russian reader
+  // reads «а» there anyway.
+  for (const k of Object.keys(tr)) tr[k] = tr[k].replace(/ɐ/g, 'а');
   writeFileSync(join(OUT, 'tr_ru.json'), JSON.stringify(tr));
   console.log(`static data: tr_ru (${Object.keys(tr).length} words)`);
 }
