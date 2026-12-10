@@ -17,5 +17,5 @@ export const APP_LD = {
     'https://apps.apple.com/app/papagaio-portugal/id6802084974',
     'https://play.google.com/store/apps/details?id=ai.azenha.papagaio',
   ],
-  publisher: { '@type': 'Organization', name: 'Azenha AI', url: 'https://azenha.ai/' },
+  publisher: { '@type': 'Organization', name: 'Azenha.AI', url: 'https://azenha.ai/' },
 };
