@@ -12,7 +12,7 @@ import { exampleRows } from './search_index.js';
 import { buildStats } from './stats.js';
 import { SCENARIOS, LEVELS, coachTurn, coachRecap } from './coach.js';
 import { START_LEVELS, applyLevel } from './level.js';
-import { buildBulletin, getBulletin } from './news.js';
+import { buildBulletin, getBulletin, lisbonDay } from './news.js';
 import { runHealthCheck, formatHealth, runFastCheck, alertOnChange } from './health.js';
 import { publishCommands } from './commands.js';
 import { botUi, botDirection, L, S, settingsKeyboard, UI_LANGS } from './bot_lang.js';
@@ -1615,10 +1615,22 @@ async function tick(env) {
   }
 
   // The island's news, written for a learner, once a morning for everyone —
-  // three model calls a day rather than one per reader who asks.
-  if (nowDate.getUTCHours() === 6 && nowDate.getUTCMinutes() < 5) {
+  // three model calls a day rather than one per reader who asks. One try in
+  // the 06:00 slot was all it had: a skipped cron run or a model that did not
+  // answer left no bulletin until the first reader built one, and the 07:00
+  // health check reported it missing (12 Dec 2026). Now every quarter hour
+  // from 06:00 to 07:45 UTC builds the levels that are still missing — at
+  // most eight tries a level a day, so a model that is down cannot spend the
+  // quota.
+  const utcHour = nowDate.getUTCHours();
+  if ((utcHour === 6 || utcHour === 7) && nowDate.getUTCMinutes() % 15 < 5) {
+    const day = lisbonDay(nowDate);
     for (const level of ['a2', 'b1', 'b2']) {
-      await buildBulletin(env, { level }).catch(() => {});
+      const have = await env.DB.prepare(
+        `SELECT 1 FROM bulletins WHERE day = ?1 AND level = ?2 AND course = 'pt'`
+      ).bind(day, level).first().catch(() => null);
+      if (have) continue;
+      await buildBulletin(env, { level, day }).catch((e) => console.log(`bulletin ${level}:`, e.message));
     }
   }
   // Once a day (the first cron slot after 20:00 UTC), recurring mistakes
