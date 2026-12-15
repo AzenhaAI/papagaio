@@ -51,8 +51,15 @@ function wordPage(slug) {
     shell = raw.slice(m[0].length);
   }
   const n = shardOf(slug, shardCount);
-  if (!shards.has(n)) shards.set(n, JSON.parse(readFileSync(join(DIST, '_words', `${n}.json`), 'utf8')));
-  const p = shards.get(n)[slug];
+  // Index line, then each word's JSON (pack_word_pages.mjs, encodeShard).
+  if (!shards.has(n)) {
+    const bytes = readFileSync(join(DIST, '_words', `${n}.json`));
+    const nl = bytes.indexOf(10);
+    shards.set(n, { index: JSON.parse(bytes.subarray(0, nl).toString('utf8')), words: bytes.subarray(nl + 1) });
+  }
+  const { index, words } = shards.get(n);
+  const spot = Object.hasOwn(index, slug) ? index[slug] : null;
+  const p = spot && JSON.parse(words.subarray(spot[0], spot[0] + spot[1]).toString('utf8'));
   return p ? shell.replace(/@@(title|desc|canon|ogt|ogd|ogu|ogi|twi|ld|main)@@/g, (_, k) => p[k] ?? '') : null;
 }
 

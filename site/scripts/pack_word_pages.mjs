@@ -27,6 +27,25 @@ export const shardOf = (slug) => {
   return h % SHARDS;
 };
 
+// One shard file: a first line of JSON, {slug: [offset, length]} in bytes
+// counted from the line after it, then each word's own JSON back to back. The
+// Function decodes the index and one word. It used to JSON.parse the whole
+// shard, ~2 MB, for one page; a crawler walking the words missed the cache
+// every time and ran past the 10 ms CPU limit (1,016 pages answered 503 on
+// 13-15 Dec 2026).
+export function encodeShard(words) {
+  const index = {};
+  const blobs = [];
+  let at = 0;
+  for (const [slug, parts] of Object.entries(words)) {
+    const b = Buffer.from(JSON.stringify(parts), 'utf8');
+    index[slug] = [at, b.length];
+    blobs.push(b);
+    at += b.length;
+  }
+  return Buffer.concat([Buffer.from(JSON.stringify(index) + '\n', 'utf8'), ...blobs]);
+}
+
 const PARTS = {
   title: /<title>[\s\S]*?<\/title>/,
   desc: /<meta name="description"[^>]*>/,
@@ -87,6 +106,6 @@ export function packWordPages(dist) {
   // The build stamp names this build in the Function's edge-cache key, so a
   // deploy is seen at once instead of after the cached copies expire.
   writeFileSync(join(out, 'shell.html'), `<!--pg-shards:${SHARDS}:${Date.now().toString(36)}-->` + shell);
-  shards.forEach((s, i) => writeFileSync(join(out, `${i}.json`), JSON.stringify(s)));
+  shards.forEach((s, i) => writeFileSync(join(out, `${i}.json`), encodeShard(s)));
   return { count, files: SHARDS + 1 };
 }
