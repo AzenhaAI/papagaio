@@ -983,7 +983,7 @@ export async function handleApi(request, env, path) {
   // Same idea for the app downloads the website offers: the APK and the
   // desktop zips live on releases too, and their URLs were the other place a
   // visitor could read the account name straight off a button.
-  if (path.startsWith('/dl/') && request.method === 'GET') {
+  if (path.startsWith('/dl/') && (request.method === 'GET' || request.method === 'HEAD')) {
     const name = path.slice('/dl/'.length);
     const RELEASES = {
       // The stable name: whatever version is live in the stores.
@@ -1005,7 +1005,7 @@ export async function handleApi(request, env, path) {
       // once turned it into azenha.ai and the Worker started fetching from
       // itself: every download 502'd. Leave the host alone.
       `https://github.com/Azenhaai/papagaio/releases/download/${tag}/${name}`,
-      { redirect: 'follow', headers: range ? { range } : {} });
+      { method: request.method, redirect: 'follow', headers: range ? { range } : {} });
     if (!upstream.ok && upstream.status !== 206) {
       return json({ error: 'download unavailable' }, 502);
     }

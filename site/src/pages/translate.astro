@@ -52,6 +52,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <span class="muted" id="dirhint" style="font-size:13.5px;"></span>
     </div>
 
+    <!-- One word: the dictionary first, at once; the model's answer comes under
+         it. The entry stays when the translator is busy or over its cap. -->
+    <div id="dictbox" style="display:none; margin-top:18px;">
+      <div class="muted" style="font-size:13.5px; margin-bottom:4px;">📖 <span data-t>In the dictionary</span></div>
+      <div id="dictlist"></div>
+    </div>
+
     <div id="out" style="display:none; margin-top:18px;">
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
         <div id="tr" style="font-size:22px; font-weight:600; white-space:pre-line; overflow-wrap:anywhere; min-width:0;"></div>
@@ -71,13 +78,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <a id="readlink" href={`${base}/read/`} class="muted" style="display:inline-flex; align-items:center; gap:6px; margin-top:14px; font-size:13.5px;">
       📄 <span id="readlabel" data-t>Longer text? Read it word by word instead</span> →
     </a>
-  </div>
-
-  <!-- Single words fall through to the dictionary: even when the model is over
-       its daily cap, "gato" still answers instantly from 110k lexicon rows. -->
-  <div id="dictbox" class="panel" style="margin-top:14px; display:none;">
-    <div class="muted" style="font-size:13.5px; margin-bottom:8px;">📖 <span data-t>In the dictionary</span></div>
-    <div id="dictlist"></div>
   </div>
 
   <div id="exbox" class="panel" style="margin-top:14px; display:none;">
@@ -138,6 +138,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   <script>
     import { ui, t as T, langName, translateTo, setTranslateTo } from '../lib/i18n.js';
+    import { sameDef, sameHtml } from '../lib/samedef.js';
+    import { wireExplain } from '../lib/explain.js';
 
     const $ = (id) => document.getElementById(id);
     const API = '';   // same origin: /api/* is routed to the worker
@@ -191,7 +193,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       return from === 'auto' ? `auto->${toPicked}` : `${from}->${toPicked}`;
     };
 
-    let last = null, lastReq = '', inflight = null, debounce = null;
+    let last = null, lastReq = '', inflight = null, debounce = null, quick = null;
 
     function drawPair() {
       const fc = $('fromchip');
@@ -217,13 +219,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       for (const id of ['frommenu', 'tomenu']) $(id).hidden = true;
       for (const id of ['fromchip', 'tochip']) $(id).setAttribute('aria-expanded', 'false');
     }
-    function openMenu(chip, menu, options, current, onPick) {
+    function openMenu(chip, menu, options, current, onPick, own = null) {
       const wasOpen = !menu.hidden;
       closeMenus();
       if (wasOpen) return;
       menu.innerHTML = options.map((o) =>
         `<button type="button" data-l="${o}" class="${o === current ? 'on' : ''}">` +
-        (o === 'auto' ? esc(T('Auto')) : `${code(o)} · ${esc(T(NAME[o]))}`) + '</button>').join('');
+        (o === 'auto' ? esc(T('Auto')) : `${code(o)} · ${esc(o === own ? T('{lang}: explain the meaning').replace('{lang}', T(NAME[o])) : T(NAME[o]))}`) + '</button>').join('');
       menu.querySelectorAll('button').forEach((b) => {
         b.onclick = (ev) => { ev.stopPropagation(); closeMenus(); onPick(b.dataset.l); savePair(); drawPair(); run(true); };
       });
@@ -233,9 +235,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     $('fromchip').onclick = (ev) => {
       ev.stopPropagation();
       openMenu($('fromchip'), $('frommenu'), ['auto', ...LANGS], from, (v) => {
+        // As in the app: the right chip changes only when it shows the language
+        // just picked on the left. Russian into Russian is a question about
+        // meaning, and is asked on the right chip.
+        const shown = toLang();
         from = v;
         detected = null;
-        if (from !== 'auto' && from !== 'pt' && toLang() === from) toPicked = LANGS.find((l) => l !== from);
+        landed = null;
+        toPicked = v === 'auto' || shown === v ? null : shown;
       });
     };
     $('tochip').onclick = (ev) => {
@@ -251,7 +258,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           if (v !== 'pt' && (from === 'auto' || from === 'pt')) { setTranslateTo(v); home = v; }
           if (from === 'auto' && v !== 'pt') { toPicked = null; landed = null; }
           else toPicked = v;
-        });
+        }, from === 'auto' ? 'pt' : from);
     };
     document.addEventListener('click', closeMenus);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenus(); });
@@ -292,19 +299,43 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     // The dictionary layer: for 1-3 word queries, show lexicon hits and real
     // sentences regardless of what the model does. This is what makes "gato"
     // always land on 🐈 instead of on a rate-limit message.
+    // Runs a moment after typing stops, before the translator is asked; a text
+    // already answered is not asked for again.
+    let dictFor = '', dictSeq = 0;
     async function dictAndExamples(text) {
+      const own = explain() && toPicked !== 'pt' ? toPicked : null;
+      const key = `${own ?? ''}|${home}|${text}`;
+      if (key === dictFor) return;
+      dictFor = key;
+      const mine = ++dictSeq;
+      // The answer to the previous text must not sit under this one's entry.
+      if (last && last.source !== text) $('out').style.display = 'none';
       const short = text.split(/\s+/).filter(Boolean);
       if (!short.length || short.length > 3) {
         $('dictbox').style.display = $('exbox').style.display = 'none';
         return;
       }
       try {
+        // A word asked about in its own language: its definition.
+        if (own) {
+          $('exbox').style.display = 'none';
+          const found = short.length === 1 ? await sameDef(text, own) : null;
+          if (mine !== dictSeq) return;
+          $('dictbox').style.display = found ? 'block' : 'none';
+          $('dictlist').innerHTML = found ? sameHtml(found, own) : '';
+          if (found) wireExplain($('dictlist'));
+          return;
+        }
+        const ask = (u) => fetch(`${API}${u}`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+        const q = encodeURIComponent(text);
         const [pt, en, ex] = await Promise.all([
-          fetch(`${API}/api/search?q=${encodeURIComponent(text)}&course=pt`).then((r) => r.json()),
-          fetch(`${API}/api/search?q=${encodeURIComponent(text)}&course=en`).then((r) => r.json()),
-          fetch(`${API}/api/examples?q=${encodeURIComponent(text)}&pair=${home === 'ru' ? 'pt-ru' : 'pt-en'}&limit=5`).then((r) => r.json()),
+          ask(`/api/search?q=${q}&course=pt`),
+          ask(`/api/search?q=${q}&course=en`),
+          ask(`/api/examples?q=${q}&pair=${home === 'ru' ? 'pt-ru' : 'pt-en'}&limit=5`),
         ]);
-        const hits = [...(pt.words ?? []), ...(en.words ?? [])].slice(0, 6);
+        if (mine !== dictSeq) return;
+        const hits = [...(pt.words ?? []).slice(0, 4), ...(en.words ?? [])].slice(0, 4);
+        if (!hits.length) dictFor = '';   // nothing, or the server was down: ask again next time
         $('dictbox').style.display = hits.length ? 'block' : 'none';
         $('dictlist').innerHTML = hits.map((w) =>
           `<div class="dicthit"><a href="${BASE}/dictionary/?q=${encodeURIComponent(w.term)}" style="font-weight:600;">${esc(w.term)}</a>` +
@@ -385,7 +416,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           signal: inflight.signal,
         });
         const t = await r.json();
-        if (!r.ok) throw new Error(r.status === 429 ? T('Daily free limit reached — the dictionary below still works, or use the Telegram bot.') : (t.error ?? r.status));
+        if (!r.ok) throw Object.assign(new Error(t.error ?? r.status), { busy: r.status === 429 || r.status >= 500 });
         last = t;
         // The chips say what happened: which language Auto heard, and where
         // the default answer actually landed.
@@ -433,8 +464,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         pushHist(text, t);
       } catch (e) {
         if (e.name !== 'AbortError') {
-          $('status').textContent = navigator.onLine === false
-            ? T('No connection — the translator needs one. The dictionary below still works.')
+          // No network, a busy server, a spent quota: nothing the reader did
+          // wrong. What the dictionary has stays on screen.
+          lastReq = '';
+          $('out').style.display = 'none';
+          $('status').textContent = e.busy || e instanceof TypeError || e instanceof SyntaxError || navigator.onLine === false
+            ? T($('dictbox').style.display === 'none'
+              ? 'The translator is not available right now. Try again in a moment.'
+              : 'The translator is not available right now. Here is what the dictionary says.')
             : T('error:') + ' ' + e.message;
         }
         setBusy(false);
@@ -463,12 +500,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     $('src').addEventListener('input', () => {
       onInput();
       clearTimeout(debounce);
+      clearTimeout(quick);
+      const now = $('src').value.trim();
+      if (now.length >= 2 && !/\s/.test(now)) quick = setTimeout(() => dictAndExamples(now), 350);
       debounce = setTimeout(run, 1000);
     });
     $('clear').onclick = () => {
       $('src').value = '';
       onInput();
       lastReq = '';
+      dictFor = ''; dictSeq++;
+      $('status').textContent = '';
+      clearTimeout(debounce); clearTimeout(quick);
       $('out').style.display = $('dictbox').style.display = $('exbox').style.display = 'none';
       $('src').focus();
     };
