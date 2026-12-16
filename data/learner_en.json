@@ -1,0 +1,5983 @@
+{
+ "you": {
+  "blocks": [
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "Used for the person or people you are talking to.",
+      "x": "Can you help me, please?"
+     }
+    ]
+   }
+  ]
+ },
+ "the": {
+  "blocks": [
+   {
+    "p": "article",
+    "s": [
+     {
+      "d": "Used before a thing you and the listener both know.",
+      "x": "Please close the door."
+     }
+    ]
+   }
+  ]
+ },
+ "to": {
+  "blocks": [
+   {
+    "p": "prep",
+    "s": [
+     {
+      "d": "Used to show where someone or something goes.",
+      "x": "We walk to school every day."
+     },
+     {
+      "d": "Used before a verb to show an action.",
+      "x": "I want to sleep."
+     }
+    ]
+   }
+  ]
+ },
+ "it": {
+  "blocks": [
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "Used for a thing or an animal already mentioned.",
+      "x": "I like this book. It is funny."
+     }
+    ]
+   }
+  ]
+ },
+ "and": {
+  "blocks": [
+   {
+    "p": "conj",
+    "s": [
+     {
+      "d": "Used to join two words or parts of a sentence.",
+      "x": "I bought bread and milk."
+     }
+    ]
+   }
+  ]
+ },
+ "that": {
+  "blocks": [
+   {
+    "p": "det",
+    "s": [
+     {
+      "d": "Used for a thing far from you or already mentioned.",
+      "x": "I like that car over there."
+     }
+    ]
+   },
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "Used for a thing you point to or have just mentioned.",
+      "x": "That is my brother."
+     }
+    ]
+   },
+   {
+    "p": "conj",
+    "s": [
+     {
+      "d": "Used to join two parts of a sentence, often after say or think.",
+      "x": "I think that he is right."
+     }
+    ]
+   }
+  ]
+ },
+ "of": {
+  "blocks": [
+   {
+    "p": "prep",
+    "s": [
+     {
+      "d": "Used to show what belongs to something or what it is made from.",
+      "x": "This is a photo of my family."
+     }
+    ]
+   }
+  ]
+ },
+ "is": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Form of be used with he, she and it.",
+      "x": "She is a teacher."
+     }
+    ]
+   }
+  ],
+  "of": "be"
+ },
+ "in": {
+  "blocks": [
+   {
+    "p": "prep",
+    "s": [
+     {
+      "d": "Used to show a place or time inside which something is.",
+      "x": "The keys are in my bag."
+     }
+    ]
+   }
+  ]
+ },
+ "what": {
+  "blocks": [
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "Used to ask about a thing or to name an unknown thing.",
+      "x": "What is your name?"
+     }
+    ]
+   }
+  ]
+ },
+ "we": {
+  "blocks": [
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "Used by a speaker for themselves and other people.",
+      "x": "We live near the sea."
+     }
+    ]
+   }
+  ]
+ },
+ "me": {
+  "blocks": [
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "Used by a speaker for themselves as the object of an action.",
+      "x": "Please call me tomorrow."
+     }
+    ]
+   }
+  ]
+ },
+ "this": {
+  "blocks": [
+   {
+    "p": "det",
+    "s": [
+     {
+      "d": "Used for a person or thing that is near you.",
+      "x": "I love this song."
+     }
+    ]
+   }
+  ]
+ },
+ "he": {
+  "blocks": [
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "Used for a man or boy already known.",
+      "x": "He works in a bank."
+     }
+    ]
+   }
+  ]
+ },
+ "for": {
+  "blocks": [
+   {
+    "p": "prep",
+    "s": [
+     {
+      "d": "Used to show who gets something or why it is done.",
+      "x": "I bought a gift for my mother."
+     }
+    ]
+   }
+  ]
+ },
+ "my": {
+  "blocks": [
+   {
+    "p": "det",
+    "s": [
+     {
+      "d": "Belonging to the person who is speaking.",
+      "x": "My phone is on the table."
+     }
+    ]
+   }
+  ]
+ },
+ "on": {
+  "blocks": [
+   {
+    "p": "prep",
+    "s": [
+     {
+      "d": "Used to show something is above and touching a surface.",
+      "x": "The book is on the desk."
+     }
+    ]
+   }
+  ]
+ },
+ "have": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To own or hold something.",
+      "x": "I have two sisters."
+     },
+     {
+      "d": "Used with another verb to talk about finished actions.",
+      "x": "We have finished lunch."
+     }
+    ]
+   }
+  ]
+ },
+ "your": {
+  "blocks": [
+   {
+    "p": "det",
+    "s": [
+     {
+      "d": "Belonging to the person you are talking to.",
+      "x": "Is this your bag?"
+     }
+    ]
+   }
+  ]
+ },
+ "do": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To carry out an action or job.",
+      "x": "I do my homework after school."
+     },
+     {
+      "d": "Used to make questions and negatives.",
+      "x": "Do you like coffee?"
+     }
+    ]
+   }
+  ]
+ },
+ "was": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Past tense of be, used with I, he, she and it.",
+      "x": "It was cold yesterday."
+     }
+    ]
+   }
+  ],
+  "of": "be"
+ },
+ "'m": {
+  "blocks": [
+   {
+    "p": "contraction",
+    "s": [
+     {
+      "d": "Short form of am, used after I.",
+      "x": "I'm very tired today."
+     }
+    ]
+   }
+  ],
+  "of": "am"
+ },
+ "no": {
+  "blocks": [
+   {
+    "p": "intj",
+    "s": [
+     {
+      "d": "Used to say that you do not agree or want something.",
+      "x": "No, thank you."
+     }
+    ]
+   },
+   {
+    "p": "det",
+    "s": [
+     {
+      "d": "Not any.",
+      "x": "There is no milk in the fridge."
+     }
+    ]
+   }
+  ]
+ },
+ "not": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "Used to make a verb or word negative.",
+      "x": "I am not hungry."
+     }
+    ]
+   }
+  ]
+ },
+ "be": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To exist or to have a quality or job.",
+      "x": "I want to be a doctor."
+     }
+    ]
+   }
+  ]
+ },
+ "are": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Form of be used with you, we and they.",
+      "x": "You are very kind."
+     }
+    ]
+   }
+  ],
+  "of": "be"
+ },
+ "don": {
+  "blocks": [
+   {
+    "p": "contraction",
+    "s": [
+     {
+      "d": "Short for do in the contraction don't.",
+      "x": "I don't know."
+     }
+    ]
+   }
+  ],
+  "of": "do"
+ },
+ "know": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To have facts or information in your mind.",
+      "x": "I know her phone number."
+     },
+     {
+      "d": "To be familiar with a person or place.",
+      "x": "Do you know my brother?"
+     }
+    ]
+   }
+  ]
+ },
+ "can": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To be able to do something.",
+      "x": "I can swim very well."
+     },
+     {
+      "d": "To be allowed to do something.",
+      "x": "You can go home now."
+     }
+    ]
+   }
+  ]
+ },
+ "with": {
+  "blocks": [
+   {
+    "p": "prep",
+    "s": [
+     {
+      "d": "In the company of someone, or having something.",
+      "x": "I went to the cinema with my friends."
+     }
+    ]
+   }
+  ]
+ },
+ "but": {
+  "blocks": [
+   {
+    "p": "conj",
+    "s": [
+     {
+      "d": "Used to add a different or surprising idea.",
+      "x": "I like tea, but I prefer coffee."
+     }
+    ]
+   }
+  ]
+ },
+ "all": {
+  "blocks": [
+   {
+    "p": "det",
+    "s": [
+     {
+      "d": "The whole of something or every one of them.",
+      "x": "All the students passed the test."
+     }
+    ]
+   }
+  ]
+ },
+ "so": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "To a great degree; very.",
+      "x": "I am so happy today."
+     }
+    ]
+   },
+   {
+    "p": "conj",
+    "s": [
+     {
+      "d": "Used to show a result of something.",
+      "x": "It rained, so we stayed home."
+     }
+    ]
+   }
+  ]
+ },
+ "just": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "A very short time ago.",
+      "x": "I have just eaten lunch."
+     },
+     {
+      "d": "Only, and nothing more.",
+      "x": "It is just a small mistake."
+     }
+    ]
+   }
+  ]
+ },
+ "there": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "In or at that place.",
+      "x": "Put the box over there."
+     },
+     {
+      "d": "Used to say that something exists.",
+      "x": "There is a cat in the garden."
+     }
+    ]
+   }
+  ]
+ },
+ "here": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "In or at this place.",
+      "x": "Please sit here."
+     }
+    ]
+   }
+  ]
+ },
+ "they": {
+  "blocks": [
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "Used for people or things already mentioned, more than one.",
+      "x": "They are playing in the park."
+     }
+    ]
+   }
+  ]
+ },
+ "like": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To enjoy something or think it is good.",
+      "x": "I like pizza."
+     }
+    ]
+   },
+   {
+    "p": "prep",
+    "s": [
+     {
+      "d": "Similar to someone or something.",
+      "x": "She looks like her mother."
+     }
+    ]
+   }
+  ]
+ },
+ "'ll": {
+  "blocks": [
+   {
+    "p": "contraction",
+    "s": [
+     {
+      "d": "Short form of will.",
+      "x": "I'll call you later."
+     }
+    ]
+   }
+  ],
+  "of": "will"
+ },
+ "get": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To receive or obtain something.",
+      "x": "I get a letter every week."
+     },
+     {
+      "d": "To become.",
+      "x": "It gets dark early in winter."
+     }
+    ]
+   }
+  ]
+ },
+ "she": {
+  "blocks": [
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "Used for a woman or girl already known.",
+      "x": "She is my best friend."
+     }
+    ]
+   }
+  ]
+ },
+ "go": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To move from one place to another.",
+      "x": "We go to the beach on Sundays."
+     }
+    ]
+   }
+  ]
+ },
+ "if": {
+  "blocks": [
+   {
+    "p": "conj",
+    "s": [
+     {
+      "d": "Used to talk about something that may happen or be true.",
+      "x": "If it rains, we will stay inside."
+     }
+    ]
+   }
+  ]
+ },
+ "right": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Correct, with no mistake.",
+      "x": "Your answer is right."
+     },
+     {
+      "d": "On the side opposite to the left.",
+      "x": "Raise your right hand."
+     }
+    ]
+   },
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "Exactly or straight away.",
+      "x": "Come right now."
+     }
+    ]
+   }
+  ]
+ },
+ "out": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "Away from the inside of a place.",
+      "x": "The dog ran out of the house."
+     }
+    ]
+   }
+  ]
+ },
+ "about": {
+  "blocks": [
+   {
+    "p": "prep",
+    "s": [
+     {
+      "d": "On the subject of something.",
+      "x": "This book is about a small boy."
+     }
+    ]
+   }
+  ]
+ },
+ "up": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "To a higher place or position.",
+      "x": "Please stand up."
+     }
+    ]
+   }
+  ]
+ },
+ "at": {
+  "blocks": [
+   {
+    "p": "prep",
+    "s": [
+     {
+      "d": "Used to show a place or an exact time.",
+      "x": "The film starts at eight."
+     }
+    ]
+   }
+  ]
+ },
+ "him": {
+  "blocks": [
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "Used for a man or boy as the object of an action.",
+      "x": "I saw him at the shop."
+     }
+    ]
+   }
+  ]
+ },
+ "now": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "At the present time.",
+      "x": "I am busy now."
+     }
+    ]
+   }
+  ]
+ },
+ "oh": {
+  "blocks": [
+   {
+    "p": "intj",
+    "s": [
+     {
+      "d": "Used to show surprise or understanding.",
+      "x": "Oh, I see now."
+     }
+    ]
+   }
+  ]
+ },
+ "one": {
+  "blocks": [
+   {
+    "p": "num",
+    "s": [
+     {
+      "d": "The number 1.",
+      "x": "I have one brother."
+     }
+    ]
+   },
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "A single person or thing of a kind.",
+      "x": "I lost my pen, so I need a new one."
+     }
+    ]
+   }
+  ]
+ },
+ "come": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To move towards the speaker or arrive.",
+      "x": "Please come to my party."
+     }
+    ]
+   }
+  ]
+ },
+ "well": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "In a good way.",
+      "x": "She sings very well."
+     }
+    ]
+   },
+   {
+    "p": "intj",
+    "s": [
+     {
+      "d": "Used to start a sentence or to pause while thinking.",
+      "x": "Well, let me think about it."
+     }
+    ]
+   }
+  ]
+ },
+ "her": {
+  "blocks": [
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "Used for a woman or girl as the object of an action.",
+      "x": "I gave her a present."
+     }
+    ]
+   },
+   {
+    "p": "det",
+    "s": [
+     {
+      "d": "Belonging to a woman or girl already known.",
+      "x": "Her bag is blue."
+     }
+    ]
+   }
+  ]
+ },
+ "how": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "Used to ask in what way or how much.",
+      "x": "How do you make this soup?"
+     }
+    ]
+   }
+  ]
+ },
+ "yeah": {
+  "blocks": [
+   {
+    "p": "intj",
+    "s": [
+     {
+      "d": "An informal way to say yes.",
+      "x": "Yeah, I would love to."
+     }
+    ]
+   }
+  ]
+ },
+ "'ve": {
+  "blocks": [
+   {
+    "p": "contraction",
+    "s": [
+     {
+      "d": "Short form of have.",
+      "x": "I've seen that film."
+     }
+    ]
+   }
+  ],
+  "of": "have"
+ },
+ "will": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Used to talk about what is going to happen.",
+      "x": "I will see you tomorrow."
+     }
+    ]
+   }
+  ]
+ },
+ "got": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Past tense of get.",
+      "x": "I got a new phone yesterday."
+     }
+    ]
+   }
+  ],
+  "of": "get"
+ },
+ "want": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To wish to have or do something.",
+      "x": "I want some water."
+     }
+    ]
+   }
+  ]
+ },
+ "think": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To have an idea or opinion in your mind.",
+      "x": "I think it is a good plan."
+     }
+    ]
+   }
+  ]
+ },
+ "as": {
+  "blocks": [
+   {
+    "p": "conj",
+    "s": [
+     {
+      "d": "Used in comparisons, in the pattern as ... as.",
+      "x": "She is as tall as her brother."
+     },
+     {
+      "d": "Used to say that two things happen at the same time.",
+      "x": "He sang as he walked."
+     }
+    ]
+   },
+   {
+    "p": "prep",
+    "s": [
+     {
+      "d": "In the job or role of.",
+      "x": "He works as a waiter."
+     }
+    ]
+   }
+  ]
+ },
+ "see": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To notice something with your eyes.",
+      "x": "I can see a bird in the tree."
+     }
+    ]
+   }
+  ]
+ },
+ "good": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Of high quality or pleasant.",
+      "x": "This is a good book."
+     }
+    ]
+   }
+  ]
+ },
+ "who": {
+  "blocks": [
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "Used to ask which person or people.",
+      "x": "Who is that man?"
+     }
+    ]
+   }
+  ]
+ },
+ "why": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "Used to ask for the reason for something.",
+      "x": "Why are you late?"
+     }
+    ]
+   }
+  ]
+ },
+ "from": {
+  "blocks": [
+   {
+    "p": "prep",
+    "s": [
+     {
+      "d": "Used to show where something starts or comes.",
+      "x": "I am from Portugal."
+     }
+    ]
+   }
+  ]
+ },
+ "let": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To allow someone to do something.",
+      "x": "My mother lets me watch TV."
+     }
+    ]
+   }
+  ]
+ },
+ "his": {
+  "blocks": [
+   {
+    "p": "det",
+    "s": [
+     {
+      "d": "Belonging to a man or boy already known.",
+      "x": "His car is very old."
+     }
+    ]
+   }
+  ]
+ },
+ "yes": {
+  "blocks": [
+   {
+    "p": "intj",
+    "s": [
+     {
+      "d": "Used to agree or to answer a question positively.",
+      "x": "Yes, I would like some tea."
+     }
+    ]
+   }
+  ]
+ },
+ "when": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "Used to ask at what time.",
+      "x": "When does the shop open?"
+     }
+    ]
+   },
+   {
+    "p": "conj",
+    "s": [
+     {
+      "d": "At the time that something happens.",
+      "x": "I was happy when I saw her."
+     }
+    ]
+   }
+  ]
+ },
+ "going": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Moving or planning to do something.",
+      "x": "I am going to the market."
+     }
+    ]
+   }
+  ],
+  "of": "go"
+ },
+ "time": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "What clocks measure, such as hours and days.",
+      "x": "What time is it?"
+     },
+     {
+      "d": "An occasion when something happens.",
+      "x": "I went there three times."
+     }
+    ]
+   }
+  ]
+ },
+ "an": {
+  "blocks": [
+   {
+    "p": "article",
+    "s": [
+     {
+      "d": "Used before a singular word that starts with a vowel sound.",
+      "x": "She ate an apple."
+     }
+    ]
+   }
+  ]
+ },
+ "back": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "To a place where someone was before.",
+      "x": "I will come back soon."
+     }
+    ]
+   },
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "The part of the body behind the chest.",
+      "x": "My back hurts."
+     }
+    ]
+   }
+  ]
+ },
+ "look": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To turn your eyes towards something.",
+      "x": "Look at that big dog!"
+     }
+    ]
+   }
+  ]
+ },
+ "us": {
+  "blocks": [
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "Used by a speaker for themselves and others as the object of an action.",
+      "x": "Please wait for us."
+     }
+    ]
+   }
+  ]
+ },
+ "would": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Used to talk about something that might happen or in polite requests.",
+      "x": "Would you open the window?"
+     }
+    ]
+   }
+  ]
+ },
+ "them": {
+  "blocks": [
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "Used for people or things already mentioned as the object of an action.",
+      "x": "I know them well."
+     }
+    ]
+   }
+  ]
+ },
+ "where": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "Used to ask about a place.",
+      "x": "Where do you live?"
+     }
+    ]
+   }
+  ]
+ },
+ "were": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Past tense of be, used with you, we and they.",
+      "x": "We were at home last night."
+     }
+    ]
+   }
+  ],
+  "of": "be"
+ },
+ "take": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To get hold of something and carry or move it.",
+      "x": "Take your umbrella with you."
+     }
+    ]
+   }
+  ]
+ },
+ "then": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "After that, or at that time.",
+      "x": "We ate dinner, then we watched a film."
+     }
+    ]
+   }
+  ]
+ },
+ "had": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Past tense of have.",
+      "x": "I had a big breakfast."
+     }
+    ]
+   }
+  ],
+  "of": "have"
+ },
+ "or": {
+  "blocks": [
+   {
+    "p": "conj",
+    "s": [
+     {
+      "d": "Used to show a choice between things.",
+      "x": "Do you want tea or coffee?"
+     }
+    ]
+   }
+  ]
+ },
+ "been": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Form of be used after have to talk about the past.",
+      "x": "I have been to Spain twice."
+     }
+    ]
+   }
+  ],
+  "of": "be"
+ },
+ "our": {
+  "blocks": [
+   {
+    "p": "det",
+    "s": [
+     {
+      "d": "Belonging to the speaker and other people.",
+      "x": "Our house is near the park."
+     }
+    ]
+   }
+  ]
+ },
+ "gonna": {
+  "blocks": [
+   {
+    "p": "contraction",
+    "s": [
+     {
+      "d": "Informal spoken short form of going to.",
+      "x": "I'm gonna call my mum."
+     }
+    ]
+   }
+  ],
+  "of": "go"
+ },
+ "tell": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To give information to someone in words.",
+      "x": "Tell me your name."
+     }
+    ]
+   }
+  ]
+ },
+ "really": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "Truly, or very much.",
+      "x": "I really like this song."
+     }
+    ]
+   }
+  ]
+ },
+ "man": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "An adult male person.",
+      "x": "The man is reading a newspaper."
+     }
+    ]
+   }
+  ]
+ },
+ "some": {
+  "blocks": [
+   {
+    "p": "det",
+    "s": [
+     {
+      "d": "An amount or number that is not exact.",
+      "x": "I need some water."
+     }
+    ]
+   }
+  ]
+ },
+ "say": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To speak words out loud.",
+      "x": "What did you say?"
+     }
+    ]
+   }
+  ]
+ },
+ "hey": {
+  "blocks": [
+   {
+    "p": "intj",
+    "s": [
+     {
+      "d": "An informal word to get someone's attention or to say hello.",
+      "x": "Hey, wait for me!"
+     }
+    ]
+   }
+  ]
+ },
+ "could": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Used to ask politely or to say you were able to do something.",
+      "x": "Could you help me, please?"
+     }
+    ]
+   }
+  ]
+ },
+ "by": {
+  "blocks": [
+   {
+    "p": "prep",
+    "s": [
+     {
+      "d": "Next to, or done using something.",
+      "x": "We travel by train."
+     }
+    ]
+   }
+  ]
+ },
+ "need": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To have to have something because you cannot do without it.",
+      "x": "I need some sleep."
+     }
+    ]
+   }
+  ]
+ },
+ "something": {
+  "blocks": [
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "A thing that is not named or known.",
+      "x": "I want to eat something."
+     }
+    ]
+   }
+  ]
+ },
+ "too": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "More than is good or wanted.",
+      "x": "This soup is too hot."
+     },
+     {
+      "d": "Also.",
+      "x": "I like music too."
+     }
+    ]
+   }
+  ]
+ },
+ "more": {
+  "blocks": [
+   {
+    "p": "det",
+    "s": [
+     {
+      "d": "A larger amount of something.",
+      "x": "I need more time."
+     }
+    ]
+   }
+  ]
+ },
+ "way": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A road or path to a place.",
+      "x": "Which way is the station?"
+     },
+     {
+      "d": "A method of doing something.",
+      "x": "This is an easy way to cook rice."
+     }
+    ]
+   }
+  ]
+ },
+ "down": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "To a lower place or position.",
+      "x": "Please sit down."
+     }
+    ]
+   }
+  ]
+ },
+ "make": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To create or produce something.",
+      "x": "I make breakfast every morning."
+     }
+    ]
+   }
+  ]
+ },
+ "very": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "To a high degree.",
+      "x": "The soup is very hot."
+     }
+    ]
+   }
+  ]
+ },
+ "never": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "At no time; not ever.",
+      "x": "I have never been to Brazil."
+     }
+    ]
+   }
+  ]
+ },
+ "only": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "No more than; just.",
+      "x": "I only have two euros."
+     }
+    ]
+   }
+  ]
+ },
+ "people": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Men, women and children.",
+      "x": "Many people live in this city."
+     }
+    ]
+   }
+  ]
+ },
+ "over": {
+  "blocks": [
+   {
+    "p": "prep",
+    "s": [
+     {
+      "d": "Above something or across it.",
+      "x": "A bird flew over the house."
+     }
+    ]
+   }
+  ]
+ },
+ "because": {
+  "blocks": [
+   {
+    "p": "conj",
+    "s": [
+     {
+      "d": "Used to give the reason for something.",
+      "x": "I stayed home because I was ill."
+     }
+    ]
+   }
+  ]
+ },
+ "little": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Small in size or amount.",
+      "x": "She has a little dog."
+     }
+    ]
+   }
+  ]
+ },
+ "please": {
+  "blocks": [
+   {
+    "p": "intj",
+    "s": [
+     {
+      "d": "A polite word used when you ask for something.",
+      "x": "Please close the window."
+     }
+    ]
+   }
+  ]
+ },
+ "love": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To like someone or something very much.",
+      "x": "I love my family."
+     }
+    ]
+   },
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A strong feeling of caring for someone.",
+      "x": "Their love for each other is strong."
+     }
+    ]
+   }
+  ]
+ },
+ "should": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Used to say what is right or a good idea to do.",
+      "x": "You should rest more."
+     }
+    ]
+   }
+  ]
+ },
+ "mean": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To have a certain sense.",
+      "x": "What does this word mean?"
+     }
+    ]
+   }
+  ]
+ },
+ "said": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Past tense of say.",
+      "x": "She said hello and smiled."
+     }
+    ]
+   }
+  ],
+  "of": "say"
+ },
+ "sorry": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Feeling sad about something you did.",
+      "x": "I am sorry for being late."
+     }
+    ]
+   }
+  ]
+ },
+ "give": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To hand something to someone.",
+      "x": "Please give me the salt."
+     }
+    ]
+   }
+  ]
+ },
+ "off": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "Away from a place or not on something.",
+      "x": "Turn off the light."
+     }
+    ]
+   }
+  ]
+ },
+ "thank": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To tell someone you are grateful.",
+      "x": "I want to thank you for your help."
+     }
+    ]
+   }
+  ]
+ },
+ "any": {
+  "blocks": [
+   {
+    "p": "det",
+    "s": [
+     {
+      "d": "Some, used in questions and negative sentences.",
+      "x": "Do you have any brothers?"
+     }
+    ]
+   }
+  ]
+ },
+ "two": {
+  "blocks": [
+   {
+    "p": "num",
+    "s": [
+     {
+      "d": "The number 2.",
+      "x": "I have two cats."
+     }
+    ]
+   }
+  ]
+ },
+ "even": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "Used to show something is surprising.",
+      "x": "Even a child can do this."
+     }
+    ]
+   }
+  ]
+ },
+ "much": {
+  "blocks": [
+   {
+    "p": "det",
+    "s": [
+     {
+      "d": "A large amount of something.",
+      "x": "There is not much milk left."
+     }
+    ]
+   }
+  ]
+ },
+ "doing": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Form of do used to say an action is happening.",
+      "x": "What are you doing?"
+     }
+    ]
+   }
+  ],
+  "of": "do"
+ },
+ "sure": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Having no doubt about something.",
+      "x": "I am sure he will come."
+     }
+    ]
+   }
+  ]
+ },
+ "thing": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "An object or idea that you do not name.",
+      "x": "What is that thing on the table?"
+     }
+    ]
+   }
+  ]
+ },
+ "help": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To make something easier for someone.",
+      "x": "Can you help me carry this bag?"
+     }
+    ]
+   }
+  ]
+ },
+ "first": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Coming before all others.",
+      "x": "This is my first day at school."
+     }
+    ]
+   }
+  ]
+ },
+ "into": {
+  "blocks": [
+   {
+    "p": "prep",
+    "s": [
+     {
+      "d": "Towards the inside of something.",
+      "x": "She walked into the room."
+     }
+    ]
+   }
+  ]
+ },
+ "anything": {
+  "blocks": [
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "Any thing at all.",
+      "x": "I can't see anything in the dark."
+     }
+    ]
+   }
+  ]
+ },
+ "still": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "Up to now and not finished.",
+      "x": "He is still asleep."
+     }
+    ]
+   }
+  ]
+ },
+ "find": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To discover something you were looking for.",
+      "x": "I can't find my keys."
+     }
+    ]
+   }
+  ]
+ },
+ "life": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "The time between birth and death.",
+      "x": "She had a long and happy life."
+     }
+    ]
+   }
+  ]
+ },
+ "nothing": {
+  "blocks": [
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "Not any thing.",
+      "x": "There is nothing in the box."
+     }
+    ]
+   }
+  ]
+ },
+ "sir": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A polite word used to speak to a man.",
+      "x": "Excuse me, sir, is this seat free?"
+     }
+    ]
+   }
+  ]
+ },
+ "day": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A period of twenty-four hours.",
+      "x": "I work every day."
+     }
+    ]
+   }
+  ]
+ },
+ "god": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A being that people pray to and believe made the world.",
+      "x": "Many people believe in God."
+     }
+    ]
+   }
+  ]
+ },
+ "work": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To do a job or an activity.",
+      "x": "My father works in a hospital."
+     }
+    ]
+   },
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A job, or something you do to earn money.",
+      "x": "I start work at nine."
+     }
+    ]
+   }
+  ]
+ },
+ "their": {
+  "blocks": [
+   {
+    "p": "det",
+    "s": [
+     {
+      "d": "Belonging to people or things already mentioned.",
+      "x": "Their house is very big."
+     }
+    ]
+   }
+  ]
+ },
+ "uh": {
+  "blocks": [
+   {
+    "p": "intj",
+    "s": [
+     {
+      "d": "A sound you make when you are thinking or not sure.",
+      "x": "Uh, I don't know the answer."
+     }
+    ]
+   }
+  ]
+ },
+ "again": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "One more time.",
+      "x": "Please say it again."
+     }
+    ]
+   }
+  ]
+ },
+ "maybe": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "Perhaps; used when something may be true.",
+      "x": "Maybe it will rain today."
+     }
+    ]
+   }
+  ]
+ },
+ "must": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Used to say something is necessary or very likely.",
+      "x": "You must wear a seat belt."
+     }
+    ]
+   }
+  ]
+ },
+ "before": {
+  "blocks": [
+   {
+    "p": "prep",
+    "s": [
+     {
+      "d": "Earlier than something else.",
+      "x": "Wash your hands before dinner."
+     }
+    ]
+   }
+  ]
+ },
+ "other": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Different or extra, not the one already named.",
+      "x": "Please use the other door."
+     }
+    ]
+   }
+  ]
+ },
+ "wait": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To stay in a place until something happens.",
+      "x": "Please wait here for a moment."
+     }
+    ]
+   }
+  ]
+ },
+ "stop": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To end a movement or an action.",
+      "x": "The bus stops here."
+     }
+    ]
+   }
+  ]
+ },
+ "call": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To telephone someone.",
+      "x": "I will call you tonight."
+     },
+     {
+      "d": "To give a name to someone or something.",
+      "x": "We call our dog Max."
+     }
+    ]
+   }
+  ]
+ },
+ "after": {
+  "blocks": [
+   {
+    "p": "prep",
+    "s": [
+     {
+      "d": "Later than something else.",
+      "x": "We go for a walk after dinner."
+     }
+    ]
+   }
+  ]
+ },
+ "won": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Past tense of win.",
+      "x": "Our team won the game."
+     }
+    ]
+   }
+  ],
+  "of": "win"
+ },
+ "talk": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To speak with someone.",
+      "x": "We talk on the phone every day."
+     }
+    ]
+   }
+  ]
+ },
+ "away": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "To or at a different place.",
+      "x": "The birds flew away."
+     }
+    ]
+   }
+  ]
+ },
+ "than": {
+  "blocks": [
+   {
+    "p": "conj",
+    "s": [
+     {
+      "d": "Used to compare two things.",
+      "x": "My brother is taller than me."
+     }
+    ]
+   }
+  ]
+ },
+ "thought": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Past tense of think.",
+      "x": "I thought it was a good idea."
+     }
+    ]
+   },
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "An idea or opinion.",
+      "x": "That is an interesting thought."
+     }
+    ]
+   }
+  ],
+  "of": "think"
+ },
+ "home": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "The place where you live.",
+      "x": "I go home at six."
+     }
+    ]
+   }
+  ]
+ },
+ "night": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "The time when it is dark and people sleep.",
+      "x": "I sleep well at night."
+     }
+    ]
+   }
+  ]
+ },
+ "put": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To place something somewhere.",
+      "x": "Put the book on the table."
+     }
+    ]
+   }
+  ]
+ },
+ "great": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Very good or very big.",
+      "x": "We had a great holiday."
+     }
+    ]
+   }
+  ]
+ },
+ "last": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Coming after all others.",
+      "x": "This is the last page."
+     },
+     {
+      "d": "The one just before this one.",
+      "x": "I saw him last week."
+     }
+    ]
+   }
+  ]
+ },
+ "better": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Of higher quality than something else.",
+      "x": "This phone is better than my old one."
+     }
+    ]
+   }
+  ]
+ },
+ "everything": {
+  "blocks": [
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "All things.",
+      "x": "She told me everything."
+     }
+    ]
+   }
+  ]
+ },
+ "new": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Not old; just made or bought.",
+      "x": "I have a new bike."
+     }
+    ]
+   }
+  ]
+ },
+ "things": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Plural of thing.",
+      "x": "I have many things to do."
+     }
+    ]
+   }
+  ],
+  "of": "thing"
+ },
+ "always": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "At all times.",
+      "x": "She always drinks tea in the morning."
+     }
+    ]
+   }
+  ]
+ },
+ "keep": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To have something and not give it away.",
+      "x": "You can keep this pen."
+     }
+    ]
+   }
+  ]
+ },
+ "long": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Measuring a large distance or lasting a lot of time.",
+      "x": "It was a long day."
+     }
+    ]
+   }
+  ]
+ },
+ "years": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Plural of year.",
+      "x": "I have lived here for ten years."
+     }
+    ]
+   }
+  ],
+  "of": "year"
+ },
+ "leave": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To go away from a place.",
+      "x": "I leave home at eight."
+     }
+    ]
+   }
+  ]
+ },
+ "money": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Coins and notes used to buy things.",
+      "x": "I need some money for the bus."
+     }
+    ]
+   }
+  ]
+ },
+ "around": {
+  "blocks": [
+   {
+    "p": "prep",
+    "s": [
+     {
+      "d": "On every side of something, or in a circle.",
+      "x": "We sat around the table."
+     }
+    ]
+   }
+  ]
+ },
+ "name": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "The word that people call you or a thing.",
+      "x": "My name is Ana."
+     }
+    ]
+   }
+  ]
+ },
+ "place": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A particular area or position.",
+      "x": "This is a quiet place."
+     }
+    ]
+   }
+  ]
+ },
+ "ever": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "At any time.",
+      "x": "Have you ever been to Rome?"
+     }
+    ]
+   }
+  ]
+ },
+ "feel": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To have a certain emotion or body state.",
+      "x": "I feel tired today."
+     }
+    ]
+   }
+  ]
+ },
+ "guys": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Plural of guy; also used for a group of people.",
+      "x": "Hi guys, come in!"
+     }
+    ]
+   }
+  ],
+  "of": "guy"
+ },
+ "father": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A man who has a child.",
+      "x": "My father is a doctor."
+     }
+    ]
+   }
+  ]
+ },
+ "guy": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "An informal word for a man.",
+      "x": "He is a nice guy."
+     }
+    ]
+   }
+  ]
+ },
+ "old": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Having lived or existed for a long time.",
+      "x": "My grandfather is very old."
+     }
+    ]
+   }
+  ]
+ },
+ "which": {
+  "blocks": [
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "Used to ask or say what one from a group.",
+      "x": "Which bag is yours?"
+     }
+    ]
+   }
+  ]
+ },
+ "big": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Large in size or amount.",
+      "x": "They have a big house."
+     }
+    ]
+   }
+  ]
+ },
+ "lot": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A large number or amount, as in a lot of.",
+      "x": "I have a lot of work."
+     }
+    ]
+   }
+  ]
+ },
+ "done": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Form of do used after have; also finished.",
+      "x": "I have done my homework."
+     }
+    ]
+   }
+  ],
+  "of": "do"
+ },
+ "hello": {
+  "blocks": [
+   {
+    "p": "intj",
+    "s": [
+     {
+      "d": "A word you say when you meet someone.",
+      "x": "Hello, how are you?"
+     }
+    ]
+   }
+  ]
+ },
+ "nice": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Pleasant or kind.",
+      "x": "She is a nice person."
+     }
+    ]
+   }
+  ]
+ },
+ "believe": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To think that something is true.",
+      "x": "I believe you."
+     }
+    ]
+   }
+  ]
+ },
+ "girl": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A female child.",
+      "x": "The girl is playing in the garden."
+     }
+    ]
+   }
+  ]
+ },
+ "someone": {
+  "blocks": [
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "A person who is not named.",
+      "x": "Someone is at the door."
+     }
+    ]
+   }
+  ]
+ },
+ "fine": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Good, or well and healthy.",
+      "x": "I am fine, thank you."
+     }
+    ]
+   }
+  ]
+ },
+ "thanks": {
+  "blocks": [
+   {
+    "p": "intj",
+    "s": [
+     {
+      "d": "An informal way to say thank you.",
+      "x": "Thanks for your help."
+     }
+    ]
+   }
+  ]
+ },
+ "wanted": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Past tense of want.",
+      "x": "I wanted some water."
+     }
+    ]
+   }
+  ],
+  "of": "want"
+ },
+ "kind": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A type of something.",
+      "x": "What kind of music do you like?"
+     }
+    ]
+   },
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Friendly and helpful to others.",
+      "x": "She is very kind to everyone."
+     }
+    ]
+   }
+  ]
+ },
+ "coming": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Form of come used when someone is arriving.",
+      "x": "My friends are coming tonight."
+     }
+    ]
+   }
+  ],
+  "of": "come"
+ },
+ "house": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A building where a family lives.",
+      "x": "They live in a small house."
+     }
+    ]
+   }
+  ]
+ },
+ "every": {
+  "blocks": [
+   {
+    "p": "det",
+    "s": [
+     {
+      "d": "Each one of a group or each time.",
+      "x": "I walk to school every day."
+     }
+    ]
+   }
+  ]
+ },
+ "through": {
+  "blocks": [
+   {
+    "p": "prep",
+    "s": [
+     {
+      "d": "From one side or end to the other.",
+      "x": "The train goes through a tunnel."
+     }
+    ]
+   }
+  ]
+ },
+ "being": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Form of be used to talk about now or the way someone is.",
+      "x": "Thank you for being here."
+     }
+    ]
+   }
+  ],
+  "of": "be"
+ },
+ "course": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "After of: yes, certainly.",
+      "x": "Of course you can come with us."
+     },
+     {
+      "d": "A series of lessons on one subject.",
+      "x": "I am taking an English course."
+     }
+    ]
+   }
+  ]
+ },
+ "stay": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To remain in a place.",
+      "x": "Please stay here."
+     }
+    ]
+   }
+  ]
+ },
+ "left": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Past tense of leave.",
+      "x": "She left the house at eight."
+     }
+    ]
+   },
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "On the side opposite to the right.",
+      "x": "She writes with her left hand."
+     }
+    ]
+   }
+  ],
+  "of": "leave"
+ },
+ "dad": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A father, said in a friendly way.",
+      "x": "My dad drives me to school."
+     }
+    ]
+   }
+  ]
+ },
+ "enough": {
+  "blocks": [
+   {
+    "p": "det",
+    "s": [
+     {
+      "d": "As much as you need.",
+      "x": "We have enough food for everyone."
+     }
+    ]
+   },
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "To the amount that you need.",
+      "x": "She is old enough to drive."
+     }
+    ]
+   }
+  ]
+ },
+ "came": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Past tense of come.",
+      "x": "He came home late last night."
+     }
+    ]
+   }
+  ],
+  "of": "come"
+ },
+ "may": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Used to say that something is possible.",
+      "x": "It may rain this afternoon."
+     },
+     {
+      "d": "Used to ask or give permission politely.",
+      "x": "May I sit here?"
+     }
+    ]
+   }
+  ]
+ },
+ "mother": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A woman who has a child.",
+      "x": "My mother works in a hospital."
+     }
+    ]
+   }
+  ]
+ },
+ "wrong": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Not right or not correct.",
+      "x": "That answer is wrong."
+     }
+    ]
+   },
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "In a way that is not correct.",
+      "x": "I spelt your name wrong."
+     }
+    ]
+   }
+  ]
+ },
+ "world": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "The Earth and all the people and countries on it.",
+      "x": "She wants to travel around the world."
+     }
+    ]
+   }
+  ]
+ },
+ "bad": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Not good; unpleasant or of low quality.",
+      "x": "I had a bad day at work."
+     }
+    ]
+   }
+  ]
+ },
+ "might": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Used to say that something is possible but not certain.",
+      "x": "He might come to the party."
+     }
+    ]
+   }
+  ]
+ },
+ "three": {
+  "blocks": [
+   {
+    "p": "num",
+    "s": [
+     {
+      "d": "The number 3, one more than two.",
+      "x": "I have three brothers."
+     }
+    ]
+   }
+  ]
+ },
+ "today": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "On this day.",
+      "x": "I am very tired today."
+     }
+    ]
+   },
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "This present day.",
+      "x": "Today is my birthday."
+     }
+    ]
+   }
+  ]
+ },
+ "listen": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To pay attention to a sound so you can hear it.",
+      "x": "Please listen to the teacher."
+     }
+    ]
+   }
+  ]
+ },
+ "another": {
+  "blocks": [
+   {
+    "p": "det",
+    "s": [
+     {
+      "d": "One more of the same kind.",
+      "x": "Can I have another biscuit?"
+     }
+    ]
+   },
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "One more person or thing.",
+      "x": "One bus left, and another came soon."
+     }
+    ]
+   }
+  ]
+ },
+ "understand": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To know what something means.",
+      "x": "I do not understand this word."
+     }
+    ]
+   }
+  ]
+ },
+ "hear": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To notice a sound with your ears.",
+      "x": "I can hear music from the street."
+     }
+    ]
+   }
+  ]
+ },
+ "remember": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To keep something in your mind and not forget it.",
+      "x": "Do you remember my phone number?"
+     }
+    ]
+   }
+  ]
+ },
+ "ask": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To say something to get an answer or help.",
+      "x": "I will ask the teacher a question."
+     }
+    ]
+   }
+  ]
+ },
+ "own": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Belonging to you and no one else.",
+      "x": "She has her own room."
+     }
+    ]
+   },
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To have something that is yours.",
+      "x": "They own a small shop."
+     }
+    ]
+   }
+  ]
+ },
+ "same": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Exactly like another thing, not different.",
+      "x": "We live in the same street."
+     }
+    ]
+   }
+  ]
+ },
+ "show": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To let someone see something.",
+      "x": "Let me show you my photos."
+     }
+    ]
+   },
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A programme on television or a performance.",
+      "x": "We watched a funny show last night."
+     }
+    ]
+   }
+  ]
+ },
+ "else": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "Other than what has been mentioned.",
+      "x": "Would you like anything else?"
+     }
+    ]
+   }
+  ]
+ },
+ "kill": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To make a person or animal die.",
+      "x": "The cold weather killed the plants."
+     }
+    ]
+   }
+  ]
+ },
+ "talking": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Form of talk: speaking to someone.",
+      "x": "They are talking about the film."
+     }
+    ]
+   }
+  ],
+  "of": "talk"
+ },
+ "found": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Past tense of find.",
+      "x": "I found my keys under the sofa."
+     }
+    ]
+   }
+  ],
+  "of": "find"
+ },
+ "next": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Coming straight after this one.",
+      "x": "The next bus is at ten."
+     }
+    ]
+   },
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "After this, at the following time.",
+      "x": "What do we do next?"
+     }
+    ]
+   }
+  ]
+ },
+ "getting": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Form of get: becoming or receiving.",
+      "x": "It is getting dark outside."
+     }
+    ]
+   }
+  ],
+  "of": "get"
+ },
+ "care": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To feel that something matters to you.",
+      "x": "I care about my friends."
+     }
+    ]
+   },
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Attention to avoid harm or mistakes.",
+      "x": "Carry the glasses with care."
+     }
+    ]
+   }
+  ]
+ },
+ "car": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A road vehicle with four wheels and an engine.",
+      "x": "We went to the beach by car."
+     }
+    ]
+   }
+  ]
+ },
+ "looking": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Form of look: using your eyes to see.",
+      "x": "She is looking at the map."
+     }
+    ]
+   }
+  ],
+  "of": "look"
+ },
+ "son": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A boy or man who is someone's child.",
+      "x": "Their son is five years old."
+     }
+    ]
+   }
+  ]
+ },
+ "try": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To make an effort to do something.",
+      "x": "I will try to call you tonight."
+     },
+     {
+      "d": "To use or taste something to see if you like it.",
+      "x": "Try this soup; it is very good."
+     }
+    ]
+   }
+  ]
+ },
+ "woman": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "An adult female person.",
+      "x": "The woman at the door is my teacher."
+     }
+    ]
+   }
+  ]
+ },
+ "hi": {
+  "blocks": [
+   {
+    "p": "intj",
+    "s": [
+     {
+      "d": "A friendly word you say when you meet someone.",
+      "x": "Hi, how are you today?"
+     }
+    ]
+   }
+  ]
+ },
+ "dead": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "No longer alive.",
+      "x": "The flowers are dead because nobody watered them."
+     }
+    ]
+   }
+  ]
+ },
+ "many": {
+  "blocks": [
+   {
+    "p": "det",
+    "s": [
+     {
+      "d": "A large number of.",
+      "x": "There are many shops in this street."
+     }
+    ]
+   },
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "A large number of people or things.",
+      "x": "Many of my friends live abroad."
+     }
+    ]
+   }
+  ]
+ },
+ "mind": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "The part of you that thinks and feels.",
+      "x": "She has a very clear mind."
+     }
+    ]
+   },
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To be upset or bothered by something.",
+      "x": "Do you mind if I open the window?"
+     }
+    ]
+   }
+  ]
+ },
+ "friend": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A person you like and know well.",
+      "x": "My best friend lives next door."
+     }
+    ]
+   }
+  ]
+ },
+ "best": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Better than all others.",
+      "x": "This is the best pizza in town."
+     }
+    ]
+   },
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "In the most excellent way.",
+      "x": "I sleep best in a cool room."
+     }
+    ]
+   }
+  ]
+ },
+ "mom": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A mother, said in a friendly way (American English; in British English, mum).",
+      "x": "My mom makes great soup."
+     }
+    ]
+   }
+  ]
+ },
+ "hell": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "In some religions, the place where bad people go after death.",
+      "x": "He does not believe in heaven or hell."
+     },
+     {
+      "d": "A very bad place or situation (rude).",
+      "x": "The traffic this morning was hell."
+     }
+    ]
+   }
+  ]
+ },
+ "morning": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "The early part of the day, before noon.",
+      "x": "I drink coffee every morning."
+     }
+    ]
+   }
+  ]
+ },
+ "trying": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Form of try: making an effort.",
+      "x": "I am trying to learn English."
+     }
+    ]
+   }
+  ],
+  "of": "try"
+ },
+ "boy": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A male child.",
+      "x": "The boy is playing football."
+     }
+    ]
+   }
+  ]
+ },
+ "together": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "With each other, in one place or group.",
+      "x": "We study together after school."
+     }
+    ]
+   }
+  ]
+ },
+ "yourself": {
+  "blocks": [
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "Used when the person you speak to is also the object.",
+      "x": "Be careful or you will hurt yourself."
+     }
+    ]
+   }
+  ]
+ },
+ "job": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "The work that you do to earn money.",
+      "x": "He has a new job in a bank."
+     }
+    ]
+   }
+  ]
+ },
+ "saw": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Past tense of see.",
+      "x": "I saw her at the station yesterday."
+     }
+    ]
+   }
+  ],
+  "of": "see"
+ },
+ "family": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A group of parents, children and close relatives.",
+      "x": "My family eats dinner together."
+     }
+    ]
+   }
+  ]
+ },
+ "real": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Existing, not imagined or false.",
+      "x": "Is that a real diamond?"
+     }
+    ]
+   }
+  ]
+ },
+ "without": {
+  "blocks": [
+   {
+    "p": "prep",
+    "s": [
+     {
+      "d": "Not having or not with something.",
+      "x": "I drink tea without sugar."
+     }
+    ]
+   }
+  ]
+ },
+ "baby": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A very young child.",
+      "x": "The baby is sleeping."
+     }
+    ]
+   }
+  ]
+ },
+ "room": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A part of a building with walls and a door.",
+      "x": "My room has a big window."
+     },
+     {
+      "d": "Empty space where something can fit.",
+      "x": "There is no room for another chair."
+     }
+    ]
+   }
+  ]
+ },
+ "already": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "Before now or sooner than expected.",
+      "x": "I have already eaten lunch."
+     }
+    ]
+   }
+  ]
+ },
+ "move": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To change place or position.",
+      "x": "Please move your bag from the seat."
+     },
+     {
+      "d": "To go to live in a different home.",
+      "x": "They want to move to Lisbon."
+     }
+    ]
+   }
+  ]
+ },
+ "most": {
+  "blocks": [
+   {
+    "p": "det",
+    "s": [
+     {
+      "d": "Nearly all of a group or the largest part.",
+      "x": "Most people here speak English."
+     }
+    ]
+   },
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "More than all others, to the greatest degree.",
+      "x": "This is the most useful book."
+     }
+    ]
+   }
+  ]
+ },
+ "seen": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Past participle of see.",
+      "x": "Have you seen my phone?"
+     }
+    ]
+   }
+  ],
+  "of": "see"
+ },
+ "live": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To have your home in a place.",
+      "x": "I live near the sea."
+     },
+     {
+      "d": "To be alive.",
+      "x": "Turtles can live for a very long time."
+     }
+    ]
+   }
+  ]
+ },
+ "miss": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To feel sad because someone is not with you.",
+      "x": "I miss my family a lot."
+     },
+     {
+      "d": "To arrive too late for something.",
+      "x": "Hurry, or we will miss the train."
+     }
+    ]
+   }
+  ]
+ },
+ "actually": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "Used to say what is really true.",
+      "x": "I actually like cold coffee."
+     }
+    ]
+   }
+  ]
+ },
+ "huh": {
+  "blocks": [
+   {
+    "p": "intj",
+    "s": [
+     {
+      "d": "A sound you make when you are surprised or did not hear.",
+      "x": "Huh? What did you say?"
+     }
+    ]
+   }
+  ]
+ },
+ "shit": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A very rude word for waste from the body, or for bad things.",
+      "x": "Crude: he stepped in shit on the road."
+     }
+    ]
+   }
+  ]
+ },
+ "both": {
+  "blocks": [
+   {
+    "p": "det",
+    "s": [
+     {
+      "d": "The two of them, not just one.",
+      "x": "Both my parents are teachers."
+     }
+    ]
+   },
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "The one and the other of two.",
+      "x": "I like both of them."
+     }
+    ]
+   }
+  ]
+ },
+ "heard": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Past tense of hear.",
+      "x": "I heard a noise in the kitchen."
+     }
+    ]
+   }
+  ],
+  "of": "hear"
+ },
+ "once": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "One time only.",
+      "x": "I go to the cinema once a month."
+     }
+    ]
+   },
+   {
+    "p": "conj",
+    "s": [
+     {
+      "d": "As soon as something happens.",
+      "x": "Call me once you arrive."
+     }
+    ]
+   }
+  ]
+ },
+ "ready": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Prepared and able to do something now.",
+      "x": "Dinner is ready."
+     }
+    ]
+   }
+  ]
+ },
+ "head": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "The top part of the body, with the face and brain.",
+      "x": "She nodded her head."
+     },
+     {
+      "d": "The person in charge of a group.",
+      "x": "He is the head of the school."
+     }
+    ]
+   }
+  ]
+ },
+ "called": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Past tense of call.",
+      "x": "She called me last night."
+     }
+    ]
+   }
+  ],
+  "of": "call"
+ },
+ "used": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Past tense of use.",
+      "x": "I used a pen to write it."
+     },
+     {
+      "d": "With to: did something often in the past, but not now.",
+      "x": "I used to live in Porto."
+     }
+    ]
+   }
+  ],
+  "of": "use"
+ },
+ "idea": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A thought or plan in your mind.",
+      "x": "I have a good idea for dinner."
+     }
+    ]
+   }
+  ]
+ },
+ "hold": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To have something in your hands or arms.",
+      "x": "Can you hold my bag, please?"
+     }
+    ]
+   }
+  ]
+ },
+ "happy": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Feeling pleasure and joy.",
+      "x": "The children are happy today."
+     }
+    ]
+   }
+  ]
+ },
+ "door": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A flat piece of wood or glass that you open to go into or out of a room or building.",
+      "x": "Please close the door."
+     }
+    ]
+   }
+  ]
+ },
+ "such": {
+  "blocks": [
+   {
+    "p": "det",
+    "s": [
+     {
+      "d": "Used to stress how much or how good or bad something is.",
+      "x": "It was such a nice day."
+     }
+    ]
+   }
+  ]
+ },
+ "fuck": {
+  "blocks": [
+   {
+    "p": "intj",
+    "s": [
+     {
+      "d": "A very rude word said when you are angry or surprised.",
+      "x": "Crude: Oh fuck, I missed the bus!"
+     }
+    ]
+   }
+  ]
+ },
+ "brother": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A boy or man with the same parents as you.",
+      "x": "My brother is older than me."
+     }
+    ]
+   }
+  ]
+ },
+ "also": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "In addition; too.",
+      "x": "She speaks English and also French."
+     }
+    ]
+   }
+  ]
+ },
+ "pretty": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Nice to look at.",
+      "x": "What a pretty dress!"
+     }
+    ]
+   },
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "Quite, but not very.",
+      "x": "The film was pretty good."
+     }
+    ]
+   }
+  ]
+ },
+ "bit": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A small amount or piece.",
+      "x": "Add a bit of salt."
+     }
+    ]
+   },
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Past tense of bite.",
+      "x": "The dog bit the postman."
+     }
+    ]
+   }
+  ],
+  "of": "bite"
+ },
+ "haven": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A safe and quiet place.",
+      "x": "The little garden is a haven for birds."
+     }
+    ]
+   }
+  ]
+ },
+ "yet": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "Up to now; used in questions and with not.",
+      "x": "Have you eaten yet?"
+     }
+    ]
+   },
+   {
+    "p": "conj",
+    "s": [
+     {
+      "d": "But, in spite of that.",
+      "x": "He is small, yet very strong."
+     }
+    ]
+   }
+  ]
+ },
+ "men": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "More than one man.",
+      "x": "Three men are waiting outside."
+     }
+    ]
+   }
+  ],
+  "of": "man"
+ },
+ "whole": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "All of something, with no part missing.",
+      "x": "I ate the whole cake."
+     }
+    ]
+   }
+  ]
+ },
+ "start": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To begin to do or happen.",
+      "x": "The film starts at eight."
+     }
+    ]
+   },
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "The first part or the point of beginning.",
+      "x": "We missed the start of the match."
+     }
+    ]
+   }
+  ]
+ },
+ "use": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To do a job with a thing or tool.",
+      "x": "I use a laptop for work."
+     }
+    ]
+   },
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "The act of using something.",
+      "x": "The use of phones is not allowed."
+     }
+    ]
+   }
+  ]
+ },
+ "while": {
+  "blocks": [
+   {
+    "p": "conj",
+    "s": [
+     {
+      "d": "During the time that something happens.",
+      "x": "I read while I wait for the bus."
+     }
+    ]
+   },
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A period of time.",
+      "x": "I have not seen him for a while."
+     }
+    ]
+   }
+  ]
+ },
+ "since": {
+  "blocks": [
+   {
+    "p": "prep",
+    "s": [
+     {
+      "d": "From a time in the past until now.",
+      "x": "I have lived here since 2020."
+     }
+    ]
+   },
+   {
+    "p": "conj",
+    "s": [
+     {
+      "d": "Because.",
+      "x": "Since it is raining, we will stay home."
+     }
+    ]
+   }
+  ]
+ },
+ "wife": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A woman who is married to someone.",
+      "x": "His wife is a doctor."
+     }
+    ]
+   }
+  ]
+ },
+ "days": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "More than one day.",
+      "x": "I will be away for three days."
+     }
+    ]
+   }
+  ],
+  "of": "day"
+ },
+ "guess": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To give an answer without knowing for sure.",
+      "x": "Can you guess my age?"
+     }
+    ]
+   }
+  ]
+ },
+ "tomorrow": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "On the day after today.",
+      "x": "I will see you tomorrow."
+     }
+    ]
+   },
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "The day after today.",
+      "x": "Tomorrow is Friday."
+     }
+    ]
+   }
+  ]
+ },
+ "matter": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To be important.",
+      "x": "Your opinion matters to me."
+     }
+    ]
+   },
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A subject or situation to think about.",
+      "x": "It is a private matter."
+     }
+    ]
+   }
+  ]
+ },
+ "meet": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To see and talk to someone for the first time or by plan.",
+      "x": "Let's meet at the cafe at noon."
+     }
+    ]
+   }
+  ]
+ },
+ "bring": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To take something with you to a place.",
+      "x": "Please bring your book tomorrow."
+     }
+    ]
+   }
+  ]
+ },
+ "tonight": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "On the evening or night of today.",
+      "x": "We are going out tonight."
+     }
+    ]
+   }
+  ]
+ },
+ "everyone": {
+  "blocks": [
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "All the people in a group.",
+      "x": "Everyone is here now."
+     }
+    ]
+   }
+  ]
+ },
+ "run": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To move fast on your feet.",
+      "x": "I run in the park every morning."
+     },
+     {
+      "d": "To manage a business or an event.",
+      "x": "She runs a small restaurant."
+     }
+    ]
+   }
+  ]
+ },
+ "hard": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Difficult to do or understand.",
+      "x": "This test is hard."
+     },
+     {
+      "d": "Firm and solid, not soft.",
+      "x": "The bed was very hard."
+     }
+    ]
+   },
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "With a lot of effort.",
+      "x": "He works hard every day."
+     }
+    ]
+   }
+  ]
+ },
+ "ah": {
+  "blocks": [
+   {
+    "p": "intj",
+    "s": [
+     {
+      "d": "A sound you make when you understand or feel pleased.",
+      "x": "Ah, now I understand."
+     }
+    ]
+   }
+  ]
+ },
+ "alone": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "With no other people.",
+      "x": "She likes to be alone sometimes."
+     }
+    ]
+   },
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "Without anyone else.",
+      "x": "He lives alone."
+     }
+    ]
+   }
+  ]
+ },
+ "myself": {
+  "blocks": [
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "Used when I do something to me.",
+      "x": "I cut myself with a knife."
+     }
+    ]
+   }
+  ]
+ },
+ "school": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A place where children go to learn.",
+      "x": "My sister goes to school by bus."
+     }
+    ]
+   }
+  ]
+ },
+ "gone": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Past participle of go.",
+      "x": "The bus has already gone."
+     }
+    ]
+   }
+  ],
+  "of": "go"
+ },
+ "um": {
+  "blocks": [
+   {
+    "p": "intj",
+    "s": [
+     {
+      "d": "A sound you make when you stop to think what to say.",
+      "x": "Um, I am not sure."
+     }
+    ]
+   }
+  ]
+ },
+ "end": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "The last part or the point where something stops.",
+      "x": "I liked the end of the story."
+     }
+    ]
+   },
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To stop or finish.",
+      "x": "The lesson ends at four."
+     }
+    ]
+   }
+  ]
+ },
+ "saying": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Form of say: speaking words.",
+      "x": "What are you saying?"
+     }
+    ]
+   }
+  ],
+  "of": "say"
+ },
+ "phone": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A device you use to call people.",
+      "x": "My phone is on the table."
+     }
+    ]
+   }
+  ]
+ },
+ "play": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To do something for fun, like a game.",
+      "x": "The children play in the garden."
+     },
+     {
+      "d": "To make music with an instrument.",
+      "x": "She can play the guitar."
+     }
+    ]
+   }
+  ]
+ },
+ "looks": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Form of look: seems or appears.",
+      "x": "That cake looks great."
+     }
+    ]
+   }
+  ],
+  "of": "look"
+ },
+ "fucking": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "A very rude word used to show strong anger.",
+      "x": "Crude: he lost his fucking keys again."
+     }
+    ]
+   }
+  ]
+ },
+ "problem": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Something difficult that needs a solution.",
+      "x": "We have a problem with the car."
+     }
+    ]
+   }
+  ]
+ },
+ "few": {
+  "blocks": [
+   {
+    "p": "det",
+    "s": [
+     {
+      "d": "A small number of.",
+      "x": "I have a few friends here."
+     }
+    ]
+   }
+  ]
+ },
+ "gotta": {
+  "blocks": [
+   {
+    "p": "contraction",
+    "s": [
+     {
+      "d": "Short way to say have got to or must.",
+      "x": "I gotta go now."
+     }
+    ]
+   }
+  ]
+ },
+ "ago": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "In the past, counting back from now.",
+      "x": "I met her two years ago."
+     }
+    ]
+   }
+  ]
+ },
+ "open": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Not closed, so that people can go in.",
+      "x": "The shop is open until nine."
+     }
+    ]
+   },
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To make something not closed.",
+      "x": "Please open the window."
+     }
+    ]
+   }
+  ]
+ },
+ "anyone": {
+  "blocks": [
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "Any person at all.",
+      "x": "Is anyone at home?"
+     }
+    ]
+   }
+  ]
+ },
+ "killed": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Past tense of kill.",
+      "x": "The storm killed many trees."
+     }
+    ]
+   }
+  ],
+  "of": "kill"
+ },
+ "hope": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To want something to happen and think it may.",
+      "x": "I hope you feel better soon."
+     }
+    ]
+   },
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A feeling that good things will happen.",
+      "x": "There is still hope."
+     }
+    ]
+   }
+  ]
+ },
+ "face": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "The front part of the head, with eyes and mouth.",
+      "x": "She has a kind face."
+     }
+    ]
+   }
+  ]
+ },
+ "until": {
+  "blocks": [
+   {
+    "p": "prep",
+    "s": [
+     {
+      "d": "Up to a certain time.",
+      "x": "I will wait until six."
+     }
+    ]
+   },
+   {
+    "p": "conj",
+    "s": [
+     {
+      "d": "Up to the time when something happens.",
+      "x": "Stay here until I come back."
+     }
+    ]
+   }
+  ]
+ },
+ "lost": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Past tense of lose.",
+      "x": "I lost my wallet yesterday."
+     }
+    ]
+   },
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Not knowing where you are.",
+      "x": "Excuse me, I am lost."
+     }
+    ]
+   }
+  ],
+  "of": "lose"
+ },
+ "police": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "The people whose job is to stop crime and keep order.",
+      "x": "Call the police!"
+     }
+    ]
+   }
+  ]
+ },
+ "excuse": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To forgive a small mistake.",
+      "x": "Please excuse my bad English."
+     }
+    ]
+   },
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A reason you give for doing something wrong.",
+      "x": "He had no excuse for being late."
+     }
+    ]
+   }
+  ]
+ },
+ "turn": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To move round or change direction.",
+      "x": "Turn left at the corner."
+     }
+    ]
+   },
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Your chance to do something in order.",
+      "x": "It is your turn to play."
+     }
+    ]
+   }
+  ]
+ },
+ "business": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "The work of buying and selling things.",
+      "x": "He runs a small business."
+     },
+     {
+      "d": "A company or shop.",
+      "x": "Her business sells flowers."
+     }
+    ]
+   }
+  ]
+ },
+ "case": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "An example of something happening.",
+      "x": "In this case, we can wait."
+     },
+     {
+      "d": "A box or cover for carrying something.",
+      "x": "I put my glasses in a case."
+     }
+    ]
+   }
+  ]
+ },
+ "true": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Right and not false.",
+      "x": "Is it true that you are leaving?"
+     }
+    ]
+   }
+  ]
+ },
+ "die": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To stop living.",
+      "x": "Plants die without water."
+     }
+    ]
+   }
+  ]
+ },
+ "heart": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "The part of the body that pumps blood.",
+      "x": "My heart beats fast when I run."
+     },
+     {
+      "d": "The place of feelings, such as love.",
+      "x": "She has a kind heart."
+     }
+    ]
+   }
+  ]
+ },
+ "soon": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "In a short time from now.",
+      "x": "Dinner will be ready soon."
+     }
+    ]
+   }
+  ]
+ },
+ "each": {
+  "blocks": [
+   {
+    "p": "det",
+    "s": [
+     {
+      "d": "Every one of two or more, one by one.",
+      "x": "Each student has a book."
+     }
+    ]
+   },
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "Every one of a group, taken separately.",
+      "x": "Each of us paid ten euros."
+     }
+    ]
+   }
+  ]
+ },
+ "worry": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To think about problems and feel afraid.",
+      "x": "Do not worry; it is fine."
+     }
+    ]
+   },
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A fear about something that may go wrong.",
+      "x": "Money is her biggest worry."
+     }
+    ]
+   }
+  ]
+ },
+ "later": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "At a time after now.",
+      "x": "See you later!"
+     }
+    ]
+   },
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Coming after another time.",
+      "x": "Let's take a later train."
+     }
+    ]
+   }
+  ]
+ },
+ "year": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A period of twelve months.",
+      "x": "I have lived here for a year."
+     }
+    ]
+   }
+  ]
+ },
+ "watch": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To look at something for some time.",
+      "x": "We watch films on Fridays."
+     }
+    ]
+   },
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A small clock you wear on your wrist.",
+      "x": "My watch is five minutes fast."
+     }
+    ]
+   }
+  ]
+ },
+ "music": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Sounds made by voices or instruments, nice to hear.",
+      "x": "I listen to music on the bus."
+     }
+    ]
+   }
+  ]
+ },
+ "hand": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "The part at the end of your arm with fingers.",
+      "x": "Raise your hand if you know."
+     }
+    ]
+   },
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To pass something to someone.",
+      "x": "Hand me that pen, please."
+     }
+    ]
+   }
+  ]
+ },
+ "having": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Form of have: eating, taking or owning.",
+      "x": "We are having lunch now."
+     }
+    ]
+   }
+  ],
+  "of": "have"
+ },
+ "probably": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "Very likely, but not sure.",
+      "x": "It will probably rain tomorrow."
+     }
+    ]
+   }
+  ]
+ },
+ "beautiful": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Very nice to look at or hear.",
+      "x": "What a beautiful garden!"
+     }
+    ]
+   }
+  ]
+ },
+ "doctor": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A person whose job is to treat sick people.",
+      "x": "I have an appointment with the doctor."
+     }
+    ]
+   }
+  ]
+ },
+ "sit": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To rest with your bottom on a chair or floor.",
+      "x": "Please sit here."
+     }
+    ]
+   }
+  ]
+ },
+ "eat": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To put food in your mouth and swallow it.",
+      "x": "We eat dinner at eight."
+     }
+    ]
+   }
+  ]
+ },
+ "thinking": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Form of think: using your mind.",
+      "x": "I am thinking about my holiday."
+     }
+    ]
+   }
+  ],
+  "of": "think"
+ },
+ "young": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Not old; having lived for a short time.",
+      "x": "My cousin is very young."
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "blocks": [
+   {
+    "p": "num",
+    "s": [
+     {
+      "d": "Coming after the first.",
+      "x": "This is my second cup of tea."
+     }
+    ]
+   },
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A very short unit of time; sixty make a minute.",
+      "x": "Wait a second, please."
+     }
+    ]
+   }
+  ]
+ },
+ "working": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Form of work: doing a job or running well.",
+      "x": "He is working in the garden."
+     }
+    ]
+   }
+  ],
+  "of": "work"
+ },
+ "water": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "The clear liquid in rivers and seas that we drink.",
+      "x": "Can I have a glass of water?"
+     }
+    ]
+   }
+  ]
+ },
+ "person": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A man, woman or child.",
+      "x": "She is a very kind person."
+     }
+    ]
+   }
+  ]
+ },
+ "part": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "One piece of something bigger.",
+      "x": "This is the best part of the film."
+     }
+    ]
+   }
+  ]
+ },
+ "late": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "After the usual or planned time.",
+      "x": "I was late for class."
+     }
+    ]
+   },
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "After the usual time.",
+      "x": "He got up late today."
+     }
+    ]
+   }
+  ]
+ },
+ "stuff": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Things, when you do not say exactly which.",
+      "x": "I put my stuff in the bag."
+     }
+    ]
+   }
+  ]
+ },
+ "exactly": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "In every way correct, with no difference.",
+      "x": "That is exactly what I mean."
+     }
+    ]
+   }
+  ]
+ },
+ "under": {
+  "blocks": [
+   {
+    "p": "prep",
+    "s": [
+     {
+      "d": "In a lower place than something.",
+      "x": "The cat is under the table."
+     }
+    ]
+   }
+  ]
+ },
+ "death": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "The end of life.",
+      "x": "The death of the old king made many people sad."
+     }
+    ]
+   }
+  ]
+ },
+ "minute": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A period of sixty seconds.",
+      "x": "The bus comes in five minutes."
+     }
+    ]
+   }
+  ]
+ },
+ "pay": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To give money for something you buy.",
+      "x": "I will pay for the tickets."
+     }
+    ]
+   }
+  ]
+ },
+ "crazy": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Very silly or strange.",
+      "x": "What a crazy idea!"
+     }
+    ]
+   }
+  ]
+ },
+ "forget": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To not remember something.",
+      "x": "Do not forget your keys."
+     }
+    ]
+   }
+  ]
+ },
+ "everybody": {
+  "blocks": [
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "All the people in a group.",
+      "x": "Everybody likes her."
+     }
+    ]
+   }
+  ]
+ },
+ "kid": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A child.",
+      "x": "The kids are playing outside."
+     }
+    ]
+   }
+  ]
+ },
+ "change": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To become different or make something different.",
+      "x": "The weather will change tomorrow."
+     }
+    ]
+   },
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "The money you get back when you pay too much.",
+      "x": "Keep the change."
+     }
+    ]
+   }
+  ]
+ },
+ "happen": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To take place, often without a plan.",
+      "x": "What happened to your arm?"
+     }
+    ]
+   }
+  ]
+ },
+ "damn": {
+  "blocks": [
+   {
+    "p": "intj",
+    "s": [
+     {
+      "d": "A rude word said when you are angry or annoyed.",
+      "x": "Damn, I forgot my wallet!"
+     }
+    ]
+   }
+  ]
+ },
+ "five": {
+  "blocks": [
+   {
+    "p": "num",
+    "s": [
+     {
+      "d": "The number 5, one more than four.",
+      "x": "I have five euros."
+     }
+    ]
+   }
+  ]
+ },
+ "drink": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To take liquid into your mouth and swallow it.",
+      "x": "I drink tea in the morning."
+     }
+    ]
+   },
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Something like water or tea that you swallow.",
+      "x": "Would you like a cold drink?"
+     }
+    ]
+   }
+  ]
+ },
+ "far": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "A long way away.",
+      "x": "The school is not far from here."
+     }
+    ]
+   },
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "More distant, at the other end.",
+      "x": "She lives at the far end of the street."
+     }
+    ]
+   }
+  ]
+ },
+ "its": {
+  "blocks": [
+   {
+    "p": "det",
+    "s": [
+     {
+      "d": "Belonging to a thing or animal that was just mentioned.",
+      "x": "The dog wagged its tail."
+     }
+    ]
+   }
+  ]
+ },
+ "whatever": {
+  "blocks": [
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "Anything or everything, no matter what.",
+      "x": "You can eat whatever you like."
+     }
+    ]
+   },
+   {
+    "p": "intj",
+    "s": [
+     {
+      "d": "Used to say you do not care.",
+      "x": "Whatever, do as you wish."
+     }
+    ]
+   }
+  ]
+ },
+ "shut": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To close something.",
+      "x": "Please shut the door."
+     }
+    ]
+   }
+  ]
+ },
+ "hit": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To touch someone or something hard and fast.",
+      "x": "The ball hit the window."
+     }
+    ]
+   },
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A song or film that many people like.",
+      "x": "That song was a big hit."
+     }
+    ]
+   }
+  ]
+ },
+ "taking": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Form of take: carrying or getting.",
+      "x": "She is taking the bus today."
+     }
+    ]
+   }
+  ],
+  "of": "take"
+ },
+ "easy": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Not hard to do.",
+      "x": "The test was easy."
+     }
+    ]
+   }
+  ]
+ },
+ "times": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "More than one time; occasions.",
+      "x": "I have been there three times."
+     }
+    ]
+   }
+  ],
+  "of": "time"
+ },
+ "check": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To look at something to see if it is right.",
+      "x": "Please check your answers."
+     }
+    ]
+   },
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A look to make sure something is right.",
+      "x": "The doctor did a quick check."
+     }
+    ]
+   }
+  ]
+ },
+ "minutes": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "More than one minute.",
+      "x": "Wait ten minutes."
+     }
+    ]
+   }
+  ],
+  "of": "minute"
+ },
+ "deal": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "An agreement, often about buying or selling.",
+      "x": "We made a deal."
+     }
+    ]
+   },
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "With the word with: to take action to solve a problem.",
+      "x": "I will deal with it tomorrow."
+     }
+    ]
+   }
+  ]
+ },
+ "different": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Not the same as another.",
+      "x": "My sister and I are very different."
+     }
+    ]
+   }
+  ]
+ },
+ "means": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Form of mean: has the sense of.",
+      "x": "This word means happy."
+     }
+    ]
+   }
+  ],
+  "of": "mean"
+ },
+ "point": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A single idea or fact in a talk.",
+      "x": "That is a good point."
+     }
+    ]
+   },
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To show something with your finger.",
+      "x": "He pointed at the map."
+     }
+    ]
+   }
+  ]
+ },
+ "inside": {
+  "blocks": [
+   {
+    "p": "prep",
+    "s": [
+     {
+      "d": "In the inner part of something.",
+      "x": "The keys are inside the bag."
+     }
+    ]
+   },
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "In or into a building or place.",
+      "x": "Come inside, it is cold."
+     }
+    ]
+   }
+  ]
+ },
+ "asked": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Past tense of ask.",
+      "x": "He asked me the time."
+     }
+    ]
+   }
+  ],
+  "of": "ask"
+ },
+ "somebody": {
+  "blocks": [
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "A person you do not name.",
+      "x": "Somebody is at the door."
+     }
+    ]
+   }
+  ]
+ },
+ "mine": {
+  "blocks": [
+   {
+    "p": "pron",
+    "s": [
+     {
+      "d": "Belonging to me.",
+      "x": "That bag is mine."
+     }
+    ]
+   }
+  ]
+ },
+ "making": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Form of make: creating or doing.",
+      "x": "She is making a cake."
+     }
+    ]
+   }
+  ],
+  "of": "make"
+ },
+ "body": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "All the physical parts of a person.",
+      "x": "Exercise is good for your body."
+     }
+    ]
+   }
+  ]
+ },
+ "afraid": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Feeling fear.",
+      "x": "I am afraid of dogs."
+     }
+    ]
+   }
+  ]
+ },
+ "sleep": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To rest with your eyes closed at night.",
+      "x": "I sleep for eight hours."
+     }
+    ]
+   },
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "The rest you have at night.",
+      "x": "I need more sleep."
+     }
+    ]
+   }
+  ]
+ },
+ "chance": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "An opportunity to do something.",
+      "x": "This is your chance to win."
+     },
+     {
+      "d": "The possibility that something will happen.",
+      "x": "There is a chance of rain."
+     }
+    ]
+   }
+  ]
+ },
+ "dear": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Much loved; also used at the start of a letter.",
+      "x": "Dear Anna, thank you for the gift."
+     }
+    ]
+   }
+  ]
+ },
+ "quite": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "To a fairly large degree.",
+      "x": "The soup is quite hot."
+     }
+    ]
+   }
+  ]
+ },
+ "four": {
+  "blocks": [
+   {
+    "p": "num",
+    "s": [
+     {
+      "d": "The number 4, one more than three.",
+      "x": "We have four chairs."
+     }
+    ]
+   }
+  ]
+ },
+ "anyway": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "Used to say that something is true in spite of other things.",
+      "x": "It rained, but we went anyway."
+     }
+    ]
+   }
+  ]
+ },
+ "close": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "To shut something.",
+      "x": "Please close the window."
+     }
+    ]
+   },
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Near in space or time.",
+      "x": "The shop is close to my house."
+     }
+    ]
+   }
+  ]
+ },
+ "party": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A social event where people eat, drink and have fun.",
+      "x": "We had a party for her birthday."
+     }
+    ]
+   }
+  ]
+ },
+ "fun": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Enjoyment or something that makes you laugh.",
+      "x": "We had a lot of fun at the beach."
+     }
+    ]
+   },
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Enjoyable.",
+      "x": "It was a fun trip."
+     }
+    ]
+   }
+  ]
+ },
+ "against": {
+  "blocks": [
+   {
+    "p": "prep",
+    "s": [
+     {
+      "d": "Competing with, fighting or not agreeing with someone or something.",
+      "x": "Our team played against the best club."
+     }
+    ]
+   }
+  ]
+ },
+ "word": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A single unit of language in speech or writing.",
+      "x": "I do not know this word."
+     }
+    ]
+   }
+  ]
+ },
+ "comes": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Form of come: moves towards or arrives.",
+      "x": "The bus comes at nine."
+     }
+    ]
+   }
+  ],
+  "of": "come"
+ },
+ "important": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Having great value or meaning.",
+      "x": "Your health is very important."
+     }
+    ]
+   }
+  ]
+ }
+}

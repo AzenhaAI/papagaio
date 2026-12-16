@@ -56,6 +56,7 @@ import ExplainStyles from '../components/ExplainStyles.astro';
     <div id="histstrip" style="display:flex; gap:8px; overflow-x:auto; padding-bottom:6px;"></div>
   </div>
 
+  <div id="same"></div>
   <div id="lex"></div>
   <div id="list"></div>
 
@@ -63,6 +64,7 @@ import ExplainStyles from '../components/ExplainStyles.astro';
     import { tensePurpose, tenseMarkers, tenseNotes } from '../lib/tenses.js';
     import { ui, t as T, meaningsIn, setMeaningsIn } from '../lib/i18n.js';
     import { explainPt, explainHtml, wireExplain, firstDef } from '../lib/explain.js';
+    import { sameDef, sameHtml } from '../lib/samedef.js';
     import { toPtPt } from '../lib/ptpt.js';
     import { verbTable } from '../lib/verbdata.js';
 
@@ -229,6 +231,7 @@ import ExplainStyles from '../components/ExplainStyles.astro';
       }
       // The same cards, the same call: nothing can go stale in between.
       if (q) explainRows(cards);
+      sameTile(raw, cards.length === 0);
 
       list.querySelectorAll('.morebtn').forEach((b) => {
         b.onclick = async () => {
@@ -255,6 +258,30 @@ import ExplainStyles from '../components/ExplainStyles.astro';
           wireExplain(box, searchWord);
         };
       });
+    }
+
+    // RU → RU and EN → EN: a word in the language its meanings are asked in
+    // is a question about what it means. One static shard, above the
+    // results; it never waits for them or holds them up, and a word with no
+    // row (or a shard that does not arrive) shows nothing. Russian only when
+    // Russian meanings were picked.
+    const sameBox = document.getElementById('same');
+    let sameTimer = 0;
+    // English is the course picked, or Latin text the Portuguese deck does not have.
+    function sameTile(raw, deckMiss) {
+      clearTimeout(sameTimer);
+      sameBox.innerHTML = '';
+      const cyr = /[\u0400-\u04FF]/.test(raw);
+      const lang = MEAN === 'ru' && cyr ? 'ru' : (MEAN === 'en' && !cyr && (course === 'en' || deckMiss) ? 'en' : null);
+      if (!lang || raw.length < 2 || raw.split(/\s+/).length > 3) return;
+      const seen = view;
+      sameTimer = setTimeout(() => {
+        sameDef(raw, lang).then((found) => {
+          if (seen !== view || !found) return;
+          sameBox.innerHTML = sameHtml(found, lang);
+          wireExplain(sameBox);
+        });
+      }, 300);
     }
 
     // Portuguese interface, a search that has settled: the first rows say what

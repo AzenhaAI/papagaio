@@ -38854,5 +38854,5270 @@
    }
   ],
   "tr": "[фра́нку]"
+ },
+ "cheira": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo cheirar: ele, no presente. Tem ou sente um odor.",
+      "x": "Esta sopa cheira muito bem."
+     }
+    ]
+   }
+  ],
+  "tr": "[ша́йра]",
+  "of": "cheirar"
+ },
+ "pertence": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo pertencer: ele, no presente. É de alguém.",
+      "x": "Este livro pertence à minha irmã."
+     }
+    ]
+   }
+  ],
+  "tr": "[пырте́нсы]",
+  "of": "pertencer"
+ },
+ "abra": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo abrir: eu ou ele, no conjuntivo. Deixa algo aberto.",
+      "x": "Abra a janela, por favor."
+     }
+    ]
+   }
+  ],
+  "tr": "[а́бра]",
+  "of": "abrir"
+ },
+ "escrito": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Particípio de escrever: posto em letras no papel ou no ecrã.",
+      "x": "O nome está escrito na porta."
+     }
+    ]
+   }
+  ],
+  "tr": "[ышкри́ту]",
+  "of": "escrever"
+ },
+ "completo": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que tem todas as partes, sem faltar nada.",
+      "x": "O autocarro já está completo."
+     }
+    ]
+   }
+  ],
+  "tr": "[кумпле́ту]"
+ },
+ "saí": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo sair: eu, no pretérito perfeito. Fui para fora.",
+      "x": "Saí de casa às oito."
+     }
+    ]
+   }
+  ],
+  "tr": "[саи́]",
+  "of": "sair"
+ },
+ "começaram": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo começar: eles, no pretérito perfeito. Deram início a algo.",
+      "x": "As aulas começaram ontem."
+     }
+    ]
+   }
+  ],
+  "tr": "[кумыса́раун]",
+  "of": "começar"
+ },
+ "pensado": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Particípio de pensar: que foi bem considerado antes.",
+      "x": "É um plano bem pensado."
+     }
+    ]
+   }
+  ],
+  "tr": "[пенса́ду]",
+  "of": "pensar"
+ },
+ "fecha": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo fechar: ele, no presente, ou tu, no imperativo. Tapa uma abertura.",
+      "x": "Fecha a porta, está frio."
+     }
+    ]
+   }
+  ],
+  "tr": "[фэ́ша]",
+  "of": "fechar"
+ },
+ "deram": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo dar: eles, no pretérito perfeito. Entregaram algo a alguém.",
+      "x": "Deram-me um presente lindo."
+     }
+    ]
+   }
+  ],
+  "tr": "[дэ́раун]",
+  "of": "dar"
+ },
+ "limpa": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo limpar: ele, no presente, ou tu, no imperativo. Tira a sujidade.",
+      "x": "Ela limpa a cozinha todos os dias."
+     }
+    ]
+   }
+  ],
+  "tr": "[ли́мпа]",
+  "of": "limpar"
+ },
+ "custa": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo custar: ele, no presente. Tem este preço.",
+      "x": "Quanto custa este bolo?"
+     }
+    ]
+   }
+  ],
+  "tr": "[ку́шта]",
+  "of": "custar"
+ },
+ "digamos": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo dizer: nós, no conjuntivo. Usa-se para dar um exemplo.",
+      "x": "Vamos encontrar-nos, digamos, às cinco."
+     }
+    ]
+   }
+  ],
+  "tr": "[дига́муш]",
+  "of": "dizer"
+ },
+ "morrido": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo morrer: particípio, usado com ter. Que deixou de viver.",
+      "x": "O peixe tinha morrido no aquário."
+     }
+    ]
+   }
+  ],
+  "tr": "[мурри́ду]",
+  "of": "morrer"
+ },
+ "roubo": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Ato de levar o que é de outra pessoa sem pedir.",
+      "x": "Houve um roubo na loja ontem."
+     }
+    ]
+   }
+  ],
+  "tr": "[ро́бу]"
+ },
+ "escondido": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Particípio de esconder: posto num sítio onde não se vê.",
+      "x": "O gato está escondido debaixo da cama."
+     }
+    ]
+   }
+  ],
+  "tr": "[ышконди́ду]",
+  "of": "esconder"
+ },
+ "ouviram": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo ouvir: eles, no pretérito perfeito. Perceberam um som.",
+      "x": "Ouviram o barulho lá fora?"
+     }
+    ]
+   }
+  ],
+  "tr": "[ови́раун]",
+  "of": "ouvir"
+ },
+ "levaram": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo levar: eles, no pretérito perfeito. Transportaram para outro sítio.",
+      "x": "Levaram as malas para o carro."
+     }
+    ]
+   }
+  ],
+  "tr": "[лыва́раун]",
+  "of": "levar"
+ },
+ "parado": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Particípio de parar: que não se mexe.",
+      "x": "O carro está parado na rua."
+     }
+    ]
+   }
+  ],
+  "tr": "[пара́ду]",
+  "of": "parar"
+ },
+ "coma": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo comer: eu ou ele, no conjuntivo. Mete alimento na boca.",
+      "x": "Quero que ele coma a sopa toda."
+     }
+    ]
+   }
+  ],
+  "tr": "[ко́ма]",
+  "of": "comer"
+ },
+ "cala": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo calar: ele, no presente, ou tu, no imperativo. Fica sem falar.",
+      "x": "Cala-te, o filme vai começar!"
+     }
+    ]
+   }
+  ],
+  "tr": "[ка́ла]",
+  "of": "calar"
+ },
+ "bate": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo bater: ele, no presente, ou tu, no imperativo. Dá um golpe ou toca com força.",
+      "x": "Alguém bate à porta."
+     }
+    ]
+   }
+  ],
+  "tr": "[ба́ты]",
+  "of": "bater"
+ },
+ "apanha": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo apanhar: ele, no presente, ou tu, no imperativo. Agarra ou pega em algo.",
+      "x": "Apanha o autocarro das nove."
+     }
+    ]
+   }
+  ],
+  "tr": "[апа́ньа]",
+  "of": "apanhar"
+ },
+ "fumo": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Nuvem cinzenta que sai do fogo.",
+      "x": "Há muito fumo na cozinha."
+     }
+    ]
+   },
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo fumar: eu, no presente.",
+      "x": "Eu não fumo."
+     }
+    ]
+   }
+  ],
+  "tr": "[фу́му]"
+ },
+ "conseguiram": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo conseguir: eles, no pretérito perfeito. Foram capazes de fazer.",
+      "x": "Conseguiram chegar a tempo."
+     }
+    ]
+   }
+  ],
+  "tr": "[кунсыги́раун]",
+  "of": "conseguir"
+ },
+ "imagina": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo imaginar: ele, no presente, ou tu, no imperativo. Cria uma ideia na cabeça.",
+      "x": "Imagina uma praia sem ninguém."
+     }
+    ]
+   }
+  ],
+  "tr": "[имажи́на]",
+  "of": "imaginar"
+ },
+ "demora": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo demorar: ele, no presente. Leva muito tempo.",
+      "x": "O comboio demora uma hora."
+     }
+    ]
+   }
+  ],
+  "tr": "[дымо́ра]",
+  "of": "demorar"
+ },
+ "vendo": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo vender: eu, no presente. Dou algo em troca de dinheiro.",
+      "x": "Vendo a minha bicicleta velha."
+     }
+    ]
+   }
+  ],
+  "tr": "[ве́нду]",
+  "of": "vender"
+ },
+ "saído": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo sair: particípio. Ido para fora.",
+      "x": "Ele já tinha saído quando liguei."
+     }
+    ]
+   }
+  ],
+  "tr": "[саи́ду]",
+  "of": "sair"
+ },
+ "deixaram": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo deixar: eles, no pretérito perfeito. Não levaram ou permitiram.",
+      "x": "Deixaram as chaves em casa."
+     }
+    ]
+   }
+  ],
+  "tr": "[дайша́раун]",
+  "of": "deixar"
+ },
+ "criado": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Particípio de criar: feito ou educado.",
+      "x": "Fui criado pelos meus avós."
+     }
+    ]
+   },
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Pessoa que trabalha a servir numa casa.",
+      "x": "O criado trouxe o chá."
+     }
+    ]
+   }
+  ],
+  "tr": "[криа́ду]"
+ },
+ "compra": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo comprar: ele, no presente, ou tu, no imperativo. Paga para ter algo.",
+      "x": "Ela compra pão todas as manhãs."
+     }
+    ]
+   },
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Ato de adquirir algo com dinheiro.",
+      "x": "Fiz uma compra no supermercado."
+     }
+    ]
+   }
+  ],
+  "tr": "[ко́мпра]",
+  "of": "comprar"
+ },
+ "ganho": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Dinheiro ou vantagem que se recebe.",
+      "x": "O ganho deste mês foi pequeno."
+     }
+    ]
+   },
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo ganhar: eu, no presente.",
+      "x": "Ganho pouco neste emprego."
+     }
+    ]
+   }
+  ],
+  "tr": "[га́ньу]"
+ },
+ "percebido": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Particípio de perceber: entendido.",
+      "x": "Ficou tudo percebido?"
+     }
+    ]
+   }
+  ],
+  "tr": "[пырсыби́ду]",
+  "of": "perceber"
+ },
+ "adivinha": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo adivinhar: ele, no presente, ou tu, no imperativo. Descobre sem saber ao certo.",
+      "x": "Adivinha quem veio jantar!"
+     }
+    ]
+   }
+  ],
+  "tr": "[адиви́ньа]",
+  "of": "adivinhar"
+ },
+ "corta": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo cortar: ele, no presente, ou tu, no imperativo. Divide com faca ou tesoura.",
+      "x": "Corta o pão em fatias."
+     }
+    ]
+   }
+  ],
+  "tr": "[ко́рта]",
+  "of": "cortar"
+ },
+ "maricas": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Palavra ofensiva e grosseira para um homem medroso ou gay.",
+      "x": "Não digas maricas, é ofensivo."
+     }
+    ]
+   }
+  ],
+  "tr": "[мари́каш]"
+ },
+ "sumo": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Bebida feita de fruta espremida.",
+      "x": "Queres um sumo de laranja?"
+     }
+    ]
+   }
+  ],
+  "tr": "[су́му]"
+ },
+ "satisfeito": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Contente com o que tem ou com o que aconteceu.",
+      "x": "Estou satisfeito com o resultado."
+     }
+    ]
+   }
+  ],
+  "tr": "[сатишфа́йту]"
+ },
+ "metido": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Particípio de meter: posto dentro de algo; também envolvido numa situação.",
+      "x": "Anda metido em problemas."
+     }
+    ]
+   }
+  ],
+  "tr": "[мыти́ду]",
+  "of": "meter"
+ },
+ "enviado": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Particípio de enviar: mandado para alguém.",
+      "x": "O email já foi enviado."
+     }
+    ]
+   }
+  ],
+  "tr": "[енвиа́ду]",
+  "of": "enviar"
+ },
+ "resolvido": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Particípio de resolver: que já tem solução.",
+      "x": "O problema está resolvido."
+     }
+    ]
+   }
+  ],
+  "tr": "[ррызолви́ду]",
+  "of": "resolver"
+ },
+ "tentaram": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo tentar: eles, no pretérito perfeito. Fizeram um esforço.",
+      "x": "Tentaram abrir a porta."
+     }
+    ]
+   }
+  ],
+  "tr": "[тента́раун]",
+  "of": "tentar"
+ },
+ "pila": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Palavra grosseira para o órgão sexual masculino.",
+      "x": "Pila é uma palavra pouco educada."
+     }
+    ]
+   }
+  ],
+  "tr": "[пи́ла]"
+ },
+ "entendeu": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo entender: ele, no pretérito perfeito. Percebeu o sentido.",
+      "x": "Ele não entendeu a pergunta."
+     }
+    ]
+   }
+  ],
+  "tr": "[ентенде́у]",
+  "of": "entender"
+ },
+ "marco": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Pedra ou sinal que marca um limite ou um momento importante.",
+      "x": "Esse dia foi um marco na minha vida."
+     }
+    ]
+   }
+  ],
+  "tr": "[ма́рку]"
+ },
+ "saíram": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo sair: eles, no pretérito perfeito. Foram para fora.",
+      "x": "Saíram cedo da festa."
+     }
+    ]
+   }
+  ],
+  "tr": "[саи́раун]",
+  "of": "sair"
+ },
+ "salva": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo salvar: ele, no presente, ou tu, no imperativo. Livra de um perigo.",
+      "x": "O médico salva muitas vidas."
+     }
+    ]
+   }
+  ],
+  "tr": "[са́лва]",
+  "of": "salvar"
+ },
+ "mantenha": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo manter: eu ou ele, no conjuntivo. Conserva como está.",
+      "x": "Mantenha a calma, por favor."
+     }
+    ]
+   }
+  ],
+  "tr": "[манте́ньа]",
+  "of": "manter"
+ },
+ "escolhido": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Particípio de escolher: preferido entre vários.",
+      "x": "Foste escolhido para a equipa."
+     }
+    ]
+   }
+  ],
+  "tr": "[ышкульи́ду]",
+  "of": "escolher"
+ },
+ "foda": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Palavra muito grosseira ligada ao sexo; também exprime raiva.",
+      "x": "Foda é um palavrão forte."
+     }
+    ]
+   }
+  ],
+  "tr": "[фо́да]"
+ },
+ "joga": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo jogar: ele, no presente, ou tu, no imperativo. Participa num jogo.",
+      "x": "O meu filho joga futebol."
+     }
+    ]
+   }
+  ],
+  "tr": "[жо́га]",
+  "of": "jogar"
+ },
+ "mate": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "No xadrez, jogada que acaba o jogo.",
+      "x": "Fiz mate em três jogadas."
+     }
+    ]
+   },
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo matar: eu ou ele, no conjuntivo.",
+      "x": "Não quero que ele mate a aranha."
+     }
+    ]
+   }
+  ],
+  "tr": "[ма́ты]"
+ },
+ "vira": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo virar: ele, no presente, ou tu, no imperativo. Muda de direção ou de lado.",
+      "x": "Vira à esquerda no semáforo."
+     }
+    ]
+   }
+  ],
+  "tr": "[ви́ра]",
+  "of": "virar"
+ },
+ "mete": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo meter: ele, no presente, ou tu, no imperativo. Põe dentro de algo.",
+      "x": "Mete a roupa na máquina."
+     }
+    ]
+   }
+  ],
+  "tr": "[мэ́ты]",
+  "of": "meter"
+ },
+ "voltaram": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo voltar: eles, no pretérito perfeito. Vieram outra vez.",
+      "x": "Voltaram de férias ontem."
+     }
+    ]
+   }
+  ],
+  "tr": "[волта́раун]",
+  "of": "voltar"
+ },
+ "parto": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Momento em que nasce um bebé.",
+      "x": "O parto correu bem."
+     }
+    ]
+   }
+  ],
+  "tr": "[па́рту]"
+ },
+ "tema": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Assunto de que se fala ou escreve.",
+      "x": "Qual é o tema da aula?"
+     }
+    ]
+   }
+  ],
+  "tr": "[тэ́ма]"
+ },
+ "conseguido": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Particípio de conseguir: alcançado com esforço.",
+      "x": "Temos conseguido bons resultados."
+     }
+    ]
+   }
+  ],
+  "tr": "[кунсыги́ду]",
+  "of": "conseguir"
+ },
+ "contado": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Particípio de contar: dito ou numerado.",
+      "x": "O dinheiro já foi contado."
+     }
+    ]
+   }
+  ],
+  "tr": "[кунта́ду]",
+  "of": "contar"
+ },
+ "destruído": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Particípio de destruir: completamente estragado.",
+      "x": "O prédio ficou destruído."
+     }
+    ]
+   }
+  ],
+  "tr": "[дыштруи́ду]",
+  "of": "destruir"
+ },
+ "mudaram": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo mudar: eles, no pretérito perfeito. Ficaram diferentes ou foram viver noutro sítio.",
+      "x": "Mudaram de casa em maio."
+     }
+    ]
+   }
+  ],
+  "tr": "[муда́раун]",
+  "of": "mudar"
+ },
+ "descoberto": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Particípio de descobrir: encontrado ou sem tampa.",
+      "x": "O segredo foi descoberto."
+     }
+    ]
+   }
+  ],
+  "tr": "[дышкубэ́рту]",
+  "of": "descobrir"
+ },
+ "recebido": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Particípio de receber: que chegou às mãos.",
+      "x": "O pacote foi recebido hoje."
+     }
+    ]
+   }
+  ],
+  "tr": "[ррысыби́ду]",
+  "of": "receber"
+ },
+ "tomo": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo tomar: eu, no presente. Bebo ou como algo.",
+      "x": "Tomo café de manhã."
+     }
+    ]
+   }
+  ],
+  "tr": "[то́му]",
+  "of": "tomar"
+ },
+ "mato": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Terreno com plantas selvagens e arbustos.",
+      "x": "Perdemo-nos no mato."
+     }
+    ]
+   },
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo matar: eu, no presente.",
+      "x": "Eu não mato insetos."
+     }
+    ]
+   }
+  ],
+  "tr": "[ма́ту]"
+ },
+ "perderam": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo perder: eles, no pretérito perfeito. Deixaram de ter ou não ganharam.",
+      "x": "Perderam o jogo por dois golos."
+     }
+    ]
+   }
+  ],
+  "tr": "[пырдэ́раун]",
+  "of": "perder"
+ },
+ "entraram": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo entrar: eles, no pretérito perfeito. Foram para dentro.",
+      "x": "Entraram na sala em silêncio."
+     }
+    ]
+   }
+  ],
+  "tr": "[ентра́раун]",
+  "of": "entrar"
+ },
+ "voltado": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Particípio de voltar: virado para um lado.",
+      "x": "A casa está voltada para o mar."
+     }
+    ]
+   }
+  ],
+  "tr": "[волта́ду]",
+  "of": "voltar"
+ },
+ "convencido": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que acha que é melhor do que os outros.",
+      "x": "Ele é muito convencido."
+     },
+     {
+      "d": "Particípio de convencer: certo de algo.",
+      "x": "Estou convencido de que tens razão."
+     }
+    ]
+   }
+  ],
+  "tr": "[конвенси́ду]",
+  "of": "convencer"
+ },
+ "aumento": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Subida de quantidade, preço ou salário.",
+      "x": "Pedi um aumento ao chefe."
+     }
+    ]
+   }
+  ],
+  "tr": "[ауме́нту]"
+ },
+ "preferido": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que se gosta mais do que os outros.",
+      "x": "É o meu filme preferido."
+     }
+    ]
+   }
+  ],
+  "tr": "[прыфыри́ду]"
+ },
+ "trago": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo trazer: eu, no presente. Levo comigo até aqui.",
+      "x": "Trago o vinho para o jantar."
+     }
+    ]
+   }
+  ],
+  "tr": "[тра́гу]",
+  "of": "trazer"
+ },
+ "solteiro": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que não é casado.",
+      "x": "O meu irmão ainda é solteiro."
+     }
+    ]
+   }
+  ],
+  "tr": "[солта́йру]"
+ },
+ "mudado": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Particípio de mudar: diferente do que era.",
+      "x": "Estás muito mudado!"
+     }
+    ]
+   }
+  ],
+  "tr": "[муда́ду]",
+  "of": "mudar"
+ },
+ "puxa": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo puxar: ele, no presente, ou tu, no imperativo. Traz para si com força.",
+      "x": "Puxa a porta para abrir."
+     }
+    ]
+   }
+  ],
+  "tr": "[пу́ша]",
+  "of": "puxar"
+ },
+ "decidido": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Particípio de decidir: com a escolha já feita; firme.",
+      "x": "Está decidido, vamos ao Porto."
+     }
+    ]
+   }
+  ],
+  "tr": "[дысиди́ду]",
+  "of": "decidir"
+ },
+ "luto": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Tristeza e roupa escura depois da morte de alguém.",
+      "x": "A família está de luto."
+     }
+    ]
+   },
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo lutar: eu, no presente.",
+      "x": "Luto pelos meus sonhos."
+     }
+    ]
+   }
+  ],
+  "tr": "[лу́ту]"
+ },
+ "adiante": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "Mais à frente.",
+      "x": "A farmácia fica mais adiante."
+     }
+    ]
+   }
+  ],
+  "tr": "[адиа́нты]"
+ },
+ "sais": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo sair: tu, no presente. Vais para fora.",
+      "x": "A que horas sais do trabalho?"
+     }
+    ]
+   }
+  ],
+  "tr": "[са́йш]",
+  "of": "sair"
+ },
+ "descobriram": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo descobrir: eles, no pretérito perfeito. Encontraram algo novo.",
+      "x": "Descobriram um café giro."
+     }
+    ]
+   }
+  ],
+  "tr": "[дышкубри́раун]",
+  "of": "descobrir"
+ },
+ "cria": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo criar: ele, no presente, ou tu, no imperativo. Faz nascer algo novo.",
+      "x": "Ela cria roupa original."
+     }
+    ]
+   }
+  ],
+  "tr": "[кри́а]",
+  "of": "criar"
+ },
+ "seguido": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Particípio de seguir: sem parar, um após outro.",
+      "x": "Choveu três dias seguidos."
+     }
+    ]
+   }
+  ],
+  "tr": "[сыги́ду]",
+  "of": "seguir"
+ },
+ "saias": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Plural de saia: peça de roupa feminina da cintura para baixo.",
+      "x": "Ela usa saias compridas."
+     }
+    ]
+   }
+  ],
+  "tr": "[са́йаш]",
+  "of": "saia"
+ },
+ "informado": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que sabe as notícias ou os factos.",
+      "x": "Gosto de estar informado."
+     }
+    ]
+   }
+  ],
+  "tr": "[инфурма́ду]"
+ },
+ "custo": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Preço que se paga por algo.",
+      "x": "O custo de vida subiu."
+     }
+    ]
+   }
+  ],
+  "tr": "[ку́шту]"
+ },
+ "considerado": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Particípio de considerar: visto como; respeitado.",
+      "x": "É considerado o melhor médico."
+     }
+    ]
+   }
+  ],
+  "tr": "[кунсидыра́ду]",
+  "of": "considerar"
+ },
+ "mistura": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Junção de coisas diferentes.",
+      "x": "Esta bebida é uma mistura de frutas."
+     }
+    ]
+   },
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo misturar: ele, no presente.",
+      "x": "Mistura o açúcar com a farinha."
+     }
+    ]
+   }
+  ],
+  "tr": "[мишту́ра]"
+ },
+ "abandonado": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Deixado sozinho, sem cuidado.",
+      "x": "Encontrei um cão abandonado."
+     }
+    ]
+   }
+  ],
+  "tr": "[абандуна́ду]"
+ },
+ "deitado": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Estendido na cama ou no chão.",
+      "x": "Estou deitado no sofá."
+     }
+    ]
+   }
+  ],
+  "tr": "[дайта́ду]"
+ },
+ "leu": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo ler: ele, no pretérito perfeito. Olhou para palavras e percebeu-as.",
+      "x": "Ela leu o livro num dia."
+     }
+    ]
+   }
+  ],
+  "tr": "[ле́у]",
+  "of": "ler"
+ },
+ "vigia": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Pessoa que guarda e observa um lugar.",
+      "x": "O vigia fecha o portão à noite."
+     }
+    ]
+   },
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo vigiar: ele, no presente.",
+      "x": "A mãe vigia as crianças."
+     }
+    ]
+   }
+  ],
+  "tr": "[вижи́а]"
+ },
+ "apanharam": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo apanhar: eles, no pretérito perfeito. Agarraram ou pegaram.",
+      "x": "Apanharam o ladrão na rua."
+     }
+    ]
+   }
+  ],
+  "tr": "[апаньа́раун]",
+  "of": "apanhar"
+ },
+ "recorde": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "O melhor resultado de sempre numa prova.",
+      "x": "Ele bateu o recorde mundial."
+     }
+    ]
+   }
+  ],
+  "tr": "[ррыко́рды]"
+ },
+ "amado": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Particípio de amar: de quem se gosta muito.",
+      "x": "É um avô muito amado."
+     }
+    ]
+   }
+  ],
+  "tr": "[ама́ду]",
+  "of": "amar"
+ },
+ "nascido": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Particípio de nascer: que veio ao mundo.",
+      "x": "Ele é nascido e criado no Porto."
+     }
+    ]
+   }
+  ],
+  "tr": "[нашси́ду]",
+  "of": "nascer"
+ },
+ "resulta": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo resultar: ele, no presente. Dá certo ou vem de algo.",
+      "x": "Este truque resulta sempre."
+     }
+    ]
+   }
+  ],
+  "tr": "[ррызу́лта]",
+  "of": "resultar"
+ },
+ "falaram": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo falar: eles, no pretérito perfeito. Disseram palavras.",
+      "x": "Falaram ao telefone uma hora."
+     }
+    ]
+   }
+  ],
+  "tr": "[фала́раун]",
+  "of": "falar"
+ },
+ "lido": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo ler: particípio. Percorrido com os olhos.",
+      "x": "Já tinha lido esse livro."
+     }
+    ]
+   }
+  ],
+  "tr": "[ли́ду]",
+  "of": "ler"
+ },
+ "trouxeram": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo trazer: eles, no pretérito perfeito. Vieram com algo.",
+      "x": "Trouxeram bolo para a festa."
+     }
+    ]
+   }
+  ],
+  "tr": "[тросэ́раун]",
+  "of": "trazer"
+ },
+ "ajudado": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo ajudar: particípio. Dado apoio.",
+      "x": "Tens-me ajudado muito."
+     }
+    ]
+   }
+  ],
+  "tr": "[ажуда́ду]",
+  "of": "ajudar"
+ },
+ "caído": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Particípio de cair: que está no chão.",
+      "x": "Havia uma árvore caída na estrada."
+     }
+    ]
+   }
+  ],
+  "tr": "[каи́ду]",
+  "of": "cair"
+ },
+ "permitido": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que se pode fazer, sem proibição.",
+      "x": "Não é permitido fumar aqui."
+     }
+    ]
+   }
+  ],
+  "tr": "[пырмити́ду]"
+ },
+ "roubaram": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo roubar: eles, no pretérito perfeito. Levaram o que não era deles.",
+      "x": "Roubaram-me a carteira."
+     }
+    ]
+   }
+  ],
+  "tr": "[рроба́раун]",
+  "of": "roubar"
+ },
+ "mijar": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Palavra grosseira para urinar.",
+      "x": "O cão foi mijar na árvore."
+     }
+    ]
+   }
+  ],
+  "tr": "[мижа́р]"
+ },
+ "controlado": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que está dominado ou sob vigilância.",
+      "x": "O incêndio já está controlado."
+     }
+    ]
+   }
+  ],
+  "tr": "[контрула́ду]"
+ },
+ "afastado": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que fica longe.",
+      "x": "Vivem numa aldeia afastada."
+     }
+    ]
+   }
+  ],
+  "tr": "[афашта́ду]"
+ },
+ "corra": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo correr: eu ou ele, no conjuntivo. Ande muito depressa; também aconteça (bem ou mal).",
+      "x": "Espero que tudo corra bem."
+     }
+    ]
+   }
+  ],
+  "tr": "[ко́рра]",
+  "of": "correr"
+ },
+ "veste": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo vestir: ele, no presente, ou tu, no imperativo. Põe roupa no corpo.",
+      "x": "Veste o casaco, está frio."
+     }
+    ]
+   }
+  ],
+  "tr": "[вэ́шты]",
+  "of": "vestir"
+ },
+ "proibido": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que não se pode fazer.",
+      "x": "É proibido estacionar aqui."
+     }
+    ]
+   }
+  ],
+  "tr": "[пруиби́ду]"
+ },
+ "arriscado": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que tem perigo ou pode correr mal.",
+      "x": "É um plano arriscado."
+     }
+    ]
+   }
+  ],
+  "tr": "[арришка́ду]"
+ },
+ "esperado": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que se previa ou se aguardava.",
+      "x": "O resultado foi o esperado."
+     }
+    ]
+   }
+  ],
+  "tr": "[ышпыра́ду]"
+ },
+ "queimado": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Estragado ou ferido pelo fogo ou calor.",
+      "x": "O arroz ficou queimado."
+     }
+    ]
+   }
+  ],
+  "tr": "[кайма́ду]"
+ },
+ "ausência": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Falta de alguém ou de algo.",
+      "x": "Senti a tua ausência."
+     }
+    ]
+   }
+  ],
+  "tr": "[аузе́нсиа]"
+ },
+ "guitarra": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Instrumento de cordas que se toca com os dedos.",
+      "x": "Ele toca guitarra portuguesa."
+     }
+    ]
+   }
+  ],
+  "tr": "[гита́рра]"
+ },
+ "mencionar": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Falar de algo de passagem.",
+      "x": "Esqueci-me de mencionar o preço."
+     }
+    ]
+   }
+  ],
+  "tr": "[менсиуна́р]"
+ },
+ "valeu": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo valer: ele, no pretérito perfeito. Teve valor; compensou.",
+      "x": "Valeu a pena esperar."
+     }
+    ]
+   }
+  ],
+  "tr": "[вале́у]",
+  "of": "valer"
+ },
+ "padrinho": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Homem que acompanha alguém no batismo ou no casamento.",
+      "x": "O meu padrinho deu-me um relógio."
+     }
+    ]
+   }
+  ],
+  "tr": "[падри́ньу]"
+ },
+ "oficina": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Sítio onde se arranjam carros ou se faz trabalho manual.",
+      "x": "O carro está na oficina."
+     }
+    ]
+   }
+  ],
+  "tr": "[уфиси́на]"
+ },
+ "ângulo": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Espaço entre duas linhas que se encontram; lado de onde se olha para algo.",
+      "x": "Tira a foto deste ângulo."
+     }
+    ]
+   }
+  ],
+  "tr": "[а́нгулу]"
+ },
+ "batido": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Bebida de leite e fruta misturados.",
+      "x": "Quero um batido de morango."
+     }
+    ]
+   },
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Particípio de bater: muito usado ou vencido.",
+      "x": "É um tema muito batido."
+     }
+    ]
+   }
+  ],
+  "tr": "[бати́ду]"
+ },
+ "vinda": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Chegada a um lugar.",
+      "x": "Obrigado pela tua vinda."
+     }
+    ]
+   }
+  ],
+  "tr": "[ви́нда]"
+ },
+ "fama": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "O facto de ser conhecido por muita gente.",
+      "x": "A fama mudou-o."
+     }
+    ]
+   }
+  ],
+  "tr": "[фа́ма]"
+ },
+ "independente": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que não precisa de ninguém.",
+      "x": "Ela é muito independente."
+     }
+    ]
+   }
+  ],
+  "tr": "[индыпенде́нты]"
+ },
+ "poesia": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Arte de escrever em versos.",
+      "x": "Gosto de ler poesia."
+     }
+    ]
+   }
+  ],
+  "tr": "[пуизи́а]"
+ },
+ "frasco": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Pequeno recipiente de vidro com tampa.",
+      "x": "Abre o frasco de compota."
+     }
+    ]
+   }
+  ],
+  "tr": "[фра́шку]"
+ },
+ "orçamento": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Cálculo do dinheiro que se vai gastar.",
+      "x": "O orçamento da viagem é curto."
+     }
+    ]
+   }
+  ],
+  "tr": "[орсаме́нту]"
+ },
+ "recordar": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Trazer à memória.",
+      "x": "Gosto de recordar a infância."
+     }
+    ]
+   }
+  ],
+  "tr": "[ррыкурда́р]"
+ },
+ "relva": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Erva baixa e verde de jardins e campos.",
+      "x": "Sentámo-nos na relva."
+     }
+    ]
+   }
+  ],
+  "tr": "[рре́лва]"
+ },
+ "permanente": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que dura sempre, sem parar.",
+      "x": "Tem um contrato permanente."
+     }
+    ]
+   }
+  ],
+  "tr": "[пырмане́нты]"
+ },
+ "irritado": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Zangado ou aborrecido.",
+      "x": "Ficou irritado com o atraso."
+     }
+    ]
+   }
+  ],
+  "tr": "[иррита́ду]"
+ },
+ "rancho": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Grupo de pessoas que dança música popular.",
+      "x": "O rancho folclórico atuou na festa."
+     }
+    ]
+   }
+  ],
+  "tr": "[рра́ншу]"
+ },
+ "oriente": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Lado onde nasce o sol; países da Ásia.",
+      "x": "Viajou pelo Oriente."
+     }
+    ]
+   }
+  ],
+  "tr": "[ориэ́нты]"
+ },
+ "equilíbrio": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Estado de estar estável, sem cair.",
+      "x": "Perdi o equilíbrio na escada."
+     }
+    ]
+   }
+  ],
+  "tr": "[икили́бриу]"
+ },
+ "festejar": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Fazer festa por um motivo alegre.",
+      "x": "Vamos festejar o teu aniversário."
+     }
+    ]
+   }
+  ],
+  "tr": "[фыштыжа́р]"
+ },
+ "aéreo": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Do ar ou dos aviões.",
+      "x": "A TAP é uma companhia aérea portuguesa."
+     }
+    ]
+   }
+  ],
+  "tr": "[аэ́риу]"
+ },
+ "quintal": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Pequeno terreno atrás de uma casa.",
+      "x": "As galinhas estão no quintal."
+     }
+    ]
+   }
+  ],
+  "tr": "[кинта́л]"
+ },
+ "recomeçar": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Começar outra vez.",
+      "x": "Vou recomeçar o curso."
+     }
+    ]
+   }
+  ],
+  "tr": "[ррыкумыса́р]"
+ },
+ "conduta": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Maneira de se portar.",
+      "x": "A conduta dele foi exemplar."
+     }
+    ]
+   }
+  ],
+  "tr": "[конду́та]"
+ },
+ "supremo": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "O mais alto ou o mais importante.",
+      "x": "Para ele, a família é o valor supremo."
+     }
+    ]
+   }
+  ],
+  "tr": "[супрэ́му]"
+ },
+ "cabine": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Espaço pequeno e fechado num barco, avião ou loja.",
+      "x": "Experimenta a camisa na cabine."
+     }
+    ]
+   }
+  ],
+  "tr": "[каби́ны]"
+ },
+ "determinar": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Decidir ou descobrir com exatidão.",
+      "x": "É preciso determinar a causa."
+     }
+    ]
+   }
+  ],
+  "tr": "[дытырмина́р]"
+ },
+ "provocar": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Causar algo ou irritar alguém de propósito.",
+      "x": "A chuva pode provocar cheias."
+     }
+    ]
+   }
+  ],
+  "tr": "[прувука́р]"
+ },
+ "escondidas": {
+  "blocks": [
+   {
+    "p": "phrase",
+    "s": [
+     {
+      "d": "Sem ninguém ver, em segredo.",
+      "x": "Comeu o chocolate às escondidas."
+     }
+    ]
+   }
+  ],
+  "tr": "[ышконди́даш]"
+ },
+ "fritas": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Feminino plural de frito: cozinhadas em óleo quente.",
+      "x": "Quero bife com batatas fritas."
+     }
+    ]
+   }
+  ],
+  "tr": "[фри́таш]",
+  "of": "frito"
+ },
+ "constante": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que não muda ou acontece sempre.",
+      "x": "Há um barulho constante."
+     }
+    ]
+   }
+  ],
+  "tr": "[куншта́нты]"
+ },
+ "dignidade": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Respeito que cada pessoa merece.",
+      "x": "Todos têm direito à dignidade."
+     }
+    ]
+   }
+  ],
+  "tr": "[дигнида́ды]"
+ },
+ "levante": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo levantar: eu ou ele, no conjuntivo. Ponha mais alto ou de pé.",
+      "x": "Levante a mão quem souber."
+     }
+    ]
+   }
+  ],
+  "tr": "[лыва́нты]",
+  "of": "levantar"
+ },
+ "xadrez": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Jogo de tabuleiro com rei, rainha e outras peças.",
+      "x": "Jogamos xadrez ao domingo."
+     }
+    ]
+   }
+  ],
+  "tr": "[шадре́ш]"
+ },
+ "escudo": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Peça que se segura para se defender de golpes.",
+      "x": "O guerreiro tinha um escudo."
+     },
+     {
+      "d": "Antiga moeda de Portugal antes do euro.",
+      "x": "Um café custava cinquenta escudos."
+     }
+    ]
+   }
+  ],
+  "tr": "[ышку́ду]"
+ },
+ "descrever": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Dizer como é algo ou alguém.",
+      "x": "Consegues descrever o ladrão?"
+     }
+    ]
+   }
+  ],
+  "tr": "[дышкрыве́р]"
+ },
+ "bingo": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Jogo de sorte com números e cartões.",
+      "x": "A avó joga bingo à sexta."
+     }
+    ]
+   }
+  ],
+  "tr": "[би́нгу]"
+ },
+ "marcado": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Particípio de marcar: com sinal ou com hora combinada.",
+      "x": "Tenho um jantar marcado."
+     }
+    ]
+   }
+  ],
+  "tr": "[марка́ду]",
+  "of": "marcar"
+ },
+ "competir": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Tentar ganhar contra outros.",
+      "x": "Vai competir na maratona."
+     }
+    ]
+   }
+  ],
+  "tr": "[кумпыти́р]"
+ },
+ "sequência": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Série de coisas, uma após outra.",
+      "x": "Segue a sequência dos números."
+     }
+    ]
+   }
+  ],
+  "tr": "[сыкуэ́нсиа]"
+ },
+ "viciado": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que não consegue largar um hábito.",
+      "x": "Estou viciado nesta série."
+     }
+    ]
+   }
+  ],
+  "tr": "[висиа́ду]"
+ },
+ "celeiro": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Edifício onde se guardam cereais no campo.",
+      "x": "O trigo está no celeiro."
+     }
+    ]
+   }
+  ],
+  "tr": "[сыла́йру]"
+ },
+ "horror": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Medo muito forte.",
+      "x": "Tenho horror a aranhas."
+     }
+    ]
+   }
+  ],
+  "tr": "[орро́р]"
+ },
+ "corrigir": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Tirar os erros.",
+      "x": "O professor vai corrigir os testes."
+     }
+    ]
+   }
+  ],
+  "tr": "[куррижи́р]"
+ },
+ "duque": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Nobre de título alto, abaixo do rei.",
+      "x": "O duque vivia num palácio."
+     }
+    ]
+   }
+  ],
+  "tr": "[ду́кы]"
+ },
+ "proteção": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Aquilo que defende de um perigo.",
+      "x": "Usa proteção contra o sol."
+     }
+    ]
+   }
+  ],
+  "tr": "[прутэса́ун]"
+ },
+ "briga": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Luta ou discussão forte.",
+      "x": "Houve uma briga no bar."
+     }
+    ]
+   }
+  ],
+  "tr": "[бри́га]"
+ },
+ "colina": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Pequeno monte.",
+      "x": "A casa fica no alto da colina."
+     }
+    ]
+   }
+  ],
+  "tr": "[кули́на]"
+ },
+ "protegido": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que está seguro, defendido do perigo.",
+      "x": "Aqui estás protegido da chuva."
+     }
+    ]
+   }
+  ],
+  "tr": "[прутыжи́ду]"
+ },
+ "radar": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Aparelho que deteta objetos ou a velocidade dos carros.",
+      "x": "O radar apanhou-o a 150."
+     }
+    ]
+   }
+  ],
+  "tr": "[ррада́р]"
+ },
+ "apropriado": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Certo para a situação.",
+      "x": "Essa roupa não é apropriada."
+     }
+    ]
+   }
+  ],
+  "tr": "[апруприа́ду]"
+ },
+ "ferimento": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Lesão no corpo, como um corte.",
+      "x": "O ferimento não é grave."
+     }
+    ]
+   }
+  ],
+  "tr": "[фыриме́нту]"
+ },
+ "pornografia": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Imagens ou filmes com sexo explícito.",
+      "x": "A pornografia é proibida a menores."
+     }
+    ]
+   }
+  ],
+  "tr": "[пурнуграфи́а]"
+ },
+ "submarino": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Barco que anda debaixo de água.",
+      "x": "O submarino desceu ao fundo."
+     }
+    ]
+   }
+  ],
+  "tr": "[субмари́ну]"
+ },
+ "enterrar": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Pôr debaixo da terra.",
+      "x": "O cão gosta de enterrar ossos."
+     }
+    ]
+   }
+  ],
+  "tr": "[ентырра́р]"
+ },
+ "assegurar": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Garantir que algo acontece.",
+      "x": "Vou assegurar que chegas bem."
+     }
+    ]
+   }
+  ],
+  "tr": "[асыгура́р]"
+ },
+ "concentração": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Atenção total a uma tarefa.",
+      "x": "Preciso de concentração para estudar."
+     }
+    ]
+   }
+  ],
+  "tr": "[консэнтраса́ун]"
+ },
+ "drogado": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Pessoa que consome drogas com frequência.",
+      "x": "O drogado dormia na rua."
+     }
+    ]
+   }
+  ],
+  "tr": "[друга́ду]"
+ },
+ "sobrinha": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Filha do irmão ou da irmã.",
+      "x": "A minha sobrinha tem cinco anos."
+     }
+    ]
+   }
+  ],
+  "tr": "[субри́ньа]"
+ },
+ "compaixão": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Pena e vontade de ajudar quem sofre.",
+      "x": "Ela olhou para o doente com compaixão."
+     }
+    ]
+   }
+  ],
+  "tr": "[кумпайша́ун]"
+ },
+ "tremer": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Mover o corpo depressa por frio ou medo.",
+      "x": "Estou a tremer de frio."
+     }
+    ]
+   }
+  ],
+  "tr": "[трымэ́р]"
+ },
+ "plataforma": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Superfície plana, mais alta do que o chão, por exemplo ao lado da linha do comboio.",
+      "x": "Esperei pelo comboio na plataforma."
+     }
+    ]
+   }
+  ],
+  "tr": "[платафо́рма]"
+ },
+ "gravidez": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Tempo em que a mulher espera um bebé.",
+      "x": "A gravidez dura cerca de nove meses."
+     }
+    ]
+   }
+  ],
+  "tr": "[гравиде́ш]"
+ },
+ "parva": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Diz-se de uma mulher pouco esperta ou tola.",
+      "x": "Não sejas parva, isso não é verdade."
+     }
+    ]
+   }
+  ],
+  "tr": "[па́рва]",
+  "of": "parvo"
+ },
+ "disparo": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Tiro dado com uma arma.",
+      "x": "Ouvimos um disparo na rua."
+     }
+    ]
+   }
+  ],
+  "tr": "[дишпа́ру]"
+ },
+ "tráfico": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Comércio ilegal de coisas proibidas.",
+      "x": "Foi preso por tráfico de droga."
+     }
+    ]
+   }
+  ],
+  "tr": "[тра́фику]"
+ },
+ "poema": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Texto escrito em verso.",
+      "x": "Ele escreveu um poema para a mãe."
+     }
+    ]
+   }
+  ],
+  "tr": "[пуэ́ма]"
+ },
+ "oposto": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Totalmente diferente ou do outro lado.",
+      "x": "Moramos no lado oposto da cidade."
+     }
+    ]
+   }
+  ],
+  "tr": "[упо́шту]"
+ },
+ "praga": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Grande número de animais ou doença que faz estragos.",
+      "x": "Uma praga de ratos invadiu a quinta."
+     }
+    ]
+   }
+  ],
+  "tr": "[пра́га]"
+ },
+ "investimento": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Dinheiro aplicado para ganhar mais.",
+      "x": "A casa foi um bom investimento."
+     }
+    ]
+   }
+  ],
+  "tr": "[инвиштиме́нту]"
+ },
+ "espiritual": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Ligado à alma ou à religião.",
+      "x": "Ela procura uma vida espiritual."
+     }
+    ]
+   }
+  ],
+  "tr": "[ишпиритуа́л]"
+ },
+ "matrícula": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Placa com letras e números de um carro.",
+      "x": "Anotei a matrícula do carro."
+     },
+     {
+      "d": "Inscrição numa escola ou num curso.",
+      "x": "Já fiz a matrícula na universidade."
+     }
+    ]
+   }
+  ],
+  "tr": "[матри́кула]"
+ },
+ "bênção": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Pedido de proteção de Deus para alguém.",
+      "x": "O padre deu a bênção aos noivos."
+     }
+    ]
+   }
+  ],
+  "tr": "[бэ́нсаун]"
+ },
+ "obcecado": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que só pensa numa coisa.",
+      "x": "Ele está obcecado com o futebol."
+     }
+    ]
+   }
+  ],
+  "tr": "[обсыка́ду]"
+ },
+ "específico": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Próprio de uma coisa e não de outras.",
+      "x": "Tens alguma pergunta específica?"
+     }
+    ]
+   }
+  ],
+  "tr": "[ишпыси́фику]"
+ },
+ "associação": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Grupo de pessoas unidas por um fim comum.",
+      "x": "Entrei numa associação de bairro."
+     }
+    ]
+   }
+  ],
+  "tr": "[асусиаса́ун]"
+ },
+ "cúmplice": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Pessoa que ajuda outra num crime.",
+      "x": "A polícia prendeu o cúmplice do ladrão."
+     }
+    ]
+   }
+  ],
+  "tr": "[ку́мплисы]"
+ },
+ "reduzir": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Tornar mais pequeno ou menor.",
+      "x": "Temos de reduzir as despesas."
+     }
+    ]
+   }
+  ],
+  "tr": "[рыдузи́р]"
+ },
+ "pátio": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Espaço aberto dentro ou atrás de uma casa.",
+      "x": "As crianças brincam no pátio."
+     }
+    ]
+   }
+  ],
+  "tr": "[па́тиу]"
+ },
+ "embaraçoso": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que deixa alguém com vergonha.",
+      "x": "Foi um momento embaraçoso."
+     }
+    ]
+   }
+  ],
+  "tr": "[эмбарасо́зу]"
+ },
+ "ocidental": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Do lado onde o sol se põe.",
+      "x": "Portugal fica na Europa ocidental."
+     }
+    ]
+   }
+  ],
+  "tr": "[усидэнта́л]"
+ },
+ "margem": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Terra ao lado de um rio.",
+      "x": "Passeámos pela margem do rio."
+     }
+    ]
+   }
+  ],
+  "tr": "[ма́ржэй]"
+ },
+ "conforto": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Sensação de bem-estar físico.",
+      "x": "Gosto do conforto da minha casa."
+     }
+    ]
+   }
+  ],
+  "tr": "[конфо́рту]"
+ },
+ "acorde": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Várias notas tocadas ao mesmo tempo.",
+      "x": "Sabes tocar este acorde na guitarra?"
+     }
+    ]
+   }
+  ],
+  "tr": "[ако́рды]"
+ },
+ "lavandaria": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Loja onde se lava e passa roupa.",
+      "x": "Levei o casaco à lavandaria."
+     }
+    ]
+   }
+  ],
+  "tr": "[лавандари́а]"
+ },
+ "doloroso": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que causa dor.",
+      "x": "O tratamento foi doloroso."
+     }
+    ]
+   }
+  ],
+  "tr": "[дулуро́зу]"
+ },
+ "ácido": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "De sabor forte e azedo como o limão.",
+      "x": "Este iogurte é muito ácido."
+     }
+    ]
+   }
+  ],
+  "tr": "[а́сиду]"
+ },
+ "compensar": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Valer a pena ou equilibrar uma perda.",
+      "x": "O esforço vai compensar."
+     }
+    ]
+   }
+  ],
+  "tr": "[кумпэнса́р]"
+ },
+ "comido": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Particípio de comer: que se meteu na boca e engoliu.",
+      "x": "O bolo já foi todo comido."
+     }
+    ]
+   }
+  ],
+  "tr": "[куми́ду]",
+  "of": "comer"
+ },
+ "estátua": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Figura feita de pedra ou metal.",
+      "x": "Há uma estátua no meio da praça."
+     }
+    ]
+   }
+  ],
+  "tr": "[ишта́туа]"
+ },
+ "sugestão": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Ideia que se dá a alguém.",
+      "x": "Tens alguma sugestão para o jantar?"
+     }
+    ]
+   }
+  ],
+  "tr": "[сужышта́ун]"
+ },
+ "vendido": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Particípio de vender: dado em troca de dinheiro.",
+      "x": "O carro já foi vendido."
+     }
+    ]
+   }
+  ],
+  "tr": "[вэнди́ду]",
+  "of": "vender"
+ },
+ "relacionado": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que tem ligação com outra coisa.",
+      "x": "O problema está relacionado com o dinheiro."
+     }
+    ]
+   }
+  ],
+  "tr": "[рылэсиуна́ду]"
+ },
+ "morgue": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Lugar onde se guardam os mortos antes do funeral.",
+      "x": "Levaram o corpo para a morgue."
+     }
+    ]
+   }
+  ],
+  "tr": "[мо́ргы]"
+ },
+ "brutal": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Muito violento ou muito forte.",
+      "x": "Foi um ataque brutal."
+     }
+    ]
+   }
+  ],
+  "tr": "[брута́л]"
+ },
+ "pensaram": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo pensar: eles, no passado.",
+      "x": "Eles pensaram que eu não vinha."
+     }
+    ]
+   }
+  ],
+  "tr": "[пэнса́раун]",
+  "of": "pensar"
+ },
+ "interferir": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Meter-se em assunto alheio.",
+      "x": "Não quero interferir na tua vida."
+     }
+    ]
+   }
+  ],
+  "tr": "[интырфыри́р]"
+ },
+ "decerto": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "Com certeza.",
+      "x": "Decerto ele vem amanhã."
+     }
+    ]
+   }
+  ],
+  "tr": "[дысэ́рту]"
+ },
+ "reclamar": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Dizer que não se está contente com algo.",
+      "x": "Fui reclamar da conta no restaurante."
+     }
+    ]
+   }
+  ],
+  "tr": "[рыклама́р]"
+ },
+ "garantia": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Promessa de que um produto funciona.",
+      "x": "O telemóvel tem dois anos de garantia."
+     }
+    ]
+   }
+  ],
+  "tr": "[гаранти́а]"
+ },
+ "águia": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Ave grande que caça e voa muito alto.",
+      "x": "Uma águia voava sobre a serra."
+     }
+    ]
+   }
+  ],
+  "tr": "[а́гиа]"
+ },
+ "impulso": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Vontade súbita de fazer algo.",
+      "x": "Comprei o vestido por impulso."
+     }
+    ]
+   }
+  ],
+  "tr": "[импу́лсу]"
+ },
+ "lanterna": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Pequena luz que se leva na mão.",
+      "x": "Leva uma lanterna para a noite."
+     }
+    ]
+   }
+  ],
+  "tr": "[ланте́рна]"
+ },
+ "supostamente": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "Segundo o que se diz.",
+      "x": "Supostamente, o jogo começa às oito."
+     }
+    ]
+   }
+  ],
+  "tr": "[супоштаме́нты]"
+ },
+ "basquetebol": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Desporto em que se mete a bola num cesto.",
+      "x": "Jogo basquetebol ao sábado."
+     }
+    ]
+   }
+  ],
+  "tr": "[башкэтыбо́л]"
+ },
+ "macho": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Animal do sexo masculino.",
+      "x": "O macho do leão tem juba."
+     }
+    ]
+   }
+  ],
+  "tr": "[ма́шу]"
+ },
+ "direto": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que vai sem paragens nem desvios.",
+      "x": "Há um voo direto para Lisboa."
+     }
+    ]
+   }
+  ],
+  "tr": "[дирэ́ту]"
+ },
+ "alegre": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Contente e bem-disposto.",
+      "x": "Ela é uma pessoa muito alegre."
+     }
+    ]
+   }
+  ],
+  "tr": "[алэ́гры]"
+ },
+ "arrogante": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que se acha melhor do que os outros.",
+      "x": "O chefe é muito arrogante."
+     }
+    ]
+   }
+  ],
+  "tr": "[арруга́нты]"
+ },
+ "conquistar": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Ganhar algo com esforço ou luta.",
+      "x": "Querem conquistar o campeonato."
+     }
+    ]
+   }
+  ],
+  "tr": "[конкишта́р]"
+ },
+ "mama": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Parte do peito da mulher que dá leite.",
+      "x": "O médico fez um exame à mama."
+     }
+    ]
+   }
+  ],
+  "tr": "[ма́ма]"
+ },
+ "confiante": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Seguro de si mesmo.",
+      "x": "Estou confiante no exame."
+     }
+    ]
+   }
+  ],
+  "tr": "[конфиа́нты]"
+ },
+ "mansão": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Casa enorme e muito rica.",
+      "x": "O ator vive numa mansão."
+     }
+    ]
+   }
+  ],
+  "tr": "[манса́ун]"
+ },
+ "elefante": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Animal enorme com tromba.",
+      "x": "O elefante bebe água com a tromba."
+     }
+    ]
+   }
+  ],
+  "tr": "[илыфа́нты]"
+ },
+ "clima": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Tempo típico de uma região.",
+      "x": "A Madeira tem um clima ameno."
+     }
+    ]
+   }
+  ],
+  "tr": "[кли́ма]"
+ },
+ "instituto": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Organização de ensino ou investigação.",
+      "x": "Ela trabalha num instituto de ciência."
+     }
+    ]
+   }
+  ],
+  "tr": "[инштиту́ту]"
+ },
+ "desperdício": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Gasto inútil de algo.",
+      "x": "Deitar comida fora é um desperdício."
+     }
+    ]
+   }
+  ],
+  "tr": "[дышпырди́сиу]"
+ },
+ "pacífico": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Calmo, sem violência.",
+      "x": "Foi uma manifestação pacífica."
+     }
+    ]
+   }
+  ],
+  "tr": "[паси́фику]"
+ },
+ "rapazinho": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Rapaz pequeno.",
+      "x": "O rapazinho perdeu a mãe na loja."
+     }
+    ]
+   }
+  ],
+  "tr": "[рапази́ньу]"
+ },
+ "exato": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Certo, sem erro.",
+      "x": "Qual é a hora exata?"
+     }
+    ]
+   }
+  ],
+  "tr": "[иза́ту]"
+ },
+ "pirata": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Ladrão que ataca barcos no mar.",
+      "x": "O pirata escondeu o tesouro."
+     }
+    ]
+   }
+  ],
+  "tr": "[пира́та]"
+ },
+ "apareceram": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo aparecer: eles, no passado.",
+      "x": "Os amigos apareceram sem avisar."
+     }
+    ]
+   }
+  ],
+  "tr": "[апарысэ́раун]",
+  "of": "aparecer"
+ },
+ "remover": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Tirar algo do sítio.",
+      "x": "Tens de remover a mancha."
+     }
+    ]
+   }
+  ],
+  "tr": "[рымувэ́р]"
+ },
+ "estabelecer": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Criar ou fixar algo.",
+      "x": "Vamos estabelecer regras claras."
+     }
+    ]
+   }
+  ],
+  "tr": "[иштабылысэ́р]"
+ },
+ "trabalhado": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Feito com muito cuidado e esforço.",
+      "x": "É um texto muito trabalhado."
+     }
+    ]
+   }
+  ],
+  "tr": "[трабалья́ду]"
+ },
+ "japonês": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Do Japão.",
+      "x": "Gosto de comida japonesa e do cinema japonês."
+     }
+    ]
+   }
+  ],
+  "tr": "[жапуне́ш]"
+ },
+ "sortudo": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que tem muita sorte.",
+      "x": "És mesmo sortudo!"
+     }
+    ]
+   }
+  ],
+  "tr": "[сурту́ду]"
+ },
+ "gota": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Pequena porção redonda de líquido.",
+      "x": "Caiu uma gota de chuva."
+     }
+    ]
+   }
+  ],
+  "tr": "[го́та]"
+ },
+ "liderar": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Estar à frente de um grupo.",
+      "x": "Ela vai liderar a equipa."
+     }
+    ]
+   }
+  ],
+  "tr": "[лидыра́р]"
+ },
+ "incapaz": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que não consegue fazer algo.",
+      "x": "Sou incapaz de mentir."
+     }
+    ]
+   }
+  ],
+  "tr": "[инкапа́ш]"
+ },
+ "oxalá": {
+  "blocks": [
+   {
+    "p": "intj",
+    "s": [
+     {
+      "d": "Expressão de desejo: tomara que.",
+      "x": "Oxalá faça sol amanhã!"
+     }
+    ]
+   }
+  ],
+  "tr": "[ошала́]"
+ },
+ "pato": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Ave que nada, com bico largo.",
+      "x": "Há um pato no lago."
+     }
+    ]
+   }
+  ],
+  "tr": "[па́ту]"
+ },
+ "quarenta": {
+  "blocks": [
+   {
+    "p": "num",
+    "s": [
+     {
+      "d": "Número 40.",
+      "x": "O meu pai tem quarenta anos."
+     }
+    ]
+   }
+  ],
+  "tr": "[куарэ́нта]"
+ },
+ "lutador": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Pessoa que combate em desporto.",
+      "x": "O lutador ganhou o combate."
+     }
+    ]
+   }
+  ],
+  "tr": "[лутадо́р]"
+ },
+ "feiticeiro": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Homem que faz magia.",
+      "x": "O feiticeiro fez uma poção."
+     }
+    ]
+   }
+  ],
+  "tr": "[файтиса́йру]"
+ },
+ "riqueza": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Muito dinheiro e bens.",
+      "x": "A riqueza não traz felicidade."
+     }
+    ]
+   }
+  ],
+  "tr": "[рикэ́за]"
+ },
+ "senado": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Assembleia de políticos em alguns países.",
+      "x": "O senado aprovou a lei."
+     }
+    ]
+   }
+  ],
+  "tr": "[сына́ду]"
+ },
+ "leia": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo ler: eu ou ele, no conjuntivo.",
+      "x": "Quero que ele leia o livro."
+     }
+    ]
+   }
+  ],
+  "tr": "[ла́йа]",
+  "of": "ler"
+ },
+ "carruagem": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Cada parte de um comboio onde vão as pessoas.",
+      "x": "Sentei-me na última carruagem."
+     }
+    ]
+   }
+  ],
+  "tr": "[карруа́жэй]"
+ },
+ "batota": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Trapaça num jogo.",
+      "x": "Não vale fazer batota!"
+     }
+    ]
+   }
+  ],
+  "tr": "[бато́та]"
+ },
+ "solitária": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Diz-se de uma mulher que está ou vive só.",
+      "x": "Ela é uma pessoa solitária."
+     }
+    ]
+   }
+  ],
+  "tr": "[сулита́риа]",
+  "of": "solitário"
+ },
+ "núcleo": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Parte central de algo.",
+      "x": "O núcleo da célula é pequeno."
+     }
+    ]
+   }
+  ],
+  "tr": "[ну́клиу]"
+ },
+ "conselheiro": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Pessoa que dá opiniões e ajuda a decidir.",
+      "x": "Ele é conselheiro do ministro."
+     }
+    ]
+   }
+  ],
+  "tr": "[кунсылья́йру]"
+ },
+ "cauda": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Parte de trás do corpo de um animal.",
+      "x": "O cão abana a cauda."
+     }
+    ]
+   }
+  ],
+  "tr": "[ка́уда]"
+ },
+ "murro": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Pancada com a mão fechada.",
+      "x": "Deu-lhe um murro na cara."
+     }
+    ]
+   }
+  ],
+  "tr": "[му́рру]"
+ },
+ "autor": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Pessoa que escreveu ou criou uma obra.",
+      "x": "Quem é o autor deste livro?"
+     }
+    ]
+   }
+  ],
+  "tr": "[ауто́р]"
+ },
+ "colónia": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Território governado por outro país.",
+      "x": "Angola foi uma colónia portuguesa."
+     }
+    ]
+   }
+  ],
+  "tr": "[куло́ниа]"
+ },
+ "libertação": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Ato de ficar livre.",
+      "x": "Festejaram a libertação dos presos."
+     }
+    ]
+   }
+  ],
+  "tr": "[либыртаса́ун]"
+ },
+ "bandido": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Criminoso que rouba ou ataca.",
+      "x": "O bandido fugiu da polícia."
+     }
+    ]
+   }
+  ],
+  "tr": "[банди́ду]"
+ },
+ "gaja": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Palavra vulgar para mulher.",
+      "x": "Quem é aquela gaja?"
+     }
+    ]
+   }
+  ],
+  "tr": "[га́жа]"
+ },
+ "ilusão": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Ideia falsa que parece verdade.",
+      "x": "Isso é só uma ilusão."
+     }
+    ]
+   }
+  ],
+  "tr": "[илуза́ун]"
+ },
+ "conceito": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Ideia geral sobre algo.",
+      "x": "Não percebo esse conceito."
+     }
+    ]
+   }
+  ],
+  "tr": "[консэ́йту]"
+ },
+ "capacete": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Proteção dura para a cabeça.",
+      "x": "Usa capacete na mota."
+     }
+    ]
+   }
+  ],
+  "tr": "[капасэ́ты]"
+ },
+ "engenharia": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Ciência de construir máquinas e obras.",
+      "x": "Estudo engenharia na universidade."
+     }
+    ]
+   }
+  ],
+  "tr": "[энжыньари́а]"
+ },
+ "valioso": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que vale muito.",
+      "x": "Este anel é muito valioso."
+     }
+    ]
+   }
+  ],
+  "tr": "[валио́зу]"
+ },
+ "diamante": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Pedra preciosa muito dura e brilhante.",
+      "x": "O anel tem um diamante."
+     }
+    ]
+   }
+  ],
+  "tr": "[диама́нты]"
+ },
+ "fundação": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Organização que apoia uma causa.",
+      "x": "A fundação ajuda crianças pobres."
+     }
+    ]
+   }
+  ],
+  "tr": "[фундаса́ун]"
+ },
+ "registado": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Anotado oficialmente.",
+      "x": "O carro está registado em meu nome."
+     }
+    ]
+   }
+  ],
+  "tr": "[рыжишта́ду]"
+ },
+ "quinto": {
+  "blocks": [
+   {
+    "p": "num",
+    "s": [
+     {
+      "d": "Que vem depois do quarto.",
+      "x": "Moro no quinto andar."
+     }
+    ]
+   }
+  ],
+  "tr": "[ки́нту]"
+ },
+ "anunciar": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Dar uma notícia em público.",
+      "x": "Vão anunciar o vencedor."
+     }
+    ]
+   }
+  ],
+  "tr": "[анунсиа́р]"
+ },
+ "tomado": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Particípio de tomar: bebido, apanhado ou decidido.",
+      "x": "A decisão já foi tomada."
+     }
+    ]
+   }
+  ],
+  "tr": "[тума́ду]",
+  "of": "tomar"
+ },
+ "informador": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Pessoa que passa segredos à polícia.",
+      "x": "O informador falou com a polícia."
+     }
+    ]
+   }
+  ],
+  "tr": "[информадо́р]"
+ },
+ "independentemente": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "Sem depender de outra coisa.",
+      "x": "Vou, independentemente do tempo."
+     }
+    ]
+   }
+  ],
+  "tr": "[индыпэндэнтымэ́нты]"
+ },
+ "reabilitação": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Tratamento para voltar ao normal.",
+      "x": "Ele está em reabilitação após o acidente."
+     }
+    ]
+   }
+  ],
+  "tr": "[риабилитаса́ун]"
+ },
+ "pensão": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Dinheiro que se recebe todos os meses depois de deixar de trabalhar.",
+      "x": "A minha avó vive da pensão."
+     },
+     {
+      "d": "Pequeno hotel simples e barato.",
+      "x": "Ficámos numa pensão no centro."
+     }
+    ]
+   }
+  ],
+  "tr": "[пэнса́ун]"
+ },
+ "produtor": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Pessoa que faz ou organiza algo.",
+      "x": "É produtor de vinho."
+     }
+    ]
+   }
+  ],
+  "tr": "[прудуто́р]"
+ },
+ "alívio": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Sensação boa quando passa uma dor ou medo.",
+      "x": "Que alívio, encontrei as chaves!"
+     }
+    ]
+   }
+  ],
+  "tr": "[али́виу]"
+ },
+ "respeitar": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Tratar com consideração.",
+      "x": "Deves respeitar os mais velhos."
+     }
+    ]
+   }
+  ],
+  "tr": "[рышпэйта́р]"
+ },
+ "robô": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Máquina que trabalha sozinha.",
+      "x": "O robô limpa a casa."
+     }
+    ]
+   }
+  ],
+  "tr": "[робо́]"
+ },
+ "líquido": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Substância que corre, como a água.",
+      "x": "Quando faz calor, bebe muitos líquidos."
+     }
+    ]
+   }
+  ],
+  "tr": "[ли́киду]"
+ },
+ "safar": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Livrar de um problema.",
+      "x": "Ele conseguiu safar-se do exame."
+     }
+    ]
+   }
+  ],
+  "tr": "[сафа́р]"
+ },
+ "vadia": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Palavra ofensiva para mulher de má fama.",
+      "x": "Chamou-lhe vadia na discussão."
+     }
+    ]
+   }
+  ],
+  "tr": "[вади́а]"
+ },
+ "soltar": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Deixar livre.",
+      "x": "Vão soltar o pássaro."
+     }
+    ]
+   }
+  ],
+  "tr": "[солта́р]"
+ },
+ "interno": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que está do lado de dentro.",
+      "x": "É um problema interno da empresa."
+     }
+    ]
+   }
+  ],
+  "tr": "[интэ́рну]"
+ },
+ "perito": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Pessoa que sabe muito de um assunto.",
+      "x": "Um perito analisou o quadro."
+     }
+    ]
+   }
+  ],
+  "tr": "[пыри́ту]"
+ },
+ "covarde": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que tem medo e foge do perigo; em Portugal diz-se mais cobarde.",
+      "x": "Não sejas covarde!"
+     }
+    ]
+   }
+  ],
+  "tr": "[кува́рды]"
+ },
+ "cicatriz": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Marca que fica na pele após uma ferida.",
+      "x": "Tenho uma cicatriz no joelho."
+     }
+    ]
+   }
+  ],
+  "tr": "[сикатри́ш]"
+ },
+ "debate": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Discussão organizada de ideias.",
+      "x": "Vi o debate na televisão."
+     }
+    ]
+   }
+  ],
+  "tr": "[дыба́ты]"
+ },
+ "gaveta": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Caixa que se puxa de um móvel.",
+      "x": "As meias estão na gaveta."
+     }
+    ]
+   }
+  ],
+  "tr": "[гавэ́та]"
+ },
+ "modos": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Forma educada de se comportar.",
+      "x": "Que falta de modos!"
+     }
+    ]
+   }
+  ],
+  "tr": "[мо́душ]",
+  "of": "modo"
+ },
+ "brevemente": {
+  "blocks": [
+   {
+    "p": "adv",
+    "s": [
+     {
+      "d": "Daqui a pouco tempo.",
+      "x": "A loja abre brevemente."
+     }
+    ]
+   }
+  ],
+  "tr": "[брэвымэ́нты]"
+ },
+ "ciclo": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Série de fases que se repetem.",
+      "x": "O ciclo da água é simples."
+     }
+    ]
+   }
+  ],
+  "tr": "[си́клу]"
+ },
+ "lavagem": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Ato de limpar com água.",
+      "x": "O carro precisa de uma lavagem."
+     }
+    ]
+   }
+  ],
+  "tr": "[лава́жэй]"
+ },
+ "gesto": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Movimento das mãos ou do corpo.",
+      "x": "Fez um gesto de adeus."
+     }
+    ]
+   }
+  ],
+  "tr": "[жэ́шту]"
+ },
+ "essencial": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Muito necessário.",
+      "x": "A água é essencial para a vida."
+     }
+    ]
+   }
+  ],
+  "tr": "[исэнсиа́л]"
+ },
+ "colo": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Parte das pernas onde se senta uma criança.",
+      "x": "O bebé dorme ao colo da mãe."
+     }
+    ]
+   }
+  ],
+  "tr": "[ко́лу]"
+ },
+ "atrasar": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Chegar ou fazer mais tarde.",
+      "x": "Não te vais atrasar?"
+     }
+    ]
+   }
+  ],
+  "tr": "[атраза́р]"
+ },
+ "mude": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Forma do verbo mudar: eu ou ele, no conjuntivo.",
+      "x": "Espero que ele mude de ideias."
+     }
+    ]
+   }
+  ],
+  "tr": "[му́ды]",
+  "of": "mudar"
+ },
+ "coberto": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Tapado por cima.",
+      "x": "O carro está coberto de pó."
+     }
+    ]
+   }
+  ],
+  "tr": "[кубэ́рту]"
+ },
+ "barata": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Inseto castanho que vive em sítios sujos.",
+      "x": "Vi uma barata na cozinha."
+     }
+    ]
+   }
+  ],
+  "tr": "[бара́та]"
+ },
+ "engenheiro": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Pessoa que projeta máquinas ou obras.",
+      "x": "O meu irmão é engenheiro."
+     }
+    ]
+   }
+  ],
+  "tr": "[энжынья́йру]"
+ },
+ "trancada": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Fechada à chave.",
+      "x": "A porta está trancada."
+     }
+    ]
+   }
+  ],
+  "tr": "[транка́да]",
+  "of": "trancado"
+ },
+ "ares": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Ambiente de um lugar ou aspeto de alguém.",
+      "x": "Fui para o campo mudar de ares."
+     }
+    ]
+   }
+  ],
+  "tr": "[а́рыш]",
+  "of": "ar"
+ },
+ "inferior": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que está mais abaixo ou vale menos.",
+      "x": "Moro no andar inferior."
+     }
+    ]
+   }
+  ],
+  "tr": "[инфырио́р]"
+ },
+ "fresca": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Diz-se de algo frio de forma agradável.",
+      "x": "A água está fresca."
+     }
+    ]
+   }
+  ],
+  "tr": "[фрэ́шка]",
+  "of": "fresco"
+ },
+ "repórter": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Jornalista que recolhe notícias.",
+      "x": "A repórter falou em direto."
+     }
+    ]
+   }
+  ],
+  "tr": "[рыпо́ртэр]"
+ },
+ "desenvolver": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Fazer crescer ou progredir.",
+      "x": "Queremos desenvolver o projeto."
+     }
+    ]
+   }
+  ],
+  "tr": "[дызэнволвэ́р]"
+ },
+ "torneio": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Competição com várias equipas.",
+      "x": "Ganhámos o torneio de ténis."
+     }
+    ]
+   }
+  ],
+  "tr": "[турна́йу]"
+ },
+ "mandato": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Tempo em que um político exerce o cargo.",
+      "x": "O mandato do presidente dura cinco anos."
+     }
+    ]
+   }
+  ],
+  "tr": "[манда́ту]"
+ },
+ "órbita": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Caminho de um astro à volta de outro.",
+      "x": "A Lua está em órbita da Terra."
+     }
+    ]
+   }
+  ],
+  "tr": "[о́рбита]"
+ },
+ "ida": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Ato de ir a algum lugar.",
+      "x": "Comprei um bilhete de ida."
+     }
+    ]
+   }
+  ],
+  "tr": "[и́да]"
+ },
+ "adequado": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Próprio para uma situação.",
+      "x": "Essa roupa não é adequada para a festa."
+     }
+    ]
+   }
+  ],
+  "tr": "[адыкуа́ду]"
+ },
+ "tampa": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Peça que fecha uma caixa ou frasco.",
+      "x": "Põe a tampa na panela."
+     }
+    ]
+   }
+  ],
+  "tr": "[та́мпа]"
+ },
+ "rude": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Mal-educado e áspero.",
+      "x": "Ele foi rude comigo."
+     }
+    ]
+   }
+  ],
+  "tr": "[ру́ды]"
+ },
+ "intervenção": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Ação de entrar numa situação para mudar algo.",
+      "x": "Foi precisa a intervenção da polícia."
+     }
+    ]
+   }
+  ],
+  "tr": "[интырвэнса́ун]"
+ },
+ "transmitir": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Passar uma mensagem ou mostrar na televisão.",
+      "x": "Vão transmitir o jogo hoje."
+     }
+    ]
+   }
+  ],
+  "tr": "[траншмити́р]"
+ },
+ "fracasso": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Resultado mau, falta de sucesso.",
+      "x": "O filme foi um fracasso."
+     }
+    ]
+   }
+  ],
+  "tr": "[фрака́су]"
+ },
+ "digno": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que merece respeito.",
+      "x": "Ele teve um trabalho digno."
+     }
+    ]
+   }
+  ],
+  "tr": "[ди́гну]"
+ },
+ "comércio": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Compra e venda de produtos.",
+      "x": "O comércio local está fraco."
+     }
+    ]
+   }
+  ],
+  "tr": "[кумэ́рсиу]"
+ },
+ "miolos": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Cérebro, em linguagem do dia a dia.",
+      "x": "Usa os miolos!"
+     }
+    ]
+   }
+  ],
+  "tr": "[мио́луш]",
+  "of": "miolo"
+ },
+ "desconfortável": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que não dá bem-estar.",
+      "x": "Esta cadeira é desconfortável."
+     }
+    ]
+   }
+  ],
+  "tr": "[дышконфурта́вэл]"
+ },
+ "desenhar": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Fazer figuras com lápis.",
+      "x": "A minha filha gosta de desenhar."
+     }
+    ]
+   }
+  ],
+  "tr": "[дызынья́р]"
+ },
+ "inicial": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Do começo.",
+      "x": "A ideia inicial era outra."
+     }
+    ]
+   }
+  ],
+  "tr": "[инисиа́л]"
+ },
+ "depressão": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Doença de tristeza profunda.",
+      "x": "Ela sofre de depressão."
+     }
+    ]
+   }
+  ],
+  "tr": "[дыпрыса́ун]"
+ },
+ "exagerar": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Dizer ou fazer mais do que é real.",
+      "x": "Não estás a exagerar?"
+     }
+    ]
+   }
+  ],
+  "tr": "[изажыра́р]"
+ },
+ "português": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "De Portugal.",
+      "x": "Gosto muito de comida portuguesa."
+     }
+    ]
+   },
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "A língua falada em Portugal.",
+      "x": "Estou a aprender português."
+     }
+    ]
+   }
+  ],
+  "tr": "[пуртугэ́ш]"
+ },
+ "irritante": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que causa raiva ou impaciência.",
+      "x": "Esse barulho é irritante."
+     }
+    ]
+   }
+  ],
+  "tr": "[иррита́нты]"
+ },
+ "crescimento": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Aumento de tamanho ou de valor.",
+      "x": "O crescimento da cidade foi rápido."
+     }
+    ]
+   }
+  ],
+  "tr": "[кришсимэ́нту]"
+ },
+ "elogio": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Palavras boas sobre alguém.",
+      "x": "Obrigado pelo elogio!"
+     }
+    ]
+   }
+  ],
+  "tr": "[илужи́у]"
+ },
+ "forçar": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Obrigar ou usar força.",
+      "x": "Não forces a porta."
+     }
+    ]
+   }
+  ],
+  "tr": "[фурса́р]"
+ },
+ "acusar": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Dizer que alguém fez algo errado.",
+      "x": "Vão acusar o homem de roubo."
+     }
+    ]
+   }
+  ],
+  "tr": "[акуза́р]"
+ },
+ "fatal": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que causa a morte.",
+      "x": "Foi um acidente fatal."
+     }
+    ]
+   }
+  ],
+  "tr": "[фата́л]"
+ },
+ "aranha": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Animal pequeno de oito patas que faz teias.",
+      "x": "Há uma aranha no teto."
+     }
+    ]
+   }
+  ],
+  "tr": "[ара́нья]"
+ },
+ "observação": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Comentário ou ato de olhar com atenção.",
+      "x": "Fiz uma observação sobre o texto."
+     }
+    ]
+   }
+  ],
+  "tr": "[обсырваса́ун]"
+ },
+ "escândalo": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Facto que choca as pessoas.",
+      "x": "O caso foi um escândalo nacional."
+     }
+    ]
+   }
+  ],
+  "tr": "[ишка́ндалу]"
+ },
+ "ciente": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que sabe de algo.",
+      "x": "Estou ciente do problema."
+     }
+    ]
+   }
+  ],
+  "tr": "[сиэ́нты]"
+ },
+ "gordura": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Parte oleosa dos alimentos ou do corpo.",
+      "x": "Esta carne tem muita gordura."
+     }
+    ]
+   }
+  ],
+  "tr": "[гурду́ра]"
+ },
+ "expulso": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Mandado sair de um lugar.",
+      "x": "O jogador foi expulso do jogo."
+     }
+    ]
+   }
+  ],
+  "tr": "[ишпу́лсу]"
+ },
+ "reagir": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Responder a algo que acontece.",
+      "x": "Não sei como reagir."
+     }
+    ]
+   }
+  ],
+  "tr": "[риажи́р]"
+ },
+ "comemorar": {
+  "blocks": [
+   {
+    "p": "verb",
+    "s": [
+     {
+      "d": "Festejar uma data ou um sucesso.",
+      "x": "Vamos comemorar o teu aniversário."
+     }
+    ]
+   }
+  ],
+  "tr": "[кумымура́р]"
+ },
+ "canalha": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Pessoa má e sem honra.",
+      "x": "Esse canalha enganou-me."
+     }
+    ]
+   }
+  ],
+  "tr": "[кана́лья]"
+ },
+ "dentista": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Médico dos dentes.",
+      "x": "Tenho consulta no dentista."
+     }
+    ]
+   }
+  ],
+  "tr": "[дэнти́шта]"
+ },
+ "mergulho": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Ato de entrar na água com o corpo todo.",
+      "x": "Demos um mergulho no mar."
+     }
+    ]
+   }
+  ],
+  "tr": "[мыргу́лью]"
+ },
+ "microfone": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Aparelho que capta a voz.",
+      "x": "Fala para o microfone."
+     }
+    ]
+   }
+  ],
+  "tr": "[микрофо́ны]"
+ },
+ "semelhante": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Quase igual.",
+      "x": "Temos gostos semelhantes."
+     }
+    ]
+   }
+  ],
+  "tr": "[сымылья́нты]"
+ },
+ "moça": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Rapariga jovem.",
+      "x": "Uma moça simpática ajudou-me."
+     }
+    ]
+   }
+  ],
+  "tr": "[мо́са]"
+ },
+ "galeria": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Sala onde se mostram obras de arte.",
+      "x": "Visitámos uma galeria de arte."
+     }
+    ]
+   }
+  ],
+  "tr": "[галыри́а]"
+ },
+ "assistência": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Ajuda dada a quem precisa.",
+      "x": "Pedi assistência na estrada."
+     }
+    ]
+   }
+  ],
+  "tr": "[асиштэ́нсиа]"
+ },
+ "obrigação": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Coisa que se tem de fazer.",
+      "x": "Pagar impostos é uma obrigação."
+     }
+    ]
+   }
+  ],
+  "tr": "[обригаса́ун]"
+ },
+ "praça": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Espaço aberto e largo numa cidade.",
+      "x": "Encontramo-nos na praça."
+     }
+    ]
+   }
+  ],
+  "tr": "[пра́са]"
+ },
+ "caravana": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Grupo de pessoas que viajam juntas.",
+      "x": "Uma caravana atravessou o deserto."
+     }
+    ]
+   }
+  ],
+  "tr": "[карава́на]"
+ },
+ "elemento": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Parte de um todo.",
+      "x": "Cada elemento da equipa é importante."
+     }
+    ]
+   }
+  ],
+  "tr": "[илымэ́нту]"
+ },
+ "ave": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Animal com penas e asas.",
+      "x": "A gaivota é uma ave do mar."
+     }
+    ]
+   }
+  ],
+  "tr": "[а́вы]"
+ },
+ "punho": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Mão fechada.",
+      "x": "Bateu na mesa com o punho."
+     }
+    ]
+   }
+  ],
+  "tr": "[пу́нью]"
+ },
+ "consciente": {
+  "blocks": [
+   {
+    "p": "adj",
+    "s": [
+     {
+      "d": "Que sabe o que faz ou está acordado.",
+      "x": "O doente está consciente."
+     }
+    ]
+   }
+  ],
+  "tr": "[коншсиэ́нты]"
+ },
+ "diagnóstico": {
+  "blocks": [
+   {
+    "p": "noun",
+    "s": [
+     {
+      "d": "Identificação de uma doença pelo médico.",
+      "x": "O médico fez o diagnóstico."
+     }
+    ]
+   }
+  ],
+  "tr": "[диагно́штику]"
  }
 }

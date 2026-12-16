@@ -44,6 +44,7 @@ import { BR_TO_PT } from '../src/br_pt.js';
 import { toPtPt, spellPtPt } from '../site/src/lib/ptpt.js';
 import { applyLearner } from './learner_pt.mjs';
 import { applyVerbForms } from './verb_forms_pt.mjs';
+import { applyNounForms, nounForms } from './noun_forms_pt.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, '.cache', 'pt_ptwiki.jsonl');
@@ -537,6 +538,10 @@ console.log(`learner layer: ${learnerCount} headwords`);
 // added after an entry's own blocks, never in front of them.
 const vf = applyVerbForms(entries);
 console.log(`verb forms: ${vf.added} (${vf.created} new entries)`);
+// Last, plurals, feminines and forms of the other verbs that still have no
+// entry (scripts/noun_forms_pt.mjs).
+const nf = applyNounForms(entries, await nounForms());
+console.log(`other forms: ${nf.nominal} nominal, ${nf.verb} verbal`);
 
 // ---- Files ----
 // The app: fewer, gzipped files inside the bundle (lib/data/explain.dart).
