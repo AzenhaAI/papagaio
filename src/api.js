@@ -182,20 +182,36 @@ export async function handleApi(request, env, path) {
 
   if (path === '/api/translate' && request.method === 'POST') {
     if (!env.GROQ_API_KEY) return json({ error: 'translator not configured' }, 503);
-    if (!(await underPublicCap(env, request))) return json({ error: 'daily limit reached' }, 429);
     let body;
     try {
       body = await request.json();
     } catch {
       return json({ error: 'invalid json' }, 400);
     }
-    if (!body?.text?.trim()) return json({ error: 'text is required' }, 400);
+    if (!String(body?.text ?? '').trim()) return json({ error: 'text is required' }, 400);
+    // One word is asked again and again ("gato" is the page's own example):
+    // its answer is kept at the edge for a week, free of the daily cap.
+    const one = String(body.text).trim().normalize('NFC');
+    const edge = one.length <= 40 && !/\s/.test(one) && typeof caches !== 'undefined' ? caches.default : null;
+    const edgeKey = edge && new Request('https://papagaio.cache/translate/v1/' +
+      [body.direction ?? '', body.ui ?? '', body.same === 'explain' ? 'x' : '', one].map((x) => encodeURIComponent(String(x))).join('/'));
+    if (edge) {
+      const hit = await edge.match(edgeKey).catch(() => null);
+      if (hit) return json(await hit.json());
+    }
+    if (!(await underPublicCap(env, request))) return json({ error: 'daily limit reached' }, 429);
     try {
       const t = await translate(env, body.text, body.direction, body.ui, { same: body.same === 'explain' ? 'explain' : 'flip' });
       // Corrections land in the ledger — the recurring ones become cards.
       if (t.corrections?.length) {
         const who = await authUser(env, request).catch(() => null);
         if (who) await recordMistakes(env, who, t.corrections, 'translate').catch(() => {});
+      }
+      // Never an empty answer, and never one that corrects the writer.
+      if (edge && t.translation?.trim() && !t.corrections?.length) {
+        await edge.put(edgeKey, new Response(JSON.stringify(t), {
+          headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=604800' },
+        })).catch(() => {});
       }
       return json(t);
     } catch (e) {
@@ -970,6 +986,8 @@ export async function handleApi(request, env, path) {
   if (path.startsWith('/dl/') && request.method === 'GET') {
     const name = path.slice('/dl/'.length);
     const RELEASES = {
+      // The stable name: whatever version is live in the stores.
+      'PapaGaio.apk': 'android-v1.1.8',
       'PapaGaio-1.0.0.apk': 'android-v1.0.0',
       'PapaGaio-mac-1.0.0.zip': 'mac-v1.0.0',
       'PapaGaio-windows-1.0.0.zip': 'windows-v1.0.0',

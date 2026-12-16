@@ -218,6 +218,9 @@ export async function translate(env, text, direction, ui, { same = 'flip' } = {}
     out = { direction: 'en->pt', translation: raw, literal: '', register: 'neutral', br_diff: [], note: '' };
   }
 
+  // "detected": ["ru"] now and then, instead of "ru".
+  if (Array.isArray(out?.detected)) out.detected = out.detected[0];
+
   // An empty translation is no answer: on single words ("giro") the model
   // now and then took the word for English and handed back nothing. Asked
   // once more with the same prompt, it nearly always answers.
