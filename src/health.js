@@ -31,6 +31,13 @@ async function probe(name, url, { method = 'GET', body, expectText, minBytes } =
     if (!r.ok) return { name, ok: false, why: `HTTP ${r.status}` };
 
     if (minBytes) {
+      // The declared length is enough: holding two 33 MB downloads at once
+      // would come close to the Worker's memory limit.
+      const declared = Number(r.headers.get('content-length'));
+      if (declared >= minBytes) {
+        await r.body?.cancel();
+        return { name, ok: true };
+      }
       const buf = await r.arrayBuffer();
       if (buf.byteLength < minBytes) {
         return { name, ok: false, why: `${buf.byteLength} bytes, expected at least ${minBytes}` };

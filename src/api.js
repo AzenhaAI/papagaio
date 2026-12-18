@@ -988,6 +988,7 @@ export async function handleApi(request, env, path) {
     const RELEASES = {
       // The stable name: whatever version is live in the stores.
       'PapaGaio.apk': 'android-v1.1.8',
+      'PapaGaio-mac.dmg': 'mac-v1.1.9',
       'PapaGaio-1.0.0.apk': 'android-v1.0.0',
       'PapaGaio-mac-1.0.0.zip': 'mac-v1.0.0',
       'PapaGaio-windows-1.0.0.zip': 'windows-v1.0.0',

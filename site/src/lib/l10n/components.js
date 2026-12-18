@@ -13,12 +13,12 @@ export default {
     'everywhere.ios': 'iPhone e iPad',
     'everywhere.ios-line': 'Na App Store',
     'everywhere.android-line': 'No Google Play',
-    'everywhere.mac-line': 'Imagem de disco, 22 MB',
+    'everywhere.mac-line': 'Imagem de disco, 33 MB',
     'everywhere.win-line': 'Zip, 19 MB',
     'everywhere.telegram': 'Bot do Telegram',
     'everywhere.telegram-line': 'Cartões e voz no chat',
     'everywhere.chrome-line': 'Selecione uma palavra — a tradução aparece ali mesmo',
-    'everywhere.safari-line': 'Vem com a aplicação para iPhone',
+    'everywhere.safari-line': 'Vem com as aplicações para iPhone e Mac',
   },
   ru: {
     // GetApp
@@ -33,11 +33,11 @@ export default {
     'everywhere.ios': 'iPhone и iPad',
     'everywhere.ios-line': 'В App Store',
     'everywhere.android-line': 'В Google Play',
-    'everywhere.mac-line': 'Образ диска, 22 МБ',
+    'everywhere.mac-line': 'Образ диска, 33 МБ',
     'everywhere.win-line': 'Zip-архив, 19 МБ',
     'everywhere.telegram': 'Telegram-бот',
     'everywhere.telegram-line': 'Карточки и голос прямо в чате',
     'everywhere.chrome-line': 'Выделите слово — перевод появится тут же',
-    'everywhere.safari-line': 'Входит в приложение для iPhone',
+    'everywhere.safari-line': 'Входит в приложения для iPhone и Mac',
   },
 };
